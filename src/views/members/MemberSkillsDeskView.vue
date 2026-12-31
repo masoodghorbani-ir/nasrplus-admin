@@ -12,6 +12,7 @@ import {
   Input,
   Select,
   EmptyState,
+  ConfirmDialog,
   MemberAvatar,
   Pagination,
   TableActions,
@@ -42,6 +43,7 @@ import {
   ExternalLink,
   FileText,
   Filter,
+  Trash2,
 } from 'lucide-vue-next';
 
 const lookupsStore = useLookupsStore();
@@ -93,6 +95,9 @@ const previewMemberName = ref('');
 // Member Detail Drawer
 const isMemberDrawerOpen = ref(false);
 const selectedMemberIdForDrawer = ref<string | null>(null);
+
+const skillToDelete = ref<IMemberSkill | null>(null);
+const isDeletingSkill = ref(false);
 
 // Options for Status filter
 const statusFilterOptions = [
@@ -342,7 +347,43 @@ function getSkillDeskActionItems(skill: IMemberSkill): ActionItem[] {
     });
   }
 
+  const memberId = resolveMember(skill)?._id;
+  if (authStore.isSuperAdmin && memberId) {
+    items.push({
+      label: 'حذف مهارت و گواهینامه',
+      icon: Trash2,
+      danger: true,
+      divider: true,
+      onClick: () => {
+        skillToDelete.value = skill;
+      },
+    });
+  }
+
   return items;
+}
+
+async function executeDeleteSkill() {
+  if (!skillToDelete.value?._id) return;
+  const memberId = resolveMember(skillToDelete.value)?._id;
+  if (!memberId) {
+    notificationStore.error('شناسه عضو برای حذف مهارت یافت نشد.');
+    skillToDelete.value = null;
+    return;
+  }
+
+  isDeletingSkill.value = true;
+  try {
+    await membersApi.deleteMemberSkill(memberId, skillToDelete.value._id);
+    skillsList.value = skillsList.value.filter((s) => s._id !== skillToDelete.value?._id);
+    notificationStore.success('مهارت و فایل گواهینامه آن با موفقیت حذف شد.');
+    skillToDelete.value = null;
+    deskStore.fetchPendingCounts?.();
+  } catch (err) {
+    notificationStore.error(extractErrorMessage(err, 'خطا در حذف مهارت'));
+  } finally {
+    isDeletingSkill.value = false;
+  }
 }
 
 function handleSkillVerified(updated: IMemberSkill) {
@@ -833,6 +874,19 @@ function resetFilters() {
       :member-id="selectedMemberIdForDrawer"
       initial-tab="skills"
       @updated="loadSkills"
+    />
+
+    <!-- 5. Confirm Delete Dialog (SuperAdmin) -->
+    <ConfirmDialog
+      :open="Boolean(skillToDelete)"
+      title="حذف مهارت و گواهینامه"
+      description="آیا از حذف این مهارت و فایل گواهینامه پیوست آن اطمینان دارید؟ این عملیات قابل بازگشت نیست."
+      confirm-text="بله، حذف مهارت"
+      cancel-text="انصراف"
+      danger
+      :loading="isDeletingSkill"
+      @confirm="executeDeleteSkill"
+      @cancel="skillToDelete = null"
     />
   </div>
 </template>

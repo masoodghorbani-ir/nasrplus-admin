@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted, computed } from 'vue';
 import { membersApi } from '@/api';
-import { useLookupsStore, useNotificationStore } from '@/stores';
+import { useLookupsStore, useNotificationStore, useAuthStore } from '@/stores';
 import type {
   Member,
   IAcademicQualification,
@@ -20,6 +20,7 @@ import { extractErrorMessage } from '@/utils/errors';
 import QualificationFormModal from './QualificationFormModal.vue';
 import VerifyQualificationModal from './VerifyQualificationModal.vue';
 import VerificationLogsTimeline from './VerificationLogsTimeline.vue';
+import CertificatePreviewModal from './CertificatePreviewModal.vue';
 import {
   GraduationCap,
   Building2,
@@ -37,6 +38,8 @@ import {
   CheckCircle2,
   XCircle,
   FileText,
+  FileCheck,
+  Eye,
   Lock,
 } from 'lucide-vue-next';
 
@@ -70,6 +73,7 @@ const emit = defineEmits<{
 
 const lookupsStore = useLookupsStore();
 const notificationStore = useNotificationStore();
+const authStore = useAuthStore();
 
 const qualifications = ref<IAcademicQualification[]>([]);
 const isLoading = ref(false);
@@ -84,6 +88,14 @@ const verifyingQualification = ref<IAcademicQualification | null>(null);
 
 const isTimelineModalOpen = ref(false);
 const timelineQualification = ref<IAcademicQualification | null>(null);
+
+const isCertPreviewOpen = ref(false);
+const previewCertQualification = ref<IAcademicQualification | null>(null);
+
+function openCertificatePreview(qual: IAcademicQualification) {
+  previewCertQualification.value = qual;
+  isCertPreviewOpen.value = true;
+}
 
 const itemToDelete = ref<IAcademicQualification | null>(null);
 
@@ -298,14 +310,16 @@ function getQualificationActionItems(qual: IAcademicQualification): ActionItem[]
     });
   }
 
-  items.push({
-    label: 'حذف مدرک تحصیلی',
-    icon: Trash2,
-    danger: true,
-    divider: true,
-    disabled: !isEditable,
-    onClick: () => confirmDeleteQual(qual),
-  });
+  if (isTimeRestricted.value || authStore.isSuperAdmin) {
+    items.push({
+      label: 'حذف مدرک تحصیلی',
+      icon: Trash2,
+      danger: true,
+      divider: true,
+      disabled: !isEditable,
+      onClick: () => confirmDeleteQual(qual),
+    });
+  }
 
   return items;
 }
@@ -587,6 +601,25 @@ function getStatusLabel(status: QualificationVerificationStatus): string {
           </div>
         </div>
 
+        <!-- Uploaded Certificate Attachment Banner -->
+        <div
+          v-if="qual.certificateFile"
+          class="p-2.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50 rounded-xl flex items-center justify-between gap-2 text-xs"
+        >
+          <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-medium">
+            <FileCheck class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>گواهینامه / تصویر مدرک تحصیلی پیوست شده است</span>
+          </div>
+          <Button
+            variant="outline"
+            size="xs"
+            @click="openCertificatePreview(qual)"
+          >
+            <Eye class="w-3.5 h-3.5 ml-1" />
+            مشاهده گواهینامه
+          </Button>
+        </div>
+
         <!-- Description / Thesis if any -->
         <div v-if="qual.description" class="p-2.5 bg-slate-50 dark:bg-slate-900/50 rounded-xl text-xs flex items-start gap-2">
           <FileText class="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
@@ -635,6 +668,14 @@ function getStatusLabel(status: QualificationVerificationStatus): string {
     <VerificationLogsTimeline
       v-model:open="isTimelineModalOpen"
       :qualification="timelineQualification"
+    />
+
+    <!-- Certificate Preview Modal -->
+    <CertificatePreviewModal
+      v-model:open="isCertPreviewOpen"
+      :file-url="previewCertQualification?.certificateFile"
+      :title="previewCertQualification?.title || 'گواهینامه مدرک تحصیلی'"
+      :member-name="memberFullName"
     />
 
     <!-- Confirm Delete Dialog -->

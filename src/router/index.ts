@@ -134,6 +134,16 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
+        path: 'members/sub-members',
+        name: 'MemberSubMembers',
+        component: () => import('@/views/members/SubMembersView.vue'),
+        meta: {
+          requiresAuth: true,
+          title: 'اعضای زیرمجموعه (کارکنان و خانواده)',
+          permission: 'members:read',
+        },
+      },
+      {
         path: 'desk',
         name: 'Desk',
         redirect: '/admin/desk/qualifications',

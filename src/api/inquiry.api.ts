@@ -4,7 +4,9 @@ import type {
   Member,
   MemberInquiryResult,
   MemberStatus,
+  SubMemberLookupResult,
 } from '@/types';
+import { subMemberTypeConfig } from '@/types';
 import { useLookupsStore } from '@/stores';
 import {
   toLatinDigits,
@@ -125,6 +127,53 @@ export const inquiryApi = {
     const lookupsStore = useLookupsStore();
     if (!lookupsStore.isLoaded) {
       await lookupsStore.fetchAllLookups().catch(() => {});
+    }
+
+    // 0. Check if the code belongs to a registered Sub-Member (GET /members/sub-members/inquiry)
+    try {
+      const res = await apiClient.get<ApiResponse<SubMemberLookupResult>>(
+        '/members/sub-members/inquiry',
+        {
+          params: {
+            subMemberCode: cleanMemberCode,
+            nationalCode: cleanNationalCode,
+          },
+        }
+      );
+      if (res.data?.success && res.data.data?.subMember && res.data.data?.parentMember) {
+        const { subMember, parentMember } = res.data.data;
+        const parentResolved = resolveMemberInquiry(parentMember);
+        const subTypeLabel = subMemberTypeConfig[subMember.type]?.label || subMember.type;
+        const subFullName =
+          `${subMember.firstName || ''} ${subMember.lastName || ''}`.trim() || 'عضو زیرمجموعه';
+
+        return {
+          ...parentResolved,
+          _id: subMember._id,
+          memberCode: subMember.subMemberCode,
+          nationalCode: subMember.nationalCode,
+          firstName: subMember.firstName,
+          lastName: subMember.lastName,
+          fullName: subFullName,
+          fatherName: subMember.fatherName,
+          profileImage: subMember.profileImage || null,
+          isSubMember: true,
+          subMemberType: subMember.type,
+          subMemberTypeLabel: subTypeLabel,
+          subMemberBirthDateJalali: subMember.birthDate
+            ? formatPersianDate(subMember.birthDate)
+            : undefined,
+          parentMemberInfo: {
+            memberCode: parentResolved.memberCode,
+            fullName: parentResolved.fullName,
+            companyName: parentResolved.companyName,
+            membershipTypeName: parentResolved.membershipTypeName,
+            statusLabel: parentResolved.statusLabel,
+          },
+        };
+      }
+    } catch {
+      // Not a sub-member code; proceed with regular member inquiry
     }
 
     // 1. Try public dedicated inquiry endpoint (GET /public/members/inquiry)

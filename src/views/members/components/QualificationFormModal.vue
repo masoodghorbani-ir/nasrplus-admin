@@ -2,13 +2,10 @@
 import { ref, watch, computed } from 'vue';
 import { membersApi } from '@/api';
 import { useLookupsStore, useNotificationStore } from '@/stores';
-import type {
-  IAcademicQualification,
-  ICreateAcademicQualificationPayload,
-  IUpdateAcademicQualificationPayload,
-} from '@/types';
+import type { IAcademicQualification } from '@/types';
 import { Modal, Button, Input, Select } from '@/components/ui';
 import { extractErrorMessage } from '@/utils/errors';
+import { isValidSkillCertificateFile, fileToDataUrl } from '@/utils/skills';
 import {
   GraduationCap,
   Building2,
@@ -17,6 +14,9 @@ import {
   Award,
   BookOpen,
   FileText,
+  Upload,
+  FileCheck,
+  X,
 } from 'lucide-vue-next';
 
 interface Props {
@@ -53,12 +53,19 @@ const formGraduationYear = ref<string | number>('');
 const formGpa = ref<string | number>('');
 const formDescription = ref('');
 
+// Certificate File State
+const certificateFile = ref<File | null>(null);
+const certificatePreviewUrl = ref<string>('');
+const selectedFileType = ref<'image' | 'pdf' | null>(null);
+const existingCertificateUrl = ref<string>('');
+const removeExistingCertificate = ref(false);
+const isDragging = ref(false);
+
 // Validation Errors
 const errors = ref<Record<string, string>>({});
 
 const isEditMode = computed(() => Boolean(props.qualification && props.qualification._id));
 
-// Degree level options
 const degreeLevelOptions = computed(() => {
   return lookupsStore.degreeLevels.map((d) => ({
     label: d.title,
@@ -66,7 +73,6 @@ const degreeLevelOptions = computed(() => {
   }));
 });
 
-// Academic field options
 const academicFieldOptions = computed(() => {
   return lookupsStore.academicFields.map((f) => ({
     label: f.title,
@@ -74,14 +80,17 @@ const academicFieldOptions = computed(() => {
   }));
 });
 
-// Watch open state and load / reset values
 watch(
   () => props.open,
   (isOpen) => {
     errors.value = {};
+    certificateFile.value = null;
+    certificatePreviewUrl.value = '';
+    selectedFileType.value = null;
+    removeExistingCertificate.value = false;
+
     if (isOpen) {
       if (props.qualification) {
-        // Edit mode
         const q = props.qualification;
         formTitle.value = q.title || '';
         formDegreeLevel.value =
@@ -94,8 +103,8 @@ watch(
         formGraduationYear.value = q.graduationYear !== undefined && q.graduationYear !== null ? q.graduationYear : '';
         formGpa.value = q.gpa !== undefined && q.gpa !== null ? String(q.gpa) : '';
         formDescription.value = q.description || '';
+        existingCertificateUrl.value = q.certificateFile || '';
       } else {
-        // Create mode
         resetForm();
       }
     }
@@ -112,6 +121,11 @@ function resetForm() {
   formGraduationYear.value = '';
   formGpa.value = '';
   formDescription.value = '';
+  existingCertificateUrl.value = '';
+  removeExistingCertificate.value = false;
+  certificateFile.value = null;
+  certificatePreviewUrl.value = '';
+  selectedFileType.value = null;
   errors.value = {};
 }
 
@@ -124,6 +138,55 @@ function handleAutoFillTitle() {
   if (parts.length > 0) {
     formTitle.value = parts.join(' ');
   }
+}
+
+function handleFileSelect(e: Event) {
+  const target = e.target as HTMLInputElement;
+  if (target.files && target.files[0]) {
+    processSelectedFile(target.files[0]);
+  }
+  target.value = '';
+}
+
+function handleFileDrop(e: DragEvent) {
+  isDragging.value = false;
+  if (e.dataTransfer?.files && e.dataTransfer.files[0]) {
+    processSelectedFile(e.dataTransfer.files[0]);
+  }
+}
+
+async function processSelectedFile(file: File) {
+  const check = isValidSkillCertificateFile(file);
+  if (!check.valid) {
+    errors.value.certificate = check.error || 'تنها فایل‌های تصویری و PDF مجاز می‌باشند.';
+    return;
+  }
+
+  errors.value.certificate = '';
+  certificateFile.value = file;
+  selectedFileType.value = check.kind || 'image';
+  removeExistingCertificate.value = false;
+
+  if (check.kind === 'image') {
+    try {
+      certificatePreviewUrl.value = await fileToDataUrl(file);
+    } catch {
+      certificatePreviewUrl.value = URL.createObjectURL(file);
+    }
+  } else {
+    certificatePreviewUrl.value = '';
+  }
+}
+
+function removeSelectedFile() {
+  certificateFile.value = null;
+  certificatePreviewUrl.value = '';
+  selectedFileType.value = null;
+}
+
+function handleRemoveExistingFile() {
+  existingCertificateUrl.value = '';
+  removeExistingCertificate.value = true;
 }
 
 function validateForm(): boolean {
@@ -179,17 +242,29 @@ async function handleSubmit() {
 
   isSaving.value = true;
   try {
-    const payload: ICreateAcademicQualificationPayload = {
-      title: formTitle.value.trim(),
-      academicField: formAcademicField.value,
-      degreeLevel: formDegreeLevel.value,
-      institution: formInstitution.value.trim() || undefined,
-      city: formCity.value.trim() || undefined,
-      startYear: formStartYear.value !== '' ? Number(formStartYear.value) : undefined,
-      graduationYear: formGraduationYear.value !== '' ? Number(formGraduationYear.value) : undefined,
-      gpa: formGpa.value !== '' && formGpa.value !== null ? Number(formGpa.value) : undefined,
-      description: formDescription.value.trim() || undefined,
-    };
+    const formData = new FormData();
+    formData.append('title', formTitle.value.trim());
+    formData.append('academicField', formAcademicField.value);
+    formData.append('degreeLevel', formDegreeLevel.value);
+    formData.append('institution', formInstitution.value.trim());
+    formData.append('city', formCity.value.trim());
+    formData.append('description', formDescription.value.trim());
+
+    if (formStartYear.value !== '' && formStartYear.value !== null) {
+      formData.append('startYear', String(Number(formStartYear.value)));
+    }
+    if (formGraduationYear.value !== '' && formGraduationYear.value !== null) {
+      formData.append('graduationYear', String(Number(formGraduationYear.value)));
+    }
+    if (formGpa.value !== '' && formGpa.value !== null) {
+      formData.append('gpa', String(Number(formGpa.value)));
+    }
+
+    if (certificateFile.value) {
+      formData.append('certificate', certificateFile.value);
+    } else if (removeExistingCertificate.value) {
+      formData.append('removeCertificate', 'true');
+    }
 
     let resultQual: IAcademicQualification;
 
@@ -197,12 +272,12 @@ async function handleSubmit() {
       const res = await membersApi.updateMemberQualification(
         props.memberId,
         props.qualification._id,
-        payload as IUpdateAcademicQualificationPayload
+        formData
       );
       resultQual = res.data;
       notificationStore.success('مدرک تحصیلی با موفقیت ویرایش شد.');
     } else {
-      const res = await membersApi.addMemberQualification(props.memberId, payload);
+      const res = await membersApi.addMemberQualification(props.memberId, formData);
       resultQual = res.data;
       notificationStore.success('مدرک تحصیلی با موفقیت ثبت شد و در انتظار تائید کارشناس قرار گرفت.');
     }
@@ -377,7 +452,135 @@ async function handleSubmit() {
           </Input>
         </div>
 
-        <!-- Row 5: Additional Notes / Description -->
+        <!-- Row 5: Certificate / Diploma Upload -->
+        <div class="p-4 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-2.5">
+          <label class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <FileCheck class="w-4 h-4 text-purple-600 dark:text-purple-400" />
+            <span>بارگذاری تصویر یا گواهینامه مدرک تحصیلی</span>
+            <span class="text-[11px] font-normal text-slate-400">(اختیاری)</span>
+          </label>
+
+          <!-- Newly chosen file preview -->
+          <div
+            v-if="certificateFile"
+            class="p-3 bg-white dark:bg-slate-900 border border-brand-300 dark:border-brand-700 rounded-xl flex items-center justify-between gap-3 shadow-2xs"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                v-if="selectedFileType === 'image' && certificatePreviewUrl"
+                class="w-12 h-12 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0"
+              >
+                <img :src="certificatePreviewUrl" class="w-full h-full object-cover" alt="پیش‌نمایش تصویر مدرک" />
+              </div>
+              <div
+                v-else-if="selectedFileType === 'pdf'"
+                class="w-12 h-12 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300 flex flex-col items-center justify-center shrink-0 border border-rose-200 dark:border-rose-900/50"
+              >
+                <FileText class="w-5 h-5" />
+                <span class="text-[9px] font-black tracking-wider uppercase mt-0.5">PDF</span>
+              </div>
+              <div class="truncate">
+                <div class="flex items-center gap-1.5">
+                  <p class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
+                    {{ certificateFile.name }}
+                  </p>
+                  <span
+                    :class="[
+                      'text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0',
+                      selectedFileType === 'pdf'
+                        ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
+                        : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
+                    ]"
+                  >
+                    {{ selectedFileType === 'pdf' ? 'سند PDF' : 'فایل تصویری' }}
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  {{ (certificateFile.size / 1024 / 1024).toFixed(2) }} مگابایت
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition cursor-pointer"
+              title="حذف فایل انتخاب‌شده"
+              @click="removeSelectedFile"
+            >
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+
+          <!-- Existing uploaded certificate in edit mode -->
+          <div
+            v-else-if="existingCertificateUrl"
+            class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <FileCheck class="w-4 h-4 text-emerald-600 shrink-0" />
+              <span class="text-xs text-slate-700 dark:text-slate-300 font-medium truncate">
+                گواهینامه مدرک قبلاً بارگذاری شده است.
+              </span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="text-xs font-bold text-brand-600 hover:underline cursor-pointer">
+                جایگزینی فایل جدید
+                <input
+                  type="file"
+                  class="hidden"
+                  accept=".pdf,application/pdf,image/*,.jpg,.jpeg,.png,.webp"
+                  @change="handleFileSelect"
+                />
+              </label>
+              <button
+                type="button"
+                class="text-xs font-medium text-rose-500 hover:underline cursor-pointer"
+                @click="handleRemoveExistingFile"
+              >
+                حذف
+              </button>
+            </div>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div
+            v-else
+            :class="[
+              'border-2 border-dashed rounded-xl p-5 text-center transition cursor-pointer',
+              isDragging
+                ? 'border-brand-500 bg-brand-50/40 dark:bg-brand-950/30'
+                : errors.certificate
+                ? 'border-rose-400 bg-rose-50/20'
+                : 'border-slate-300 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-600 bg-white dark:bg-slate-900/60',
+            ]"
+            @dragover.prevent="isDragging = true"
+            @dragleave.prevent="isDragging = false"
+            @drop.prevent="handleFileDrop"
+          >
+            <input
+              id="qualCertFileInput"
+              type="file"
+              class="hidden"
+              accept=".pdf,application/pdf,image/*,.jpg,.jpeg,.png,.webp"
+              @change="handleFileSelect"
+            />
+            <label for="qualCertFileInput" class="cursor-pointer space-y-1.5 block">
+              <Upload class="w-7 h-7 text-slate-400 mx-auto" />
+              <p class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                کلیک کنید یا تصویر / فایل PDF مدرک تحصیلی را به این بخش بکشید
+              </p>
+              <p class="text-[11px] text-slate-400">
+                فایل‌های تصویری (JPG, PNG, WebP) و اسناد PDF مجاز هستند (حداکثر ۱۰ مگابایت)
+              </p>
+            </label>
+          </div>
+
+          <p v-if="errors.certificate" class="text-[11px] font-bold text-rose-500 mt-1">
+            {{ errors.certificate }}
+          </p>
+        </div>
+
+        <!-- Row 6: Additional Notes / Description -->
         <div class="w-full text-right">
           <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
             <FileText class="w-3.5 h-3.5 text-slate-400" />

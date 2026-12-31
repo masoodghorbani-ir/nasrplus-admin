@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { ref, computed } from 'vue';
 import { useLookupsStore } from '@/stores';
 import type {
   IAcademicQualification,
   QualificationVerificationStatus,
 } from '@/types';
 import { Modal, Button, Badge, MemberAvatar } from '@/components/ui';
+import CertificatePreviewModal from './CertificatePreviewModal.vue';
 import {
   toPersianDigits,
   formatPersianDate,
@@ -27,7 +28,11 @@ import {
   AlertTriangle,
   User,
   Sparkles,
+  FileCheck,
+  Eye,
 } from 'lucide-vue-next';
+
+const isCertPreviewOpen = ref(false);
 
 export interface ResolvedMemberInfo {
   id: string;
@@ -398,6 +403,25 @@ function handleOpenMember() {
         </div>
       </div>
 
+      <!-- Uploaded Certificate Banner -->
+      <div
+        v-if="qualification.certificateFile"
+        class="p-3 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/60 rounded-xl flex items-center justify-between gap-3 text-xs"
+      >
+        <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-medium">
+          <FileCheck class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span>تصویر / گواهینامه مدرک تحصیلی پیوست شده است</span>
+        </div>
+        <Button
+          variant="outline"
+          size="xs"
+          @click="isCertPreviewOpen = true"
+        >
+          <Eye class="w-3.5 h-3.5 ml-1" />
+          مشاهده گواهینامه
+        </Button>
+      </div>
+
       <!-- System Metadata Bar -->
       <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/60 dark:border-slate-800 text-2xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-4">
@@ -455,4 +479,12 @@ function handleOpenMember() {
       </div>
     </template>
   </Modal>
+
+  <CertificatePreviewModal
+    v-model:open="isCertPreviewOpen"
+    :file-url="qualification?.certificateFile"
+    :title="qualification?.title || 'گواهینامه مدرک تحصیلی'"
+    :member-name="memberInfo?.displayName || ''"
+    z-index="z-[90]"
+  />
 </template>

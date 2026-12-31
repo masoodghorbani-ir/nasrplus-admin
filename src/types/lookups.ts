@@ -24,6 +24,7 @@ export interface Specialization extends BaseLookup {
 
 export interface Rank extends BaseLookup {
   level?: number;
+  description?: string;
 }
 
 export interface NatureOfMembership extends BaseLookup {

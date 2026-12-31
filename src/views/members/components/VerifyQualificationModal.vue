@@ -8,6 +8,7 @@ import type {
   IVerifyQualificationPayload,
 } from '@/types';
 import { Modal, Button, Badge } from '@/components/ui';
+import CertificatePreviewModal from './CertificatePreviewModal.vue';
 import { toPersianDigits } from '@/utils/formatters';
 import { extractErrorMessage } from '@/utils/errors';
 import {
@@ -18,6 +19,8 @@ import {
   Building2,
   AlertTriangle,
   FileText,
+  FileCheck,
+  Eye,
   ShieldCheck,
 } from 'lucide-vue-next';
 
@@ -47,6 +50,7 @@ const selectedStatus = ref<QualificationVerificationStatus>('APPROVED');
 const rejectionReason = ref('');
 const expertComment = ref('');
 const touched = ref(false);
+const isCertPreviewOpen = ref(false);
 
 // Reset / Initialize on modal open
 watch(
@@ -227,6 +231,25 @@ async function handleSubmitDecision() {
             معدل: <strong class="text-amber-600 dark:text-amber-400">{{ toPersianDigits(qualification.gpa) }}</strong> از ۲۰
           </div>
         </div>
+
+        <div
+          v-if="qualification.certificateFile"
+          class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between gap-2"
+        >
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+            <FileCheck class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            گواهینامه / تصویر مدرک پیوست شده است
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            size="xs"
+            @click="isCertPreviewOpen = true"
+          >
+            <Eye class="w-3.5 h-3.5 ml-1" />
+            مشاهده گواهینامه
+          </Button>
+        </div>
       </div>
 
       <!-- Verification Decision Radio Selector -->
@@ -395,4 +418,12 @@ async function handleSubmitDecision() {
       </div>
     </div>
   </Modal>
+
+  <CertificatePreviewModal
+    v-model:open="isCertPreviewOpen"
+    :file-url="qualification?.certificateFile"
+    :title="qualification?.title || 'گواهینامه مدرک تحصیلی'"
+    :member-name="memberName"
+    z-index="z-[90]"
+  />
 </template>

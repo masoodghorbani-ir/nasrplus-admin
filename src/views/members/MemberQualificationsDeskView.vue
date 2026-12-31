@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue';
 import { lookupsApi, membersApi, companiesApi } from '@/api';
-import { useLookupsStore, useNotificationStore, useDeskStore } from '@/stores';
+import { useLookupsStore, useNotificationStore, useDeskStore, useAuthStore } from '@/stores';
 import type {
   IAcademicQualification,
   QualificationVerificationStatus,
@@ -14,6 +14,7 @@ import {
   Select,
   Badge,
   EmptyState,
+  ConfirmDialog,
   MemberAvatar,
   TableActions,
   type ActionItem,
@@ -23,6 +24,7 @@ import { extractErrorMessage } from '@/utils/errors';
 import VerifyQualificationModal from './components/VerifyQualificationModal.vue';
 import VerificationLogsTimeline from './components/VerificationLogsTimeline.vue';
 import QualificationDetailModal from './components/QualificationDetailModal.vue';
+import CertificatePreviewModal from './components/CertificatePreviewModal.vue';
 import MemberDetailDrawer from './MemberDetailDrawer.vue';
 import {
   GraduationCap,
@@ -38,11 +40,14 @@ import {
   ExternalLink,
   Eye,
   User,
+  FileCheck,
+  Trash2,
 } from 'lucide-vue-next';
 
 const lookupsStore = useLookupsStore();
 const notificationStore = useNotificationStore();
 const deskStore = useDeskStore();
+const authStore = useAuthStore();
 
 const qualificationsList = ref<IAcademicQualification[]>([]);
 const isLoading = ref(false);
@@ -72,6 +77,12 @@ const activeQualificationForVerify = ref<IAcademicQualification | null>(null);
 
 const isTimelineModalOpen = ref(false);
 const activeQualificationForTimeline = ref<IAcademicQualification | null>(null);
+
+const isCertPreviewOpen = ref(false);
+const activeQualificationForCert = ref<IAcademicQualification | null>(null);
+
+const itemToDelete = ref<IAcademicQualification | null>(null);
+const isDeleting = ref(false);
 
 // Member Detail Drawer
 const isMemberDrawerOpen = ref(false);
@@ -293,9 +304,24 @@ function openTimelineModal(item: IAcademicQualification) {
   isTimelineModalOpen.value = true;
 }
 
+function openCertificatePreview(item: IAcademicQualification) {
+  activeQualificationForCert.value = item;
+  isCertPreviewOpen.value = true;
+}
+
 function getTableActionItems(item: IAcademicQualification): ActionItem[] {
   const member = getMemberInfo(item.memberId, item);
-  return [
+  const actions: ActionItem[] = [];
+
+  if (item.certificateFile) {
+    actions.push({
+      label: 'مشاهده گواهینامه پیوست',
+      icon: FileCheck,
+      onClick: () => openCertificatePreview(item),
+    });
+  }
+
+  actions.push(
     {
       label: 'مشاهده جزئیات کامل',
       icon: Eye,
@@ -312,8 +338,45 @@ function getTableActionItems(item: IAcademicQualification): ActionItem[] {
       onClick: () => {
         if (member.id) openMemberProfile(member.id);
       },
-    },
-  ];
+    }
+  );
+
+  if (authStore.isSuperAdmin && member.id) {
+    actions.push({
+      label: 'حذف مدرک تحصیلی',
+      icon: Trash2,
+      danger: true,
+      divider: true,
+      onClick: () => {
+        itemToDelete.value = item;
+      },
+    });
+  }
+
+  return actions;
+}
+
+async function executeDeleteQualification() {
+  if (!itemToDelete.value?._id) return;
+  const member = getMemberInfo(itemToDelete.value.memberId, itemToDelete.value);
+  if (!member.id) {
+    notificationStore.error('شناسه عضو برای حذف مدرک یافت نشد.');
+    itemToDelete.value = null;
+    return;
+  }
+
+  isDeleting.value = true;
+  try {
+    await membersApi.deleteMemberQualification(member.id, itemToDelete.value._id);
+    qualificationsList.value = qualificationsList.value.filter((q) => q._id !== itemToDelete.value?._id);
+    notificationStore.success('مدرک تحصیلی و فایل پیوست آن با موفقیت حذف شد.');
+    itemToDelete.value = null;
+    deskStore.fetchPendingCounts?.();
+  } catch (err) {
+    notificationStore.error(extractErrorMessage(err, 'خطا در حذف مدرک تحصیلی'));
+  } finally {
+    isDeleting.value = false;
+  }
 }
 
 function handleVerified(updatedQual: IAcademicQualification) {
@@ -765,6 +828,16 @@ function getStatusLabel(status?: string): string {
                     <span class="font-semibold text-slate-700 dark:text-slate-300">{{ item.institution || 'دانشگاه نامشخص' }}</span>
                     <span v-if="item.city" class="text-slate-400">• شهر: {{ item.city }}</span>
                   </div>
+                  <div v-if="item.certificateFile" class="pt-0.5">
+                    <button
+                      type="button"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+                      @click.stop="openCertificatePreview(item)"
+                    >
+                      <FileCheck class="w-3 h-3" />
+                      <span>مشاهده گواهینامه پیوست</span>
+                    </button>
+                  </div>
                 </div>
               </td>
 
@@ -848,11 +921,33 @@ function getStatusLabel(status?: string): string {
       :qualification="activeQualificationForTimeline"
     />
 
+    <!-- Certificate Preview Modal -->
+    <CertificatePreviewModal
+      v-model:open="isCertPreviewOpen"
+      :file-url="activeQualificationForCert?.certificateFile"
+      :title="activeQualificationForCert?.title || 'گواهینامه مدرک تحصیلی'"
+      :member-name="getMemberInfo(activeQualificationForCert?.memberId, activeQualificationForCert).displayName"
+      z-index="z-[90]"
+    />
+
     <!-- Member Detail Drawer -->
     <MemberDetailDrawer
       v-model:open="isMemberDrawerOpen"
       :member-id="selectedMemberIdForDrawer"
       @updated="loadQualifications"
+    />
+
+    <!-- Confirm Delete Dialog (SuperAdmin) -->
+    <ConfirmDialog
+      :open="Boolean(itemToDelete)"
+      title="حذف مدرک تحصیلی"
+      :description="`آیا از حذف مدرک «${itemToDelete?.title || ''}» و فایل پیوست آن اطمینان دارید؟ این عملیات قابل بازگشت نیست.`"
+      confirm-text="بله، حذف مدرک"
+      cancel-text="انصراف"
+      danger
+      :loading="isDeleting"
+      @confirm="executeDeleteQualification"
+      @cancel="itemToDelete = null"
     />
   </div>
 </template>

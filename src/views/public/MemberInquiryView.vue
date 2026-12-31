@@ -483,11 +483,30 @@ function goToHome() {
               <div class="flex-1 text-center sm:text-right space-y-2.5 sm:space-y-3 w-full print:text-right print:space-y-1.5">
                 <div>
                   <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 print:justify-start print:gap-1.5">
+                    <span
+                      v-if="inquiryResult.isSubMember"
+                      class="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-md text-3xs font-black bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 print:text-[10px] print:border-slate-400 print:text-slate-900"
+                    >
+                      عضو زیرمجموعه ({{ inquiryResult.subMemberTypeLabel }})
+                    </span>
                     <span class="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-md text-3xs font-black bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 border border-brand-200 dark:border-brand-800 print:text-[10px] print:border-slate-400 print:text-slate-900">
                       {{ inquiryResult.natureOfMembershipName || 'عضو حقیقی' }}
                     </span>
                     <span v-if="inquiryResult.membershipTypeName" class="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-md text-3xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 print:text-[10px] print:border print:border-slate-300 print:text-slate-800">
                       {{ inquiryResult.membershipTypeName }}
+                    </span>
+                  </div>
+
+                  <!-- Parent Member Attribution Banner for Sub-Members -->
+                  <div
+                    v-if="inquiryResult.isSubMember && inquiryResult.parentMemberInfo"
+                    class="mt-2 rounded-lg border border-indigo-200/80 bg-indigo-50/70 dark:border-indigo-800/60 dark:bg-indigo-950/30 px-3 py-2 text-xs text-indigo-900 dark:text-indigo-200 print:border-slate-400 print:bg-slate-100 print:text-slate-900"
+                  >
+                    <span class="font-semibold">وابسته به عضو اصلی:</span>
+                    <strong class="mx-1 font-black">{{ inquiryResult.parentMemberInfo.fullName }}</strong>
+                    <span v-if="inquiryResult.parentMemberInfo.companyName" class="mx-1">({{ inquiryResult.parentMemberInfo.companyName }})</span>
+                    <span class="mx-1 text-indigo-700 dark:text-indigo-300 font-mono font-bold" dir="ltr">
+                      [کد عضویت: {{ inquiryResult.parentMemberInfo.memberCode }}]
                     </span>
                   </div>
 

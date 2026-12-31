@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted, computed } from 'vue';
 import { membersApi } from '@/api';
-import { useLookupsStore, useNotificationStore } from '@/stores';
+import { useLookupsStore, useNotificationStore, useAuthStore } from '@/stores';
 import type {
   Member,
   IMemberSkill,
@@ -73,6 +73,7 @@ const emit = defineEmits<{
 
 const lookupsStore = useLookupsStore();
 const notificationStore = useNotificationStore();
+const authStore = useAuthStore();
 
 const skills = ref<IMemberSkill[]>([]);
 const isLoading = ref(false);
@@ -304,14 +305,16 @@ function getSkillActionItems(skill: IMemberSkill): ActionItem[] {
     });
   }
 
-  items.push({
-    label: 'حذف مهارت',
-    icon: Trash2,
-    danger: true,
-    divider: props.allowVerify,
-    disabled: !isEditable,
-    onClick: () => handleConfirmDelete(skill),
-  });
+  if (isTimeRestricted.value || authStore.isSuperAdmin) {
+    items.push({
+      label: 'حذف مهارت',
+      icon: Trash2,
+      danger: true,
+      divider: props.allowVerify,
+      disabled: !isEditable,
+      onClick: () => handleConfirmDelete(skill),
+    });
+  }
 
   return items;
 }

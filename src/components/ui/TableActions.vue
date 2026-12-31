@@ -100,9 +100,9 @@ const sizeIconClasses = computed(() => {
 function updateCoords() {
   if (!triggerRef.value) return;
   const rect = triggerRef.value.getBoundingClientRect();
-  const menuWidth = 195;
+  const menuWidth = menuRef.value?.offsetWidth || 208;
   const approxItemHeight = 36;
-  const menuHeight = (props.items.length || 2) * approxItemHeight + 16;
+  const menuHeight = menuRef.value?.offsetHeight || (props.items.length || 2) * approxItemHeight + 16;
   const spaceBelow = window.innerHeight - rect.bottom;
 
   let top = rect.bottom + 4;
@@ -110,11 +110,8 @@ function updateCoords() {
     top = rect.top - menuHeight - 4;
   }
 
-  // RTL preferred: align right edge of menu with right edge of button if possible
-  let left = rect.right - menuWidth;
-  if (left < 8) {
-    left = rect.left;
-  }
+  // Align inward relative to viewport half so RTL left-side triggers open inside the card/modal
+  let left = rect.left < window.innerWidth / 2 ? rect.left : rect.right - menuWidth;
   if (left + menuWidth > window.innerWidth - 8) {
     left = window.innerWidth - menuWidth - 8;
   }
@@ -128,6 +125,9 @@ function updateCoords() {
 function openMenu() {
   updateCoords();
   isOpen.value = true;
+  nextTick(() => {
+    updateCoords();
+  });
 }
 
 function closeMenu() {
@@ -251,7 +251,7 @@ onUnmounted(() => {
           <div
             v-if="isOpen"
             ref="menuRef"
-            class="fixed z-50 min-w-48 bg-surface-container-lowest dark:bg-surface-container-high rounded-xl m3-elevation-2 border border-outline-variant py-1 text-xs text-right overflow-hidden select-none"
+            class="fixed z-[120] min-w-48 bg-surface-container-lowest dark:bg-surface-container-high rounded-xl m3-elevation-2 border border-outline-variant py-1 text-xs text-right overflow-hidden select-none"
             :style="{ top: `${coords.top}px`, left: `${coords.left}px` }"
             dir="rtl"
             role="menu"

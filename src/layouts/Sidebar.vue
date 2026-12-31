@@ -133,6 +133,10 @@ const isAllMembersActive = computed(() => {
   );
 });
 
+const isSubMembersPageActive = computed(() => {
+  return route.path.startsWith('/admin/members/sub-members');
+});
+
 const isQualificationsDeskActive = computed(() => {
   return (
     route.path.startsWith('/admin/desk/qualifications') ||
@@ -439,6 +443,26 @@ function navigateToLookups(tab?: string) {
                     ]"
                   ></span>
                   <span class="truncate">{{ mType.title }}</span>
+                </button>
+
+                <!-- Sub-Members Directory & Lookup -->
+                <button
+                  type="button"
+                  :class="[
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
+                    isSubMembersPageActive
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
+                  ]"
+                  @click="navigateTo('/admin/members/sub-members')"
+                >
+                  <span
+                    :class="[
+                      'w-1.5 h-1.5 rounded-full shrink-0',
+                      isSubMembersPageActive ? 'bg-primary' : 'bg-outline',
+                    ]"
+                  ></span>
+                  <span class="truncate">اعضای زیرمجموعه</span>
                 </button>
               </div>
             </div>

@@ -23,6 +23,12 @@ import type {
   IUpdateMemberSkillPayload,
   IVerifySkillPayload,
   ISkillDeskFilterParams,
+  SubMember,
+  SubMemberType,
+  SubMemberFilterParams,
+  SubMemberLookupResult,
+  CreateSubMemberPayload,
+  UpdateSubMemberPayload,
 } from '@/types';
 import {
   getStoredMemberSkills,
@@ -176,11 +182,13 @@ export const membersApi = {
 
   async addMemberQualification(
     memberId: string,
-    data: ICreateAcademicQualificationPayload
+    data: ICreateAcademicQualificationPayload | FormData
   ): Promise<ApiResponse<IAcademicQualification>> {
+    const isFormData = data instanceof FormData;
     const response = await apiClient.post<ApiResponse<IAcademicQualification>>(
       `/members/${memberId}/academic-qualifications`,
-      data
+      data,
+      isFormData ? { headers: { 'Content-Type': 'multipart/form-data' } } : undefined
     );
     return response.data;
   },
@@ -188,11 +196,13 @@ export const membersApi = {
   async updateMemberQualification(
     memberId: string,
     qualificationId: string,
-    data: IUpdateAcademicQualificationPayload
+    data: IUpdateAcademicQualificationPayload | FormData
   ): Promise<ApiResponse<IAcademicQualification>> {
+    const isFormData = data instanceof FormData;
     const response = await apiClient.put<ApiResponse<IAcademicQualification>>(
       `/members/${memberId}/academic-qualifications/${qualificationId}`,
-      data
+      data,
+      isFormData ? { headers: { 'Content-Type': 'multipart/form-data' } } : undefined
     );
     return response.data;
   },
@@ -759,5 +769,103 @@ export const membersApi = {
       return this.verifyMemberSkill(mId, skillId, payload);
     }
     throw new Error('Skill not found');
+  },
+
+  // =========================================================================
+  // Member Sub-Members (Family & Employees) Endpoints
+  // =========================================================================
+
+  async getMemberSubMembers(
+    memberId: string,
+    type?: SubMemberType | ''
+  ): Promise<
+    ApiResponse<SubMember[]> & {
+      meta?: { total: number; allowedTypes: SubMemberType[]; canAddEmployees: boolean };
+    }
+  > {
+    const params = type ? { type } : undefined;
+    const response = await apiClient.get(`/members/${memberId}/sub-members`, { params });
+    return response.data;
+  },
+
+  async addMemberSubMember(
+    memberId: string,
+    payload: CreateSubMemberPayload
+  ): Promise<ApiResponse<SubMember>> {
+    const formData = new FormData();
+    formData.append('type', payload.type);
+    formData.append('firstName', payload.firstName);
+    formData.append('lastName', payload.lastName);
+    formData.append('nationalCode', payload.nationalCode);
+    if (payload.fatherName !== undefined) {
+      formData.append('fatherName', payload.fatherName);
+    }
+    if (payload.birthDate) {
+      formData.append('birthDate', payload.birthDate);
+    }
+    if (payload.photo) {
+      formData.append('photo', payload.photo);
+    }
+
+    const response = await apiClient.post<ApiResponse<SubMember>>(
+      `/members/${memberId}/sub-members`,
+      formData,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    );
+    return response.data;
+  },
+
+  async updateMemberSubMember(
+    memberId: string,
+    subMemberId: string,
+    payload: UpdateSubMemberPayload
+  ): Promise<ApiResponse<SubMember>> {
+    const formData = new FormData();
+    if (payload.type !== undefined) formData.append('type', payload.type);
+    if (payload.firstName !== undefined) formData.append('firstName', payload.firstName);
+    if (payload.lastName !== undefined) formData.append('lastName', payload.lastName);
+    if (payload.fatherName !== undefined) formData.append('fatherName', payload.fatherName);
+    if (payload.nationalCode !== undefined) formData.append('nationalCode', payload.nationalCode);
+    if (payload.birthDate !== undefined) {
+      formData.append('birthDate', payload.birthDate || '');
+    }
+    if (payload.removePhoto) {
+      formData.append('removePhoto', 'true');
+    }
+    if (payload.photo) {
+      formData.append('photo', payload.photo);
+    }
+
+    const response = await apiClient.put<ApiResponse<SubMember>>(
+      `/members/${memberId}/sub-members/${subMemberId}`,
+      formData,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    );
+    return response.data;
+  },
+
+  async deleteMemberSubMember(
+    memberId: string,
+    subMemberId: string
+  ): Promise<ApiResponse<SubMember>> {
+    const response = await apiClient.delete<ApiResponse<SubMember>>(
+      `/members/${memberId}/sub-members/${subMemberId}`
+    );
+    return response.data;
+  },
+
+  async getAllSubMembers(params?: SubMemberFilterParams): Promise<ApiResponse<SubMember[]>> {
+    const response = await apiClient.get<ApiResponse<SubMember[]>>('/members/sub-members', {
+      params,
+    });
+    return response.data;
+  },
+
+  async lookupSubMemberByCode(code: string): Promise<ApiResponse<SubMemberLookupResult>> {
+    const response = await apiClient.get<ApiResponse<SubMemberLookupResult>>(
+      '/members/sub-members/lookup',
+      { params: { code } }
+    );
+    return response.data;
   },
 };

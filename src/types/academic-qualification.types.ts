@@ -56,6 +56,7 @@ export interface IAcademicQualification {
   graduationYear?: number;
   gpa?: number;
   description?: string;
+  certificateFile?: string;
   verificationStatus: QualificationVerificationStatus;
   verifiedBy?: IAdminSummary | string | null;
   verifiedAt?: string | null;
@@ -78,6 +79,7 @@ export interface ICreateAcademicQualificationPayload {
   graduationYear?: number;
   gpa?: number;
   description?: string;
+  certificateFile?: string;
 }
 
 // Form payload for Update

@@ -1,4 +1,5 @@
 import type { MemberStatus } from './member';
+import type { SubMemberType } from './sub-member.types';
 
 export interface MemberInquiryPayload {
   memberCode: string;
@@ -33,4 +34,16 @@ export interface MemberInquiryResult {
   inquiryCode: string;
   inquiryTimestamp: string;
   inquiryDateJalali: string;
+  /** Present when the inquired code belongs to a sub-member */
+  isSubMember?: boolean;
+  subMemberType?: SubMemberType;
+  subMemberTypeLabel?: string;
+  subMemberBirthDateJalali?: string;
+  parentMemberInfo?: {
+    memberCode: string;
+    fullName: string;
+    companyName?: string;
+    membershipTypeName?: string;
+    statusLabel: string;
+  };
 }

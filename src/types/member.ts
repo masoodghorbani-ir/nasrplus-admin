@@ -10,6 +10,7 @@ import type {
 } from './lookups';
 import type { IAcademicQualification } from './academic-qualification.types';
 import type { Company } from './company';
+import type { SubMember } from './sub-member.types';
 
 export type MemberStatus =
   | 'PENDING'
@@ -95,6 +96,7 @@ export interface Member {
   notes?: string;
   addresses?: MemberAddress[];
   telephones?: MemberTelephone[];
+  subMembers?: SubMember[];
   createdAt?: string;
   updatedAt?: string;
 }

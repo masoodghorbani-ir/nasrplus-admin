@@ -33,6 +33,7 @@ import {
 } from '@/utils/formatters';
 import {
   User,
+  Users,
   MapPin,
   Phone,
   Plus,
@@ -56,12 +57,13 @@ import { getStoredMemberQualifications } from '@/utils/qualifications';
 import { getStoredMemberSkills } from '@/utils/skills';
 import MemberQualificationsTab from './components/MemberQualificationsTab.vue';
 import MemberSkillsTab from './components/MemberSkillsTab.vue';
+import MemberSubMembersTab from './components/MemberSubMembersTab.vue';
 import { MemberAvatar, MemberPhotoModal } from './components';
 
 interface Props {
   open: boolean;
   memberId: string | null;
-  initialTab?: 'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills';
+  initialTab?: 'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills' | 'sub-members';
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -81,8 +83,9 @@ const notificationStore = useNotificationStore();
 
 const member = ref<Member | null>(null);
 const isLoading = ref(false);
-const activeTab = ref<'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills'>(props.initialTab);
+const activeTab = ref<'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills' | 'sub-members'>(props.initialTab);
 const memberSkillsCount = ref(0);
+const memberSubMembersCount = ref(0);
 
 // Address management state
 const addresses = ref<MemberAddress[]>([]);
@@ -212,6 +215,7 @@ async function loadMemberDetails() {
       member.value = res.data;
       addresses.value = res.data.addresses || [];
       telephones.value = res.data.telephones || [];
+      memberSubMembersCount.value = res.data.subMembers?.length || 0;
       if (res.data.companyInformation) {
         resolveCompanyDetails(res.data.companyInformation);
       } else {
@@ -798,6 +802,26 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
             class="px-1.5 py-0.2 rounded-full bg-brand-100 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 text-[10px] tabular-nums font-bold"
           >
             {{ toPersianDigits(memberSkillsCount) }}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          :class="[
+            'flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap border outline-none focus:outline-none focus-visible:outline-none focus:ring-0 active:outline-none select-none',
+            activeTab === 'sub-members'
+              ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-2xs border-indigo-200/80 dark:border-indigo-800/80'
+              : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50',
+          ]"
+          @click="activeTab = 'sub-members'"
+        >
+          <Users class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          اعضای زیرمجموعه
+          <span
+            v-if="memberSubMembersCount"
+            class="px-1.5 py-0.2 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[10px] tabular-nums font-bold"
+          >
+            {{ toPersianDigits(memberSubMembersCount) }}
           </span>
         </button>
       </div>
@@ -1399,6 +1423,16 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
           :member-id="member._id"
           :member="member"
           @updated="loadMemberDetails(); loadMemberSkillsCount(); emit('updated');"
+        />
+      </div>
+
+      <div v-else-if="activeTab === 'sub-members'" class="space-y-4">
+        <!-- Tab 6: Member Sub-Members (Employees & Family) -->
+        <MemberSubMembersTab
+          v-if="member && member._id"
+          :member-id="member._id"
+          :member="member"
+          @updated="(count) => { memberSubMembersCount = count; emit('updated'); }"
         />
       </div>
     </div>

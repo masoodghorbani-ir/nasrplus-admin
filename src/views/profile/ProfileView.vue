@@ -10,11 +10,13 @@ import MemberPhotoTab from './components/MemberPhotoTab.vue';
 import MemberChangePasswordTab from './components/MemberChangePasswordTab.vue';
 import MemberQualificationsTab from '@/views/members/components/MemberQualificationsTab.vue';
 import MemberSkillsTab from '@/views/members/components/MemberSkillsTab.vue';
+import MemberSubMembersTab from '@/views/members/components/MemberSubMembersTab.vue';
 import MemberPhotoModal from '@/views/members/components/MemberPhotoModal.vue';
 import { AppLogo } from '@/components/ui';
 import {
   LayoutDashboard,
   User,
+  Users,
   GraduationCap,
   Sparkles,
   Camera,
@@ -24,7 +26,7 @@ import {
   ArrowRight,
 } from 'lucide-vue-next';
 
-type TabKey = 'dashboard' | 'info' | 'qualifications' | 'skills' | 'photo' | 'password';
+type TabKey = 'dashboard' | 'info' | 'sub-members' | 'qualifications' | 'skills' | 'photo' | 'password';
 
 const route = useRoute();
 const router = useRouter();
@@ -39,6 +41,7 @@ const tabContainerRef = ref<HTMLElement | null>(null);
 const tabs = [
   { key: 'dashboard', label: 'پیشخوان', icon: LayoutDashboard },
   { key: 'info', label: 'شناسنامه', icon: User },
+  { key: 'sub-members', label: 'اعضای زیرمجموعه', icon: Users },
   { key: 'qualifications', label: 'مدارک تحصیلی', icon: GraduationCap },
   { key: 'skills', label: 'مهارت‌ها', icon: Sparkles },
   { key: 'photo', label: 'تصویر پرسنلی', icon: Camera },
@@ -76,7 +79,7 @@ function goHome() {
 watch(
   () => route.query.tab,
   (newTab) => {
-    if (newTab && ['dashboard', 'info', 'qualifications', 'skills', 'photo', 'password'].includes(newTab as string)) {
+    if (newTab && ['dashboard', 'info', 'sub-members', 'qualifications', 'skills', 'photo', 'password'].includes(newTab as string)) {
       activeTab.value = newTab as TabKey;
       scrollActiveTabIntoView(newTab as string);
     } else {
@@ -201,6 +204,24 @@ onMounted(async () => {
           v-if="memberAuthStore.member"
           :member="memberAuthStore.member"
         />
+      </div>
+
+      <div v-else-if="activeTab === 'sub-members'" class="space-y-4">
+        <header class="space-y-1">
+          <h2 class="portal-section-title text-base">اعضای زیرمجموعه</h2>
+          <p class="portal-muted leading-relaxed">
+            اعضای زیرمجموعه خود را به سادگی ثبت کنید؛ کد عضویت اختصاصی هر شخص به صورت خودکار بر اساس کد عضویت شما و کد ملی او تولید می‌شود.
+          </p>
+        </header>
+
+        <div class="portal-panel p-4 sm:p-5">
+          <MemberSubMembersTab
+            v-if="memberAuthStore.member"
+            :member-id="memberAuthStore.member._id"
+            :member="memberAuthStore.member"
+            @updated="handleDataUpdated"
+          />
+        </div>
       </div>
 
       <div v-else-if="activeTab === 'qualifications'" class="space-y-4">

@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
-import type { Member, IAcademicQualification, IMemberSkill } from '@/types';
+import type { Member, IAcademicQualification, IMemberSkill, SubMember } from '@/types';
 import { useMemberAuthStore, useLookupsStore } from '@/stores';
 import MemberAvatar from '@/components/ui/MemberAvatar.vue';
 import MemberRankCard from './MemberRankCard.vue';
 import {
   GraduationCap,
   Sparkles,
+  Users,
   Camera,
   Calendar,
   Building2,
@@ -35,7 +36,16 @@ const lookupsStore = useLookupsStore();
 
 const qualifications = ref<IAcademicQualification[]>([]);
 const skills = ref<IMemberSkill[]>([]);
+const subMembers = ref<SubMember[]>([]);
 const isLoadingStats = ref(true);
+
+const employeeSubMembersCount = computed(() =>
+  subMembers.value.filter((s) => s.type === 'EMPLOYEE').length
+);
+
+const familySubMembersCount = computed(() =>
+  subMembers.value.filter((s) => s.type === 'FAMILY').length
+);
 
 const approvedQualsCount = computed(() => {
   return qualifications.value.filter((q) => q.verificationStatus === 'APPROVED').length;
@@ -75,9 +85,10 @@ async function loadOverviewData() {
   if (!props.member?._id) return;
   isLoadingStats.value = true;
   try {
-    const [qualsRes, skillsRes] = await Promise.allSettled([
+    const [qualsRes, skillsRes, subMembersRes] = await Promise.allSettled([
       membersApi.getMemberQualifications(props.member._id),
       membersApi.getMemberSkills(props.member._id),
+      membersApi.getMemberSubMembers(props.member._id),
     ]);
 
     if (qualsRes.status === 'fulfilled' && qualsRes.value.success) {
@@ -85,6 +96,9 @@ async function loadOverviewData() {
     }
     if (skillsRes.status === 'fulfilled' && skillsRes.value.success) {
       skills.value = skillsRes.value.data || [];
+    }
+    if (subMembersRes.status === 'fulfilled' && subMembersRes.value.success) {
+      subMembers.value = subMembersRes.value.data || [];
     }
   } catch {
     // Non-blocking
@@ -208,7 +222,33 @@ onMounted(() => {
         <span v-if="isLoadingStats" class="portal-muted">در حال به‌روزرسانی…</span>
       </div>
 
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <button
+          type="button"
+          class="portal-panel group cursor-pointer p-4 text-right transition hover:border-slate-300 dark:hover:border-slate-700"
+          @click="emit('navigate', 'sub-members')"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <p class="portal-label">اعضای زیرمجموعه</p>
+              <p class="portal-metric">{{ toPersianDigits(subMembers.length) }}</p>
+            </div>
+            <span class="portal-icon-box">
+              <Users class="h-4 w-4" />
+            </span>
+          </div>
+          <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
+            <span class="text-purple-700 dark:text-purple-400">
+              {{ toPersianDigits(familySubMembersCount) }} خانواده
+            </span>
+            <span v-if="employeeSubMembersCount > 0" class="text-brand-700 dark:text-brand-400">
+              {{ toPersianDigits(employeeSubMembersCount) }} کارمند
+            </span>
+            <span v-else class="text-slate-500 dark:text-slate-400">
+              مدیریت و ثبت
+            </span>
+          </div>
+        </button>
         <button
           type="button"
           class="portal-panel group cursor-pointer p-4 text-right transition hover:border-slate-300 dark:hover:border-slate-700"
