@@ -437,10 +437,10 @@ onMounted(async () => {
     <!-- Header Title & Action Buttons -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
       <div>
-        <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+        <h1 class="m3-page-title">
           مدیریت اعضای سازمان نظام صنفی رایانه‌ای
         </h1>
-        <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p class="mt-1 m3-page-subtitle">
           مشاهده، جستجو، ثبت و مدیریت پرونده‌های عضویت حقیقی و حقوقی
         </p>
       </div>
@@ -499,9 +499,7 @@ onMounted(async () => {
     </div>
 
     <!-- Search & Filters Bar Card -->
-    <div
-      class="p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs space-y-4"
-    >
+    <div class="m3-toolbar sm:p-5 space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
         <!-- Search Query Input -->
         <div class="sm:col-span-2 lg:col-span-3 xl:col-span-2">
@@ -610,9 +608,7 @@ onMounted(async () => {
     </div>
 
     <!-- Members Data Table Card -->
-    <div
-      class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xs overflow-hidden"
-    >
+    <div class="m3-table-card">
       <div class="overflow-x-auto">
         <table class="w-full text-right text-xs">
           <thead>
@@ -623,7 +619,7 @@ onMounted(async () => {
               <th class="py-3.5 px-4">ماهیت عضویت</th>
               <th class="py-3.5 px-4">نوع عضویت</th>
               <th class="py-3.5 px-4">رسته تخصصی</th>
-              <th class="py-3.5 px-4">رتبه صنفی</th>
+              <th class="py-3.5 px-4">رتبه در نصر پلاس</th>
               <th class="py-3.5 px-4">درجه تحصیلی</th>
               <th class="py-3.5 px-4">وضعیت</th>
               <th class="py-3.5 px-4 text-left">عملیات</th>

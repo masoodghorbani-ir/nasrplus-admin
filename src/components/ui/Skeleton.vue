@@ -10,17 +10,17 @@ withDefaults(defineProps<Props>(), {
   rows: 1,
   height: 'h-4',
   width: 'w-full',
-  rounded: 'rounded-md',
+  rounded: 'rounded-lg',
 });
 </script>
 
 <template>
-  <div class="space-y-2">
+  <div class="space-y-2" aria-busy="true">
     <div
       v-for="i in rows"
       :key="i"
       :class="[
-        'bg-slate-200 dark:bg-slate-800 animate-pulse',
+        'bg-surface-container-highest animate-pulse',
         height,
         width,
         rounded,

@@ -48,16 +48,16 @@ const coords = ref({ top: 0, left: 0 });
 const primaryVariantClasses = computed(() => {
   switch (props.primaryVariant) {
     case 'primary':
-      return 'bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 border border-brand-600 shadow-xs shadow-brand-600/20';
+      return 'bg-primary text-on-primary hover:bg-primary-hover border border-primary';
     case 'outline':
-      return 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-brand-600 dark:hover:text-brand-400';
+      return 'bg-surface-container-lowest dark:bg-surface-container text-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high border border-outline-variant hover:border-outline';
     case 'default':
-      return 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
+      return 'bg-surface-container text-on-surface hover:bg-surface-container-high border border-outline-variant';
     case 'danger':
-      return 'bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800';
+      return 'bg-error-container text-on-error-container hover:opacity-90 border border-error/20';
     case 'brand':
     default:
-      return 'bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-950/50 dark:text-brand-300 dark:hover:bg-brand-900/60 border border-brand-200/80 dark:border-brand-800/80';
+      return 'bg-secondary-container text-on-secondary-container hover:brightness-95 dark:hover:brightness-110 border border-transparent';
   }
 });
 
@@ -200,7 +200,7 @@ onUnmounted(() => {
         type="button"
         :disabled="primaryDisabled"
         :class="[
-          'inline-flex items-center gap-1.5 rounded-lg font-medium transition-all duration-150 select-none shadow-xs',
+          'inline-flex items-center gap-1.5 rounded-lg font-medium m3-transition active:scale-[0.98] select-none',
           primaryDisabled ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'cursor-pointer',
           sizeButtonClasses,
           primaryVariantClasses
@@ -223,12 +223,12 @@ onUnmounted(() => {
         ref="triggerRef"
         type="button"
         :class="[
-          'inline-flex items-center justify-center rounded-lg transition-all duration-150 cursor-pointer select-none shadow-xs',
+          'inline-flex items-center justify-center rounded-lg m3-transition cursor-pointer select-none',
           sizeTriggerClasses,
-          'border border-slate-200 dark:border-slate-700/80',
+          'border border-outline-variant',
           isOpen
-            ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 ring-2 ring-brand-500/20 border-brand-400 dark:border-brand-600'
-            : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+            ? 'bg-surface-container-high text-on-surface ring-2 ring-primary/20 border-primary'
+            : 'bg-surface-container-lowest dark:bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high'
         ]"
         :title="menuTitle"
         aria-haspopup="menu"
@@ -251,7 +251,7 @@ onUnmounted(() => {
           <div
             v-if="isOpen"
             ref="menuRef"
-            class="fixed z-50 min-w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 py-1 text-xs text-right overflow-hidden select-none"
+            class="fixed z-50 min-w-48 bg-surface-container-lowest dark:bg-surface-container-high rounded-xl m3-elevation-2 border border-outline-variant py-1 text-xs text-right overflow-hidden select-none"
             :style="{ top: `${coords.top}px`, left: `${coords.left}px` }"
             dir="rtl"
             role="menu"
@@ -259,18 +259,18 @@ onUnmounted(() => {
             <template v-for="(item, idx) in items" :key="idx">
               <div
                 v-if="item.divider"
-                class="my-1 border-t border-slate-100 dark:border-slate-800"
+                class="my-1 border-t border-outline-variant/60"
               />
               <button
                 type="button"
                 role="menuitem"
                 :disabled="item.disabled"
                 :class="[
-                  'w-full flex items-center gap-2.5 px-3 py-2 text-right transition-colors cursor-pointer',
+                  'w-full flex items-center gap-2.5 px-3 py-2 text-right m3-transition cursor-pointer',
                   item.disabled ? 'opacity-40 cursor-not-allowed' : '',
                   item.danger
-                    ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:text-slate-100'
+                    ? 'text-error hover:bg-error-container hover:text-on-error-container'
+                    : 'text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest'
                 ]"
                 @click.stop="handleItemClick(item)"
               >
@@ -279,7 +279,7 @@ onUnmounted(() => {
                   v-if="item.icon"
                   :class="[
                     'w-3.5 h-3.5 shrink-0',
-                    item.danger ? 'text-rose-500' : 'text-slate-400 dark:text-slate-500'
+                    item.danger ? 'text-error' : 'text-on-surface-variant'
                   ]"
                 />
                 <span class="font-medium flex-1">{{ item.label }}</span>

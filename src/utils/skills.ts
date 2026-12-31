@@ -38,11 +38,11 @@ export function getSelfAssessmentInfo(percentage: number | null | undefined): IS
       min: 1,
       max: 39,
       colorName: 'blue',
-      badgeClass: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800',
-      progressBarClass: 'bg-gradient-to-r from-blue-500 to-indigo-500',
-      textColorClass: 'text-blue-600 dark:text-blue-400',
-      bgLightClass: 'bg-blue-50 dark:bg-blue-950/40',
-      borderColorClass: 'border-blue-200 dark:border-blue-800',
+      badgeClass: 'bg-info-container text-on-info-container border-info/20',
+      progressBarClass: 'bg-info',
+      textColorClass: 'text-info',
+      bgLightClass: 'bg-info-container',
+      borderColorClass: 'border-info/20',
     };
   }
 
@@ -53,11 +53,11 @@ export function getSelfAssessmentInfo(percentage: number | null | undefined): IS
       min: 40,
       max: 69,
       colorName: 'amber',
-      badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800',
-      progressBarClass: 'bg-gradient-to-r from-amber-500 to-orange-500',
-      textColorClass: 'text-amber-600 dark:text-amber-400',
-      bgLightClass: 'bg-amber-50 dark:bg-amber-950/40',
-      borderColorClass: 'border-amber-200 dark:border-amber-800',
+      badgeClass: 'bg-warning-container text-on-warning-container border-warning/20',
+      progressBarClass: 'bg-warning',
+      textColorClass: 'text-warning',
+      bgLightClass: 'bg-warning-container',
+      borderColorClass: 'border-warning/20',
     };
   }
 
@@ -68,11 +68,11 @@ export function getSelfAssessmentInfo(percentage: number | null | undefined): IS
       min: 70,
       max: 89,
       colorName: 'emerald',
-      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800',
-      progressBarClass: 'bg-gradient-to-r from-teal-500 to-emerald-500',
-      textColorClass: 'text-emerald-600 dark:text-emerald-400',
-      bgLightClass: 'bg-emerald-50 dark:bg-emerald-950/40',
-      borderColorClass: 'border-emerald-200 dark:border-emerald-800',
+      badgeClass: 'bg-success-container text-on-success-container border-success/20',
+      progressBarClass: 'bg-success',
+      textColorClass: 'text-success',
+      bgLightClass: 'bg-success-container',
+      borderColorClass: 'border-success/20',
     };
   }
 
@@ -82,11 +82,11 @@ export function getSelfAssessmentInfo(percentage: number | null | undefined): IS
     min: 90,
     max: 100,
     colorName: 'purple',
-    badgeClass: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800',
-    progressBarClass: 'bg-gradient-to-r from-purple-500 to-indigo-600',
-    textColorClass: 'text-purple-600 dark:text-purple-400',
-    bgLightClass: 'bg-purple-50 dark:bg-purple-950/40',
-    borderColorClass: 'border-purple-200 dark:border-purple-800',
+    badgeClass: 'bg-primary-container text-on-primary-container border-primary/20',
+    progressBarClass: 'bg-primary',
+    textColorClass: 'text-primary',
+    bgLightClass: 'bg-primary-container',
+    borderColorClass: 'border-primary/20',
   };
 }
 
@@ -98,23 +98,23 @@ export function getSkillStatusInfo(status?: SkillVerificationStatus | string) {
     case 'APPROVED':
       return {
         label: 'تائید شده',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-        dotClass: 'bg-emerald-500',
+        badgeClass: 'bg-success-container text-on-success-container border-success/20',
+        dotClass: 'bg-success',
         iconName: 'CheckCircle2',
       };
     case 'REJECTED':
       return {
         label: 'رد شده',
-        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
-        dotClass: 'bg-rose-500',
+        badgeClass: 'bg-error-container text-on-error-container border-error/20',
+        dotClass: 'bg-error',
         iconName: 'XCircle',
       };
     case 'PENDING':
     default:
       return {
         label: 'در انتظار تائید کارشناس',
-        badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
-        dotClass: 'bg-amber-500',
+        badgeClass: 'bg-warning-container text-on-warning-container border-warning/20',
+        dotClass: 'bg-warning',
         iconName: 'Clock',
       };
   }

@@ -64,25 +64,25 @@ onUnmounted(() => {
       class="fixed inset-0 z-50 overflow-hidden"
       dir="rtl"
     >
-      <!-- Backdrop -->
+      <!-- Opaque-tinted M3 Scrim -->
       <Transition
-        enter-active-class="transition-opacity duration-300 ease-out"
+        enter-active-class="transition-opacity duration-200 ease-out"
         enter-from-class="opacity-0"
         enter-to-class="opacity-100"
-        leave-active-class="transition-opacity duration-200 ease-in"
+        leave-active-class="transition-opacity duration-150 ease-in"
         leave-from-class="opacity-100"
         leave-to-class="opacity-0"
       >
         <div
-          class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm"
+          class="fixed inset-0 m3-scrim"
           @click="close"
         />
       </Transition>
 
       <div class="fixed inset-y-0 right-0 max-w-full flex pl-10 pointer-events-none">
-        <!-- Sliding panel -->
+        <!-- Sliding Side Sheet -->
         <Transition
-          enter-active-class="transform transition ease-out duration-300"
+          enter-active-class="transform transition ease-out duration-250"
           enter-from-class="translate-x-full"
           enter-to-class="translate-x-0"
           leave-active-class="transform transition ease-in duration-200"
@@ -91,18 +91,18 @@ onUnmounted(() => {
         >
           <div
             :class="[
-              'w-screen bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 pointer-events-auto flex flex-col',
+              'w-screen bg-surface-container-lowest dark:bg-surface-container-low m3-elevation-3 border-l border-outline-variant pointer-events-auto flex flex-col',
               width,
             ]"
           >
             <!-- Header -->
-            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant shrink-0">
               <slot name="header">
                 <div>
-                  <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
+                  <h3 class="text-base font-semibold text-on-surface">
                     {{ title }}
                   </h3>
-                  <p v-if="subtitle" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p v-if="subtitle" class="mt-0.5 text-xs text-on-surface-variant">
                     {{ subtitle }}
                   </p>
                 </div>
@@ -110,7 +110,8 @@ onUnmounted(() => {
 
               <button
                 type="button"
-                class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                class="h-9 w-9 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high rounded-full m3-transition cursor-pointer"
+                aria-label="بستن"
                 @click="close"
               >
                 <X class="w-5 h-5" />
@@ -125,7 +126,7 @@ onUnmounted(() => {
             <!-- Footer -->
             <div
               v-if="$slots.footer"
-              class="flex items-center justify-end gap-3 px-6 py-4 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 shrink-0"
+              class="flex items-center justify-end gap-2.5 px-6 py-4 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant shrink-0"
             >
               <slot name="footer" />
             </div>

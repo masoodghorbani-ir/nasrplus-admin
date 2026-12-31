@@ -176,25 +176,12 @@ function goToHome() {
 
 <template>
   <div
-    class="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100 transition-colors selection:bg-brand-500 selection:text-white"
+    class="min-h-screen flex flex-col justify-between bg-surface font-sans text-on-surface m3-transition selection:bg-primary selection:text-on-primary"
     dir="rtl"
   >
-    <!-- Background Decorative Glow Elements (Hidden on print) -->
-    <div class="print:hidden absolute inset-0 pointer-events-none overflow-hidden">
-      <div
-        class="absolute -top-32 right-1/2 translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-brand-500/15 via-brand-500/5 to-transparent blur-3xl dark:from-brand-600/10 dark:via-brand-600/5 rounded-full"
-      />
-      <div
-        class="absolute -bottom-40 -left-20 w-80 h-80 bg-emerald-500/10 blur-3xl rounded-full dark:bg-emerald-500/5"
-      />
-      <div
-        class="absolute -bottom-40 -right-20 w-80 h-80 bg-brand-500/10 blur-3xl rounded-full dark:bg-brand-500/5"
-      />
-    </div>
-
     <!-- Top Navigation Header (Hidden on print) -->
     <header
-      class="print:hidden w-full backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80 sticky top-0 z-30 transition-colors"
+      class="print:hidden w-full bg-surface-container-lowest dark:bg-surface-container border-b border-outline-variant sticky top-0 z-30 m3-transition"
     >
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
         <!-- Logo & Title -->
@@ -333,7 +320,7 @@ function goToHome() {
               <button
                 type="submit"
                 :disabled="isLoading"
-                class="w-full h-11 sm:h-12 rounded-xl sm:rounded-2xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-brand-600/30 hover:shadow-xl hover:shadow-brand-600/40 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                class="w-full h-11 sm:h-12 rounded-xl bg-primary hover:bg-primary-hover active:bg-primary-active text-on-primary font-semibold text-sm sm:text-base flex items-center justify-center gap-2 m3-transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <div
                   v-if="isLoading"
@@ -376,7 +363,7 @@ function goToHome() {
             <!-- Print Button -->
             <button
               type="button"
-              class="h-10 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md shadow-brand-600/25 transition-all cursor-pointer"
+              class="h-10 px-4 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-xs sm:text-sm font-medium flex items-center justify-center gap-2 m3-transition cursor-pointer"
               title="چاپ یا ذخیره نسخه چاپی PDF"
               @click="printCertificate"
             >
@@ -392,7 +379,7 @@ function goToHome() {
           class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-xl relative overflow-hidden transition-colors print:border-2 print:border-slate-900 print:shadow-none print:rounded-lg print:max-w-none print:w-full print:bg-white print:text-slate-900"
         >
           <!-- Top Watermark / Security Header Stripe -->
-          <div class="h-2 bg-gradient-to-r from-slate-800 via-brand-700 to-slate-800 print:h-2 print:bg-slate-900" />
+          <div class="h-1.5 bg-primary print:h-2 print:bg-slate-900" />
 
           <div class="p-3.5 sm:p-8 space-y-4 sm:space-y-6 print:p-4.5 print:space-y-3.5">
             <!-- 1. Formal Certificate Header -->
@@ -591,9 +578,9 @@ function goToHome() {
                     </span>
                   </div>
 
-                  <!-- 5. رتبه و پایه صنفی -->
+                  <!-- 5. رتبه در نصر پلاس -->
                   <div class="p-2.5 sm:p-3.5 flex flex-row items-center justify-between sm:flex-col sm:items-start sm:justify-between gap-2 sm:gap-1 print:flex-col print:items-start print:p-2 print:gap-0.5">
-                    <span class="text-3xs text-slate-400 dark:text-slate-500 font-medium shrink-0 print:text-[9.5px] print:text-slate-600">رتبه و پایه صنفی</span>
+                    <span class="text-3xs text-slate-400 dark:text-slate-500 font-medium shrink-0 print:text-[9.5px] print:text-slate-600">رتبه در نصر پلاس</span>
                     <span
                       class="text-xs sm:text-sm font-bold text-left sm:text-right print:text-[11px]"
                       :class="formatFieldValue(inquiryResult.rankName) === 'ثبت نشده' ? 'text-slate-400 dark:text-slate-500 font-normal print:text-slate-500' : 'text-slate-800 dark:text-slate-200 print:text-black print:font-bold'"
@@ -689,11 +676,11 @@ function goToHome() {
     <!-- Photo Zoom Modal -->
     <div
       v-if="showPhotoModal && inquiryResult?.profileImage"
-      class="print:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+      class="print:hidden fixed inset-0 z-50 m3-scrim flex items-center justify-center p-4"
       @click="showPhotoModal = false"
     >
       <div
-        class="relative max-w-sm w-full bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-2xl p-5 border border-slate-200 dark:border-slate-800"
+        class="relative max-w-sm w-full bg-surface-container-lowest dark:bg-surface-container-high rounded-[24px] overflow-hidden m3-elevation-3 p-5 border border-outline-variant"
         @click.stop
       >
         <div class="w-full aspect-[3/4] max-h-[70vh] rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
@@ -719,7 +706,7 @@ function goToHome() {
 
     <!-- Official Footer (Hidden when printing) -->
     <footer
-      class="print:hidden w-full border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xs py-5 px-4 sm:px-6 z-10"
+      class="print:hidden w-full border-t border-outline-variant bg-surface-container-low py-5 px-4 sm:px-6 z-10"
     >
       <div class="max-w-5xl mx-auto flex items-center justify-center text-xs text-slate-500 dark:text-slate-400 text-center">
         <div class="flex items-center gap-2 font-medium">

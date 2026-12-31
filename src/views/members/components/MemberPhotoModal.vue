@@ -15,13 +15,13 @@
       >
         <!-- Backdrop -->
         <div
-          class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"
+          class="fixed inset-0 m3-scrim transition-opacity"
           @click="closeModal"
         />
 
         <!-- Modal Card Container -->
         <div
-          class="relative z-10 w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[92vh] my-auto animate-in fade-in zoom-in-95 duration-200"
+          class="relative z-10 w-full max-w-xl bg-surface-container-lowest dark:bg-surface-container-high rounded-[24px] m3-elevation-3 overflow-hidden border border-outline-variant flex flex-col max-h-[92vh] my-auto"
         >
           <!-- Modal Header -->
           <div
@@ -225,7 +225,7 @@
 
             <!-- Helpful Drag/Zoom instruction hint badge -->
             <div
-              class="absolute bottom-2.5 left-2.5 bg-black/60 backdrop-blur-xs text-white/80 text-[10px] px-2.5 py-1 rounded-lg pointer-events-none flex items-center gap-1"
+              class="absolute bottom-2.5 left-2.5 bg-surface-container-lowest/90 dark:bg-surface-container-high/95 text-on-surface text-[10px] px-2.5 py-1 rounded-lg border border-outline-variant pointer-events-none flex items-center gap-1"
             >
               <span>برای جابجایی بکشید • اسکرول برای بزرگ‌نمایی</span>
             </div>

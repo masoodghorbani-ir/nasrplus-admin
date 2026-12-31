@@ -33,40 +33,24 @@ const rankLevel = computed(() => {
 
 const rankConfig = computed(() => {
   const lvl = rankLevel.value;
-  if (lvl === 1) {
+  if (lvl !== null && lvl >= 1 && lvl <= 10) {
+    const stars = lvl <= 2 ? 3 : lvl <= 5 ? 2 : 1;
     return {
-      title: 'رتبه ۱ عالی نظام صنفی رایانه‌ای',
-      stars: 3,
-      badgeText: 'بالاترین سطح صلاحیت تخصصی',
+      title: rankTitle.value !== '—' ? `${rankTitle.value} در نصر پلاس` : `رتبه ${toPersianDigits(lvl)} در نصر پلاس`,
+      stars,
+      badgeText: 'رتبه در نصر پلاس',
       description:
-        'دارای بالاترین مجوز اجرای کلان‌ترین پروژه‌های نرم‌افزاری و زیرساختی فناوری اطلاعات با سقف نامحدود ریالی.',
-    };
-  }
-  if (lvl === 2) {
-    return {
-      title: 'رتبه ۲ تخصصی نظام صنفی رایانه‌ای',
-      stars: 2,
-      badgeText: 'سطح تخصصی پیشرفته',
-      description:
-        'دارای صلاحیت فنی جهت انعقاد و اجرای پروژه‌های فناوری اطلاعات متوسط تا بزرگ مطابق ضوابط کمیسیون نظارت.',
-    };
-  }
-  if (lvl === 3) {
-    return {
-      title: 'رتبه ۳ تخصصی نظام صنفی رایانه‌ای',
-      stars: 1,
-      badgeText: 'سطح تخصصی پایه',
-      description:
-        'دارای پروانه صلاحیت حرفه‌ای معتبر جهت همکاری در طرح‌ها و مناقصات حوزه فناوری اطلاعات استانی و کشوری.',
+        rankObject.value?.description ||
+        `دارای رتبه ${toPersianDigits(lvl)} (از ۱۰ سطح رتبه‌بندی) در سامانه نصر پلاس.`,
     };
   }
 
   return {
-    title: rankTitle.value !== '—' ? rankTitle.value : 'فاقد رتبه‌بندی صنفی',
+    title: rankTitle.value !== '—' ? rankTitle.value : 'فاقد رتبه در نصر پلاس',
     stars: 0,
-    badgeText: 'در انتظار ارزیابی رتبه‌بندی',
+    badgeText: 'رتبه در نصر پلاس',
     description:
-      'برای احراز رتبه صنفی، مدارک تحصیلی و سوابق مهارتی و گواهینامه‌های خود را در بخش‌های مربوطه تکمیل کنید.',
+      'برای احراز رتبه در نصر پلاس، مدارک تحصیلی و سوابق مهارتی و گواهینامه‌های خود را در بخش‌های مربوطه تکمیل کنید.',
   };
 });
 </script>

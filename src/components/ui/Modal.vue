@@ -109,16 +109,16 @@ const sizeClasses = computed(() => {
         :class="['fixed inset-0 flex items-center justify-center p-4 sm:p-6 overflow-y-auto', zIndex]"
         dir="rtl"
       >
-        <!-- Backdrop -->
+        <!-- Opaque-tinted M3 Scrim -->
         <div
-          class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm transition-opacity"
+          class="fixed inset-0 m3-scrim transition-opacity"
           @click="handleBackdropClick"
         />
 
-        <!-- Dialog Panel -->
+        <!-- M3 Dialog Panel -->
         <div
           :class="[
-            'relative w-full my-8 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh] overflow-hidden transform transition-all',
+            'relative w-full my-8 bg-surface-container-lowest dark:bg-surface-container-high rounded-[24px] m3-elevation-3 border border-outline-variant flex flex-col max-h-[90vh] overflow-hidden transform transition-all',
             sizeClasses,
           ]"
           @click.stop
@@ -126,14 +126,14 @@ const sizeClasses = computed(() => {
           <!-- Header -->
           <div
             v-if="title || $slots.header"
-            class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0"
+            class="flex items-center justify-between px-6 py-4 border-b border-outline-variant shrink-0"
           >
             <slot name="header">
               <div>
-                <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
+                <h3 class="text-base font-semibold text-on-surface">
                   {{ title }}
                 </h3>
-                <p v-if="subtitle" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p v-if="subtitle" class="mt-0.5 text-xs text-on-surface-variant">
                   {{ subtitle }}
                 </p>
               </div>
@@ -142,7 +142,8 @@ const sizeClasses = computed(() => {
             <button
               v-if="closable"
               type="button"
-              class="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              class="h-9 w-9 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest rounded-full m3-transition cursor-pointer"
+              aria-label="بستن"
               @click="close"
             >
               <X class="w-5 h-5" />
@@ -150,14 +151,14 @@ const sizeClasses = computed(() => {
           </div>
 
           <!-- Body -->
-          <div class="px-6 py-5 overflow-y-auto flex-1 text-slate-800 dark:text-slate-200 text-sm">
+          <div class="px-6 py-5 overflow-y-auto flex-1 text-on-surface text-sm">
             <slot />
           </div>
 
           <!-- Footer -->
           <div
             v-if="$slots.footer"
-            class="flex items-center justify-end gap-3 px-6 py-4 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 shrink-0"
+            class="flex items-center justify-end gap-2.5 px-6 py-4 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant shrink-0"
           >
             <slot name="footer" />
           </div>

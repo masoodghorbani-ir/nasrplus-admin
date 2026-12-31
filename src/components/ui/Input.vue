@@ -44,16 +44,16 @@ function handleInput(event: Event) {
     <label
       v-if="label"
       :for="inputId"
-      class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+      class="block text-xs font-medium text-on-surface-variant mb-1.5"
     >
       {{ label }}
-      <span v-if="required" class="text-rose-500 font-bold mr-0.5">*</span>
+      <span v-if="required" class="text-error font-bold mr-0.5">*</span>
     </label>
 
     <div class="relative flex items-center">
       <div
         v-if="$slots.prefix"
-        class="absolute right-3 text-slate-400 dark:text-slate-500 flex items-center pointer-events-none"
+        class="absolute right-3 text-on-surface-variant flex items-center pointer-events-none"
       >
         <slot name="prefix" />
       </div>
@@ -69,13 +69,13 @@ function handleInput(event: Event) {
         :dir="dir"
         :autocomplete="autocomplete"
         :class="[
-          'w-full h-10 px-3.5 text-sm rounded-lg transition-all duration-150',
-          'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500',
+          'w-full h-10 px-3.5 text-sm rounded-xl m3-transition',
+          'bg-surface-container-lowest dark:bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60',
           'border',
           error
-            ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-            : 'border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 focus:border-brand-600 dark:focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20',
-          'focus:outline-none disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed',
+            ? 'border-error focus:border-error focus:ring-2 focus:ring-error/20'
+            : 'border-outline-variant hover:border-outline focus:border-primary focus:ring-2 focus:ring-primary/20',
+          'focus:outline-none disabled:bg-surface-container disabled:opacity-60 disabled:cursor-not-allowed',
           $slots.prefix ? 'pr-10' : '',
           $slots.suffix ? 'pl-10' : '',
         ]"
@@ -86,16 +86,16 @@ function handleInput(event: Event) {
 
       <div
         v-if="$slots.suffix"
-        class="absolute left-3 text-slate-400 dark:text-slate-500 flex items-center"
+        class="absolute left-3 text-on-surface-variant flex items-center"
       >
         <slot name="suffix" />
       </div>
     </div>
 
-    <p v-if="error" class="mt-1 text-xs text-rose-500 font-medium animate-fadeIn">
+    <p v-if="error" class="mt-1 text-xs text-error font-medium">
       {{ error }}
     </p>
-    <p v-else-if="hint" class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+    <p v-else-if="hint" class="mt-1 text-xs text-on-surface-variant">
       {{ hint }}
     </p>
   </div>

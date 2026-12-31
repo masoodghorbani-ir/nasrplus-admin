@@ -21,38 +21,39 @@ function goToProfile() {
 
 <template>
   <header
-    class="sticky top-0 z-30 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95"
+    class="sticky top-0 z-30 w-full border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container"
   >
-    <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
       <button
         type="button"
-        class="min-w-0 cursor-pointer text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+        class="min-w-0 cursor-pointer text-right rounded-lg"
         title="صفحه اصلی پروفایل عضو"
         @click="goToProfile"
       >
         <AppLogo size="md" />
       </button>
 
-      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
         <button
           type="button"
-          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant m3-transition hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface"
           :title="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
+          :aria-label="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
           @click="themeStore.toggleTheme"
         >
-          <Sun v-if="themeStore.isDark" class="h-4 w-4 text-amber-400" />
+          <Sun v-if="themeStore.isDark" class="h-4 w-4 text-warning" />
           <Moon v-else class="h-4 w-4" />
         </button>
 
         <div
           v-if="memberAuthStore.member"
-          class="hidden items-center gap-2 border-r border-slate-200 pr-2 dark:border-slate-700 sm:flex"
+          class="hidden items-center gap-2.5 border-r border-outline-variant pr-3 sm:flex"
         >
           <div class="text-right leading-tight">
-            <p class="max-w-[160px] truncate text-xs font-medium text-slate-800 dark:text-slate-100">
+            <p class="max-w-[160px] truncate text-xs font-semibold text-on-surface">
               {{ memberAuthStore.memberFullName }}
             </p>
-            <p class="mt-0.5 text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+            <p class="mt-0.5 text-[11px] tabular-nums text-on-surface-variant">
               کد {{ toPersianDigits(memberAuthStore.memberCode) }}
             </p>
           </div>
@@ -67,7 +68,7 @@ function goToProfile() {
 
         <button
           type="button"
-          class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium text-on-surface-variant m3-transition hover:bg-error-container hover:text-on-error-container"
           title="خروج از حساب عضویت"
           @click="handleLogout"
         >

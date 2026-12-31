@@ -229,7 +229,7 @@ const membershipTypeOptions = computed(() =>
 const specializationOptions = computed(() => [
   { label: '— عدم تعیین تخصص (اختیاری) —', value: '' },
   ...lookupsStore.specializations.map((s) => ({
-    label: s.title + (s.code ? ` (${s.code})` : ''),
+    label: s.title,
     value: s._id,
   })),
 ]);

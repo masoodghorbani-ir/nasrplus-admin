@@ -85,12 +85,15 @@ onMounted(() => {
   loadDashboardData();
 });
 
-// Chart 1: Members by Specialization
+// Chart 1: Members by Specialization (M3 tonal green scale calibrated for Light & Dark)
 const specializationChartData = computed(() => {
   const specs = lookupsStore.specializations.slice(0, 6);
   const labels = specs.map((s) => s.title);
-  // If no members, show sample distribution percentages
   const data = specs.map((_, i) => [42, 28, 19, 15, 12, 8][i] || 5);
+
+  const palette = themeStore.isDark
+    ? ['#7cd6a8', '#5ec091', '#45aa7b', '#339366', '#267c54', '#1d6543']
+    : ['#00643c', '#14774c', '#2b8a5e', '#469e73', '#68b38c', '#91c9aa'];
 
   return {
     labels: labels.length ? labels : ['نرم‌افزار', 'شبکه', 'امنیت', 'هوش مصنوعی', 'سخت‌افزار', 'داده'],
@@ -98,38 +101,32 @@ const specializationChartData = computed(() => {
       {
         label: 'تعداد اعضا',
         data,
-        backgroundColor: [
-          '#00643c',
-          '#0d814e',
-          '#259160',
-          '#3da16f',
-          '#71bf95',
-          '#a4d9bb',
-        ],
-        borderRadius: 8,
+        backgroundColor: palette,
+        borderRadius: 6,
+        maxBarThickness: 38,
       },
     ],
   };
 });
 
-// Chart 2: Membership Types Breakdown
+// Chart 2: Membership Types Breakdown (Accessible M3 categorical palette)
 const membershipTypesChartData = computed(() => {
   const types = lookupsStore.membershipTypes;
   const labels = types.map((t) => t.title);
   const data = types.map((_, i) => [45, 30, 15, 10, 5][i] || 10);
+
+  const palette = themeStore.isDark
+    ? ['#7cd6a8', '#8ec3f8', '#a2cddc', '#f1bf6a', '#c9b3e8']
+    : ['#00643c', '#185fa0', '#3a6472', '#a86700', '#6d4c9c'];
 
   return {
     labels: labels.length ? labels : ['حقیقی', 'حقوقی', 'فروشگاه', 'مشاور', 'آزادکار'],
     datasets: [
       {
         data,
-        backgroundColor: [
-          '#00643c',
-          '#3b82f6',
-          '#8b5cf6',
-          '#f59e0b',
-          '#10b981',
-        ],
+        backgroundColor: palette,
+        borderColor: themeStore.isDark ? '#1b221e' : '#ffffff',
+        borderWidth: 2,
         hoverOffset: 4,
       },
     ],
@@ -144,6 +141,11 @@ const barChartOptions = computed(() => ({
     tooltip: {
       rtl: true,
       textDirection: 'rtl',
+      backgroundColor: themeStore.isDark ? '#242c28' : '#171d1a',
+      titleColor: '#ffffff',
+      bodyColor: '#e2e8e4',
+      padding: 10,
+      cornerRadius: 8,
       bodyFont: { family: 'Vazirmatn' },
       titleFont: { family: 'Vazirmatn' },
     },
@@ -151,18 +153,18 @@ const barChartOptions = computed(() => ({
   scales: {
     x: {
       ticks: {
-        font: { family: 'Vazirmatn' },
-        color: themeStore.isDark ? '#94a3b8' : '#64748b',
+        font: { family: 'Vazirmatn', size: 11 },
+        color: themeStore.isDark ? '#b8c2bc' : '#424b45',
       },
       grid: { display: false },
     },
     y: {
       ticks: {
-        font: { family: 'Vazirmatn' },
-        color: themeStore.isDark ? '#94a3b8' : '#64748b',
+        font: { family: 'Vazirmatn', size: 11 },
+        color: themeStore.isDark ? '#b8c2bc' : '#424b45',
       },
       grid: {
-        color: themeStore.isDark ? '#1e293b' : '#f1f5f9',
+        color: themeStore.isDark ? '#2e3632' : '#eaefec',
       },
     },
   },
@@ -171,20 +173,29 @@ const barChartOptions = computed(() => ({
 const doughnutChartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
+  cutout: '64%',
   plugins: {
     legend: {
       position: 'bottom' as const,
       rtl: true,
       textDirection: 'rtl',
       labels: {
+        usePointStyle: true,
+        pointStyle: 'circle',
+        boxWidth: 8,
         font: { family: 'Vazirmatn', size: 11 },
-        color: themeStore.isDark ? '#94a3b8' : '#64748b',
-        padding: 12,
+        color: themeStore.isDark ? '#b8c2bc' : '#424b45',
+        padding: 14,
       },
     },
     tooltip: {
       rtl: true,
       textDirection: 'rtl',
+      backgroundColor: themeStore.isDark ? '#242c28' : '#171d1a',
+      titleColor: '#ffffff',
+      bodyColor: '#e2e8e4',
+      padding: 10,
+      cornerRadius: 8,
       bodyFont: { family: 'Vazirmatn' },
       titleFont: { family: 'Vazirmatn' },
     },
@@ -195,14 +206,14 @@ const doughnutChartOptions = computed(() => ({
 <template>
   <div class="space-y-6 text-right select-none" dir="rtl">
     <!-- Header Greeting and Action Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
       <div>
-        <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+        <h1 class="m3-page-title">
           داشبورد مدیریت نظام صنفی رایانه‌ای
         </h1>
-        <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+        <p class="mt-1 m3-page-subtitle flex items-center gap-2 tabular-nums">
           <span>خوش آمدید، {{ authStore.user?.fullName }}</span>
-          <span>&bull;</span>
+          <span class="text-outline-variant">&bull;</span>
           <span>{{ currentDatePersian }}</span>
         </p>
       </div>
@@ -222,7 +233,7 @@ const doughnutChartOptions = computed(() => ({
           size="sm"
           @click="router.push('/admin/companies')"
         >
-          <Building2 class="w-4 h-4 ml-1.5" />
+          <Building2 class="w-4 h-4 ml-1" />
           ثبت شرکت جدید
         </Button>
 
@@ -231,7 +242,7 @@ const doughnutChartOptions = computed(() => ({
           size="sm"
           @click="router.push('/admin/members')"
         >
-          <PlusCircle class="w-4 h-4 ml-1.5" />
+          <PlusCircle class="w-4 h-4 ml-1" />
           ثبت عضو جدید
         </Button>
       </div>
@@ -254,8 +265,8 @@ const doughnutChartOptions = computed(() => ({
         subtitle="دارای پروانه و کارت معتبر"
         :trend="{ value: 8, isPositive: true }"
         :icon="UserCheck"
-        icon-bg="bg-emerald-50 dark:bg-emerald-950/40"
-        icon-color="text-emerald-600 dark:text-emerald-400"
+        icon-bg="bg-success-container"
+        icon-color="text-on-success-container"
         :loading="isLoading"
       />
 
@@ -265,8 +276,8 @@ const doughnutChartOptions = computed(() => ({
         subtitle="نیازمند تایید کارشناس عضویت"
         :trend="{ value: 3, isPositive: false }"
         :icon="Clock"
-        icon-bg="bg-amber-50 dark:bg-amber-950/40"
-        icon-color="text-amber-600 dark:text-amber-400"
+        icon-bg="bg-warning-container"
+        icon-color="text-on-warning-container"
         :loading="isLoading"
       />
 
@@ -276,24 +287,22 @@ const doughnutChartOptions = computed(() => ({
         subtitle="سازمان‌ها و موسسات فناوری"
         :trend="{ value: 15, isPositive: true }"
         :icon="Building2"
-        icon-bg="bg-blue-50 dark:bg-blue-950/40"
-        icon-color="text-blue-600 dark:text-blue-400"
+        icon-bg="bg-info-container"
+        icon-color="text-on-info-container"
         :loading="isLoading"
       />
     </div>
 
     <!-- Analytics & Charts Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <!-- Specialization Distribution Chart (2 cols) -->
-      <div
-        class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col justify-between"
-      >
-        <div class="flex items-center justify-between mb-4">
+      <div class="lg:col-span-2 m3-card p-5 sm:p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+            <h3 class="m3-section-title">
               توزیع اعضا بر اساس رسته‌های تخصصی
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-on-surface-variant mt-0.5">
               تعداد اعضای فعال و متقاضی در رسته‌های فنی و مهندسی فاوا
             </p>
           </div>
@@ -316,15 +325,13 @@ const doughnutChartOptions = computed(() => ({
       </div>
 
       <!-- Membership Types Breakdown (1 col) -->
-      <div
-        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col justify-between"
-      >
-        <div class="flex items-center justify-between mb-4">
+      <div class="m3-card p-5 sm:p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+            <h3 class="m3-section-title">
               دسته‌بندی نوع عضویت
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-on-surface-variant mt-0.5">
               تنوع اشخاص حقیقی، حقوقی و فروشگاه‌ها
             </p>
           </div>
@@ -348,102 +355,99 @@ const doughnutChartOptions = computed(() => ({
     </div>
 
     <!-- Recent Members Table -->
-    <div
-      class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs"
-    >
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
-              آخرین اعضای ثبت‌شده در سامانه
-            </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              پرونده‌های افزوده شده طی روزهای اخیر
-            </p>
-          </div>
-
-          <Button
-            variant="ghost"
-            size="sm"
-            @click="router.push('/admin/members')"
-          >
-            مشاهده همه اعضا
-            <ArrowUpRight class="w-4 h-4 mr-1" />
-          </Button>
+    <div class="m3-table-card">
+      <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-outline-variant">
+        <div>
+          <h3 class="m3-section-title">
+            آخرین اعضای ثبت‌شده در سامانه
+          </h3>
+          <p class="text-xs text-on-surface-variant mt-0.5">
+            پرونده‌های افزوده شده طی روزهای اخیر
+          </p>
         </div>
 
-        <!-- Table / List -->
-        <div class="overflow-x-auto">
-          <table class="w-full text-right text-xs">
-            <thead>
-              <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-semibold">
-                <th class="py-3 px-2">کد عضویت</th>
-                <th class="py-3 px-2">نام و نام خانوادگی</th>
-                <th class="py-3 px-2">کد ملی</th>
-                <th class="py-3 px-2">رسته تخصصی</th>
-                <th class="py-3 px-2">وضعیت</th>
-                <th class="py-3 px-2 text-left">عملیات</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              <template v-if="isLoading">
-                <tr v-for="i in 3" :key="i">
-                  <td colspan="6" class="py-3 px-2">
-                    <Skeleton height="h-6" />
-                  </td>
-                </tr>
-              </template>
-
-              <template v-else-if="recentMembers.length === 0">
-                <tr>
-                  <td colspan="6" class="py-8 text-center text-slate-400">
-                    هنوز هیچ عضوی در سامانه ثبت نشده است. با کلیک بر روی دکمه «ثبت عضو جدید» اولین پرونده را ثبت فرمایید.
-                  </td>
-                </tr>
-              </template>
-
-              <tr
-                v-for="member in recentMembers"
-                v-else
-                :key="member._id"
-                class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
-              >
-                <td class="py-3 px-2 font-bold text-brand-600 dark:text-brand-400 tabular-nums">
-                  {{ toPersianDigits(member.memberCode) }}
-                </td>
-                <td class="py-3 px-2 font-medium text-slate-900 dark:text-slate-100">
-                  {{ member.firstName || '' }} {{ member.lastName || '' }}
-                  <span v-if="!member.firstName && !member.lastName" class="text-slate-400">—</span>
-                </td>
-                <td class="py-3 px-2 text-slate-600 dark:text-slate-300 tabular-nums">
-                  {{ toPersianDigits(member.nationalCode) || '—' }}
-                </td>
-                <td class="py-3 px-2 text-slate-600 dark:text-slate-400">
-                  {{ lookupsStore.getSpecializationTitle(member.specializationId) }}
-                </td>
-                <td class="py-3 px-2">
-                  <span
-                    :class="[
-                      'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold border',
-                      statusConfig[member.status]?.bgClass,
-                      statusConfig[member.status]?.textClass,
-                      statusConfig[member.status]?.borderClass,
-                    ]"
-                  >
-                    <span :class="['w-1.5 h-1.5 rounded-full', statusConfig[member.status]?.dotClass]" />
-                    {{ statusConfig[member.status]?.label || member.status }}
-                  </span>
-                </td>
-                <td class="py-3 px-2 text-left">
-                  <TableActions
-                    primary-label="مشاهده پرونده"
-                    :primary-icon="Eye"
-                    @primary="router.push(`/admin/members?viewId=${member._id}`)"
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <Button
+          variant="ghost"
+          size="sm"
+          @click="router.push('/admin/members')"
+        >
+          مشاهده همه اعضا
+          <ArrowUpRight class="w-4 h-4 mr-1" />
+        </Button>
       </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto">
+        <table class="m3-table">
+          <thead>
+            <tr>
+              <th>کد عضویت</th>
+              <th>نام و نام خانوادگی</th>
+              <th>کد ملی</th>
+              <th>رسته تخصصی</th>
+              <th>وضعیت</th>
+              <th class="text-left">عملیات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template v-if="isLoading">
+              <tr v-for="i in 3" :key="i">
+                <td colspan="6">
+                  <Skeleton height="h-6" />
+                </td>
+              </tr>
+            </template>
+
+            <template v-else-if="recentMembers.length === 0">
+              <tr>
+                <td colspan="6" class="py-10 text-center text-on-surface-variant">
+                  هنوز هیچ عضوی در سامانه ثبت نشده است. با کلیک بر روی دکمه «ثبت عضو جدید» اولین پرونده را ثبت فرمایید.
+                </td>
+              </tr>
+            </template>
+
+            <tr
+              v-for="member in recentMembers"
+              v-else
+              :key="member._id"
+            >
+              <td class="font-semibold text-primary tabular-nums">
+                {{ toPersianDigits(member.memberCode) }}
+              </td>
+              <td class="font-medium text-on-surface">
+                {{ member.firstName || '' }} {{ member.lastName || '' }}
+                <span v-if="!member.firstName && !member.lastName" class="text-on-surface-variant">—</span>
+              </td>
+              <td class="text-on-surface-variant tabular-nums">
+                {{ toPersianDigits(member.nationalCode) || '—' }}
+              </td>
+              <td class="text-on-surface-variant">
+                {{ lookupsStore.getSpecializationTitle(member.specializationId) }}
+              </td>
+              <td>
+                <span
+                  :class="[
+                    'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-medium border',
+                    statusConfig[member.status]?.bgClass,
+                    statusConfig[member.status]?.textClass,
+                    statusConfig[member.status]?.borderClass,
+                  ]"
+                >
+                  <span :class="['w-1.5 h-1.5 rounded-full', statusConfig[member.status]?.dotClass]" />
+                  {{ statusConfig[member.status]?.label || member.status }}
+                </span>
+              </td>
+              <td class="text-left">
+                <TableActions
+                  primary-label="مشاهده پرونده"
+                  :primary-icon="Eye"
+                  @primary="router.push(`/admin/members?viewId=${member._id}`)"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </template>

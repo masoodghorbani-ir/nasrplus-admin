@@ -610,7 +610,7 @@ onMounted(() => {
 
       <!-- Current Category Header Card -->
       <div
-        class="p-5 bg-gradient-to-r from-slate-50 to-white dark:from-slate-900 dark:to-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xs flex items-center justify-between gap-4"
+        class="p-5 m3-card-tonal flex items-center justify-between gap-4"
       >
         <div class="flex items-center gap-4">
           <div

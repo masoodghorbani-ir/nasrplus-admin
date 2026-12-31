@@ -375,10 +375,10 @@ const sizeClasses = computed(() => {
     <label
       v-if="label"
       :for="selectId"
-      class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+      class="block text-xs font-medium text-on-surface-variant mb-1.5"
     >
       {{ label }}
-      <span v-if="required" class="text-rose-500 font-bold mr-0.5">*</span>
+      <span v-if="required" class="text-error font-bold mr-0.5">*</span>
     </label>
 
     <!-- Hidden native input for forms -->
@@ -397,15 +397,15 @@ const sizeClasses = computed(() => {
       :aria-expanded="isOpen"
       aria-haspopup="listbox"
       :class="[
-        'w-full flex items-center justify-between text-right rounded-lg transition-all duration-150 cursor-pointer',
+        'w-full flex items-center justify-between text-right rounded-xl m3-transition cursor-pointer',
         sizeClasses,
-        'bg-white dark:bg-slate-900',
+        'bg-surface-container-lowest dark:bg-surface-container-low',
         error
-          ? 'border border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
+          ? 'border border-error focus:border-error focus:ring-2 focus:ring-error/20'
           : isOpen
-            ? 'border border-brand-600 dark:border-brand-500 ring-2 ring-brand-500/20'
-            : 'border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 focus:border-brand-600 dark:focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20',
-        'focus:outline-none disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed',
+            ? 'border border-primary ring-2 ring-primary/20'
+            : 'border border-outline-variant hover:border-outline focus:border-primary focus:ring-2 focus:ring-primary/20',
+        'focus:outline-none disabled:bg-surface-container disabled:opacity-60 disabled:cursor-not-allowed',
       ]"
       @click="toggleDropdown"
       @keydown="handleTriggerKeydown"
@@ -415,8 +415,8 @@ const sizeClasses = computed(() => {
         :class="[
           'block truncate flex-1 text-right',
           selectedOption
-            ? 'text-slate-900 dark:text-slate-100 font-normal'
-            : 'text-slate-400 dark:text-slate-500'
+            ? 'text-on-surface font-normal'
+            : 'text-on-surface-variant/65'
         ]"
         :title="displayLabel"
       >
@@ -424,10 +424,10 @@ const sizeClasses = computed(() => {
       </span>
 
       <!-- Action icons (Loading / Clear / Chevron) -->
-      <div class="flex items-center gap-1.5 shrink-0 mr-2 text-slate-400 dark:text-slate-500">
+      <div class="flex items-center gap-1.5 shrink-0 mr-2 text-on-surface-variant">
         <Loader2
           v-if="loading"
-          class="w-4 h-4 animate-spin text-brand-600 dark:text-brand-400"
+          class="w-4 h-4 animate-spin text-primary"
         />
 
         <span
@@ -435,7 +435,7 @@ const sizeClasses = computed(() => {
           role="button"
           tabindex="-1"
           title="پاک کردن انتخاب"
-          class="p-0.5 hover:text-slate-600 dark:hover:text-slate-200 rounded transition-colors cursor-pointer"
+          class="p-0.5 hover:text-on-surface rounded m3-transition cursor-pointer"
           @click.stop="clearSelection"
         >
           <X class="w-3.5 h-3.5" />
@@ -443,8 +443,8 @@ const sizeClasses = computed(() => {
 
         <ChevronDown
           :class="[
-            'w-4 h-4 transition-transform duration-200 pointer-events-none',
-            isOpen ? 'rotate-180 text-brand-600 dark:text-brand-400' : ''
+            'w-4 h-4 m3-transition pointer-events-none',
+            isOpen ? 'rotate-180 text-primary' : ''
           ]"
         />
       </div>
@@ -464,33 +464,33 @@ const sizeClasses = computed(() => {
         :class="[
           'absolute z-50 left-0 right-0 w-full',
           placement === 'top' ? 'bottom-full mb-1.5' : 'top-full mt-1.5',
-          'bg-white dark:bg-slate-900',
-          'border border-slate-200 dark:border-slate-800',
-          'rounded-xl shadow-xl shadow-slate-900/10 dark:shadow-slate-950/40',
+          'bg-surface-container-lowest dark:bg-surface-container-high',
+          'border border-outline-variant',
+          'rounded-2xl m3-elevation-2',
           'overflow-hidden flex flex-col',
         ]"
         role="listbox"
       >
-        <!-- Search Input (Select2 Combobox Search) -->
+        <!-- Search Input -->
         <div
           v-if="searchable"
-          class="p-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 shrink-0"
+          class="p-2 border-b border-outline-variant/60 bg-surface-container-low dark:bg-surface-container shrink-0"
         >
           <div class="relative flex items-center">
-            <Search class="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-2.5 pointer-events-none" />
+            <Search class="w-4 h-4 text-on-surface-variant absolute right-2.5 pointer-events-none" />
             <input
               ref="searchInputRef"
               v-model="searchQuery"
               type="text"
               :placeholder="searchPlaceholder"
-              class="w-full h-8.5 pr-8 pl-7 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/20"
+              class="w-full h-8.5 pr-8 pl-7 text-xs bg-surface-container-lowest dark:bg-surface-container-high text-on-surface placeholder:text-on-surface-variant/60 border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
               @keydown="handleSearchKeydown"
             />
             <button
               v-if="searchQuery"
               type="button"
               tabindex="-1"
-              class="absolute left-2 p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded transition-colors cursor-pointer"
+              class="absolute left-2 p-0.5 text-on-surface-variant hover:text-on-surface rounded m3-transition cursor-pointer"
               @click.stop="searchQuery = ''"
             >
               <X class="w-3.5 h-3.5" />
@@ -513,15 +513,15 @@ const sizeClasses = computed(() => {
               :aria-selected="isOptionSelected(opt)"
               :aria-disabled="opt.disabled"
               :class="[
-                'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs md:text-sm text-right transition-colors select-none',
+                'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs md:text-sm text-right m3-transition select-none',
                 opt.disabled
                   ? 'opacity-40 cursor-not-allowed'
                   : 'cursor-pointer',
                 isOptionSelected(opt)
-                  ? 'bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-medium'
+                  ? 'bg-secondary-container text-on-secondary-container font-medium'
                   : highlightedIndex === idx
-                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
+                    ? 'bg-surface-container dark:bg-surface-container-highest text-on-surface'
+                    : 'text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest',
               ]"
               @click="selectOption(opt)"
               @mouseenter="highlightedIndex = idx"
@@ -533,7 +533,7 @@ const sizeClasses = computed(() => {
 
                 <Check
                   v-if="isOptionSelected(opt)"
-                  class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mr-2"
+                  class="w-4 h-4 text-primary shrink-0 mr-2"
                 />
               </slot>
             </div>
@@ -542,9 +542,9 @@ const sizeClasses = computed(() => {
           <!-- Empty Search State -->
           <div
             v-else
-            class="py-6 px-4 text-center text-xs text-slate-400 dark:text-slate-500 flex flex-col items-center justify-center gap-1.5"
+            class="py-6 px-4 text-center text-xs text-on-surface-variant flex flex-col items-center justify-center gap-1.5"
           >
-            <Search class="w-5 h-5 text-slate-300 dark:text-slate-600" />
+            <Search class="w-5 h-5 opacity-50" />
             <span>{{ emptyText }}</span>
           </div>
         </div>
@@ -552,7 +552,7 @@ const sizeClasses = computed(() => {
         <!-- Filter Count Footer when searching -->
         <div
           v-if="searchable && searchQuery && filteredOptions.length > 0"
-          class="px-3 py-1.5 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between"
+          class="px-3 py-1.5 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant/60 text-[11px] text-on-surface-variant flex items-center justify-between tabular-nums"
         >
           <span>{{ filteredOptions.length }} مورد یافت شد</span>
         </div>
@@ -560,12 +560,12 @@ const sizeClasses = computed(() => {
     </Transition>
 
     <!-- Error message -->
-    <p v-if="error" class="mt-1 text-xs text-rose-500 font-medium animate-fadeIn">
+    <p v-if="error" class="mt-1 text-xs text-error font-medium">
       {{ error }}
     </p>
 
     <!-- Hint message -->
-    <p v-else-if="hint" class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+    <p v-else-if="hint" class="mt-1 text-xs text-on-surface-variant">
       {{ hint }}
     </p>
   </div>

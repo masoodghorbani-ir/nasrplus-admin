@@ -76,33 +76,33 @@ const displayedPages = computed(() => {
 
 <template>
   <div
-    class="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400"
+    class="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-3 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant text-xs text-on-surface-variant"
     dir="rtl"
   >
     <!-- Record count info & limit selector -->
-    <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center gap-3 tabular-nums">
       <span>
         نمایش
-        <strong class="font-semibold text-slate-800 dark:text-slate-200">
+        <strong class="font-semibold text-on-surface">
           {{ toPersianDigits(fromRecord) }}
         </strong>
         تا
-        <strong class="font-semibold text-slate-800 dark:text-slate-200">
+        <strong class="font-semibold text-on-surface">
           {{ toPersianDigits(toRecord) }}
         </strong>
         از مجموع
-        <strong class="font-semibold text-slate-800 dark:text-slate-200">
+        <strong class="font-semibold text-on-surface">
           {{ toPersianDigits(total) }}
         </strong>
         مورد
       </span>
 
-      <div class="flex items-center gap-1.5 mr-2">
-        <label for="limit-select" class="text-xs">تعداد در صفحه:</label>
+      <div class="flex items-center gap-1.5 mr-1">
+        <label for="limit-select" class="text-xs text-on-surface-variant">تعداد در صفحه:</label>
         <select
           id="limit-select"
           :value="limit"
-          class="h-7 px-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-700 dark:text-slate-200 text-xs focus:outline-none focus:ring-1 focus:ring-brand-500"
+          class="h-8 px-2.5 bg-surface-container-lowest dark:bg-surface-container-high border border-outline-variant rounded-lg text-on-surface text-xs focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 tabular-nums"
           @change="handleLimitChange"
         >
           <option :value="10">{{ toPersianDigits(10) }}</option>
@@ -114,13 +114,13 @@ const displayedPages = computed(() => {
     </div>
 
     <!-- Page navigation buttons -->
-    <div class="flex items-center gap-1">
-      <!-- Previous page (in RTL, previous is right arrow) -->
+    <div class="flex items-center gap-1 tabular-nums">
       <button
         type="button"
         :disabled="page <= 1"
-        class="h-8 w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+        class="h-8 w-8 flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest disabled:opacity-40 disabled:cursor-not-allowed m3-transition cursor-pointer"
         title="صفحه قبل"
+        aria-label="صفحه قبل"
         @click="goToPage(page - 1)"
       >
         <ChevronRight class="w-4 h-4" />
@@ -129,7 +129,7 @@ const displayedPages = computed(() => {
       <template v-for="(p, idx) in displayedPages" :key="idx">
         <span
           v-if="p === '...'"
-          class="px-2 py-1 text-slate-400 select-none"
+          class="px-2 py-1 text-on-surface-variant select-none"
         >
           ...
         </span>
@@ -137,10 +137,10 @@ const displayedPages = computed(() => {
           v-else
           type="button"
           :class="[
-            'h-8 min-w-8 px-2 flex items-center justify-center rounded-lg text-xs font-medium transition-colors cursor-pointer',
+            'h-8 min-w-8 px-2 flex items-center justify-center rounded-full text-xs font-medium m3-transition cursor-pointer',
             page === p
-              ? 'bg-brand-600 text-white font-bold shadow-sm'
-              : 'border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300',
+              ? 'bg-primary text-on-primary font-semibold'
+              : 'border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high hover:bg-surface-container-high dark:hover:bg-surface-container-highest text-on-surface',
           ]"
           @click="goToPage(Number(p))"
         >
@@ -148,12 +148,12 @@ const displayedPages = computed(() => {
         </button>
       </template>
 
-      <!-- Next page (in RTL, next is left arrow) -->
       <button
         type="button"
         :disabled="page >= calculatedTotalPages"
-        class="h-8 w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+        class="h-8 w-8 flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest disabled:opacity-40 disabled:cursor-not-allowed m3-transition cursor-pointer"
         title="صفحه بعد"
+        aria-label="صفحه بعد"
         @click="goToPage(page + 1)"
       >
         <ChevronLeft class="w-4 h-4" />

@@ -19,15 +19,15 @@ withDefaults(defineProps<Props>(), {
     class="flex flex-col items-center justify-center p-8 sm:p-12 text-center"
     dir="rtl"
   >
-    <div class="p-4 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 rounded-2xl mb-4">
-      <component :is="icon || Inbox" class="w-8 h-8" />
+    <div class="h-14 w-14 flex items-center justify-center bg-surface-container-high text-on-surface-variant rounded-2xl mb-4">
+      <component :is="icon || Inbox" class="w-7 h-7" />
     </div>
 
-    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">
+    <h4 class="text-sm font-semibold text-on-surface">
       {{ title }}
     </h4>
 
-    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
+    <p class="mt-1.5 text-xs text-on-surface-variant max-w-sm leading-relaxed">
       {{ description }}
     </p>
 

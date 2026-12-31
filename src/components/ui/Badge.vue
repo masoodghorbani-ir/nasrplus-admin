@@ -16,38 +16,38 @@ const props = withDefaults(defineProps<Props>(), {
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'brand':
-      return 'bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-950/40 dark:text-brand-300 dark:border-brand-800';
+      return 'bg-primary-container text-on-primary-container border-primary/15';
     case 'emerald':
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800';
+      return 'bg-success-container text-on-success-container border-success/15';
     case 'amber':
-      return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800';
+      return 'bg-warning-container text-on-warning-container border-warning/15';
     case 'rose':
-      return 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800';
+      return 'bg-error-container text-on-error-container border-error/15';
     case 'blue':
-      return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800';
+      return 'bg-info-container text-on-info-container border-info/15';
     case 'purple':
-      return 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800';
+      return 'bg-tertiary-container text-on-tertiary-container border-tertiary/15';
     default:
-      return 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+      return 'bg-surface-container-high text-on-surface-variant border-outline-variant/70';
   }
 });
 
 const dotColorClass = computed(() => {
   switch (props.variant) {
     case 'brand':
-      return 'bg-brand-500';
+      return 'bg-primary';
     case 'emerald':
-      return 'bg-emerald-500';
+      return 'bg-success';
     case 'amber':
-      return 'bg-amber-500';
+      return 'bg-warning';
     case 'rose':
-      return 'bg-rose-500';
+      return 'bg-error';
     case 'blue':
-      return 'bg-blue-500';
+      return 'bg-info';
     case 'purple':
-      return 'bg-purple-500';
+      return 'bg-tertiary';
     default:
-      return 'bg-slate-400';
+      return 'bg-outline';
   }
 });
 </script>
@@ -55,7 +55,7 @@ const dotColorClass = computed(() => {
 <template>
   <span
     :class="[
-      'inline-flex items-center gap-1.5 font-medium border rounded-full select-none',
+      'inline-flex items-center gap-1.5 font-medium border rounded-lg select-none whitespace-nowrap',
       size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs',
       variantClasses,
     ]"

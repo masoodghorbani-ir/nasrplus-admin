@@ -18,26 +18,26 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  iconBg: 'bg-brand-50 dark:bg-brand-950/40',
-  iconColor: 'text-brand-600 dark:text-brand-400',
+  iconBg: 'bg-primary-container',
+  iconColor: 'text-on-primary-container',
   loading: false,
 });
 </script>
 
 <template>
   <div
-    class="relative p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between transition-all hover:border-slate-300 dark:hover:border-slate-700"
+    class="relative p-5 m3-card flex flex-col justify-between m3-transition hover:border-outline"
     dir="rtl"
   >
-    <div class="flex items-start justify-between">
-      <div class="text-right">
-        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+    <div class="flex items-start justify-between gap-3">
+      <div class="text-right min-w-0">
+        <span class="text-xs font-medium text-on-surface-variant">
           {{ title }}
         </span>
 
         <div class="mt-2 flex items-baseline gap-2">
-          <div v-if="loading" class="h-8 w-24 bg-slate-200 dark:bg-slate-800 animate-pulse rounded" />
-          <h3 v-else class="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
+          <div v-if="loading" class="h-8 w-24 bg-surface-container-highest animate-pulse rounded-lg" />
+          <h3 v-else class="text-2xl font-bold text-on-surface tabular-nums leading-tight">
             {{ toPersianDigits(value) }}
           </h3>
         </div>
@@ -45,7 +45,7 @@ withDefaults(defineProps<Props>(), {
 
       <div
         v-if="icon"
-        :class="['p-3 rounded-xl shrink-0', iconBg, iconColor]"
+        :class="['h-11 w-11 rounded-xl flex items-center justify-center shrink-0', iconBg, iconColor]"
       >
         <component :is="icon" class="w-5 h-5" />
       </div>
@@ -54,15 +54,15 @@ withDefaults(defineProps<Props>(), {
     <!-- Trend / Subtitle footer -->
     <div
       v-if="trend || subtitle"
-      class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs"
+      class="mt-4 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-xs"
     >
-      <div v-if="trend" class="flex items-center gap-1 font-medium">
+      <div v-if="trend" class="flex items-center gap-1 font-medium tabular-nums">
         <span
           :class="[
             'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-semibold text-[11px]',
             trend.isPositive
-              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400'
-              : 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400',
+              ? 'bg-success-container text-on-success-container'
+              : 'bg-error-container text-on-error-container',
           ]"
         >
           <component
@@ -71,10 +71,10 @@ withDefaults(defineProps<Props>(), {
           />
           {{ toPersianDigits(trend.value) }}%
         </span>
-        <span class="text-slate-400 dark:text-slate-500 mr-1">نسبت به ماه قبل</span>
+        <span class="text-on-surface-variant mr-1">نسبت به ماه قبل</span>
       </div>
 
-      <span v-if="subtitle" class="text-slate-500 dark:text-slate-400 mr-auto">
+      <span v-if="subtitle" class="text-on-surface-variant mr-auto">
         {{ subtitle }}
       </span>
     </div>

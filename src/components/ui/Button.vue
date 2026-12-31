@@ -23,15 +23,15 @@ const props = withDefaults(defineProps<Props>(), {
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
-      return 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 focus-visible:ring-brand-500 shadow-sm shadow-brand-600/20';
+      return 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active';
     case 'secondary':
-      return 'bg-slate-100 text-slate-800 hover:bg-slate-200 active:bg-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:active:bg-slate-600';
+      return 'bg-secondary-container text-on-secondary-container hover:brightness-95 dark:hover:brightness-110';
     case 'outline':
-      return 'border border-slate-300 text-slate-700 hover:bg-slate-50 active:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800/60 dark:active:bg-slate-800';
+      return 'border border-outline-variant bg-surface-container-lowest dark:bg-surface-container text-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:border-outline';
     case 'ghost':
-      return 'text-slate-700 hover:bg-slate-100 active:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800 dark:active:bg-slate-700';
+      return 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high';
     case 'danger':
-      return 'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus-visible:ring-rose-500 shadow-sm shadow-rose-600/20';
+      return 'bg-error text-on-error hover:opacity-92 active:opacity-85';
     default:
       return '';
   }
@@ -42,17 +42,17 @@ const sizeClasses = computed(() => {
     case 'xs':
       return 'h-8 px-2.5 text-xs gap-1.5 rounded-lg';
     case 'sm':
-      return 'h-9 px-3.5 text-xs gap-1.5 rounded-lg';
+      return 'h-9 px-3.5 text-xs gap-1.5 rounded-xl';
     case 'md':
-      return 'h-10 px-4 text-sm gap-2 rounded-lg';
+      return 'h-10 px-4 text-sm gap-2 rounded-xl';
     case 'lg':
-      return 'h-12 px-5 text-base gap-2.5 rounded-xl';
+      return 'h-11 px-5 text-sm gap-2 rounded-xl';
     case 'icon':
-      return 'h-10 w-10 p-0 rounded-lg justify-center shrink-0';
+      return 'h-10 w-10 p-0 rounded-full justify-center shrink-0';
     case 'icon-sm':
-      return 'h-8 w-8 p-0 rounded-lg justify-center shrink-0';
+      return 'h-8 w-8 p-0 rounded-full justify-center shrink-0';
     case 'icon-xs':
-      return 'h-7 w-7 p-0 rounded-md justify-center shrink-0';
+      return 'h-7 w-7 p-0 rounded-lg justify-center shrink-0';
     default:
       return '';
   }
@@ -64,9 +64,8 @@ const sizeClasses = computed(() => {
     :type="type"
     :disabled="disabled || loading"
     :class="[
-      'inline-flex items-center justify-center font-medium transition-all duration-150 cursor-pointer select-none',
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
-      'disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
+      'inline-flex items-center justify-center font-medium m3-transition active:scale-[0.98] cursor-pointer select-none',
+      'disabled:opacity-45 disabled:cursor-not-allowed disabled:pointer-events-none',
       variantClasses,
       sizeClasses,
       block ? 'w-full' : '',

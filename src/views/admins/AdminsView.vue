@@ -557,7 +557,7 @@ onMounted(async () => {
         :class="[
           'flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer',
           activeTab === 'admins'
-            ? 'bg-brand-600 text-white shadow-xs shadow-brand-600/30'
+            ? 'bg-secondary-container text-on-secondary-container'
             : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
         ]"
         @click="activeTab = 'admins'"
@@ -571,7 +571,7 @@ onMounted(async () => {
         :class="[
           'flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer',
           activeTab === 'permissions'
-            ? 'bg-brand-600 text-white shadow-xs shadow-brand-600/30'
+            ? 'bg-secondary-container text-on-secondary-container'
             : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
         ]"
         @click="activeTab = 'permissions'"
@@ -585,7 +585,7 @@ onMounted(async () => {
         :class="[
           'flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer',
           activeTab === 'logs'
-            ? 'bg-brand-600 text-white shadow-xs shadow-brand-600/30'
+            ? 'bg-secondary-container text-on-secondary-container'
             : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
         ]"
         @click="activeTab = 'logs'"
@@ -975,9 +975,6 @@ onMounted(async () => {
                 />
                 <span>{{ spec.title }}</span>
               </div>
-              <span v-if="spec.code" class="text-[10px] text-slate-400 font-mono" dir="ltr">
-                {{ spec.code }}
-              </span>
             </div>
           </div>
 
@@ -1171,9 +1168,6 @@ onMounted(async () => {
                 />
                 <span>{{ spec.title }}</span>
               </div>
-              <span v-if="spec.code" class="text-[10px] text-slate-400 font-mono" dir="ltr">
-                {{ spec.code }}
-              </span>
             </div>
           </div>
 

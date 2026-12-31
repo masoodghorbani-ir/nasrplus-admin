@@ -455,10 +455,10 @@ const sizeClasses = computed(() => {
     <label
       v-if="label"
       :for="inputId"
-      class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1"
+      class="block text-xs font-medium text-on-surface-variant mb-1.5"
     >
       {{ label }}
-      <span v-if="required" class="text-rose-500 font-bold mr-0.5">*</span>
+      <span v-if="required" class="text-error font-bold mr-0.5">*</span>
     </label>
 
     <!-- Trigger Input Box -->
@@ -469,45 +469,45 @@ const sizeClasses = computed(() => {
       :aria-expanded="isOpen"
       :aria-controls="`dp_popup_${inputId}`"
       :class="[
-        'relative flex items-center justify-between rounded-lg transition-all duration-150 cursor-pointer',
+        'relative flex items-center justify-between rounded-xl m3-transition cursor-pointer',
         sizeClasses,
-        inputClass || 'bg-white dark:bg-slate-900',
+        inputClass || 'bg-surface-container-lowest dark:bg-surface-container-low',
         error
-          ? 'border border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
+          ? 'border border-error focus:border-error focus:ring-2 focus:ring-error/20'
           : isOpen
-            ? 'border border-brand-600 dark:border-brand-500 ring-2 ring-brand-500/20'
-            : 'border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 focus:border-brand-600 dark:focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20',
+            ? 'border border-primary ring-2 ring-primary/20'
+            : 'border border-outline-variant hover:border-outline focus:border-primary focus:ring-2 focus:ring-primary/20',
         'focus:outline-none',
-        disabled ? 'bg-slate-100 dark:bg-slate-800 opacity-60 cursor-not-allowed pointer-events-none' : '',
+        disabled ? 'bg-surface-container opacity-60 cursor-not-allowed pointer-events-none' : '',
       ]"
       @click="toggleCalendar"
       @keydown.enter.prevent="toggleCalendar"
       @keydown.space.prevent="toggleCalendar"
     >
       <!-- Prefix: Calendar Icon -->
-      <div class="flex items-center gap-2 text-slate-400 dark:text-slate-500 pointer-events-none shrink-0">
-        <CalendarIcon class="w-4 h-4 text-brand-600 dark:text-brand-400" />
+      <div class="flex items-center gap-2 text-on-surface-variant pointer-events-none shrink-0">
+        <CalendarIcon class="w-4 h-4 text-primary" />
       </div>
 
       <!-- Selected Value or Placeholder -->
       <span
         :class="[
-          'flex-1 mx-2.5 truncate text-right font-medium',
+          'flex-1 mx-2.5 truncate text-right font-medium tabular-nums',
           displayValue
-            ? 'text-slate-900 dark:text-slate-100'
-            : 'text-slate-400 dark:text-slate-500 font-normal',
+            ? 'text-on-surface'
+            : 'text-on-surface-variant/65 font-normal',
         ]"
       >
         {{ displayValue || placeholder }}
       </span>
 
-      <!-- Suffix: Clear Icon / Empty Spacer -->
-      <div class="flex items-center gap-1 shrink-0 text-slate-400 dark:text-slate-500">
+      <!-- Suffix: Clear Icon -->
+      <div class="flex items-center gap-1 shrink-0 text-on-surface-variant">
         <button
           v-if="clearable && displayValue && !disabled && !readonly"
           type="button"
           title="پاک کردن تاریخ"
-          class="p-1 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
+          class="p-1 hover:text-error hover:bg-surface-container rounded-md m3-transition cursor-pointer"
           @click.stop="clearValue"
         >
           <X class="w-3.5 h-3.5" />
@@ -516,10 +516,10 @@ const sizeClasses = computed(() => {
     </div>
 
     <!-- Error & Hint Messages -->
-    <p v-if="error" class="mt-1 text-xs text-rose-500 font-medium animate-fadeIn">
+    <p v-if="error" class="mt-1 text-xs text-error font-medium">
       {{ error }}
     </p>
-    <p v-else-if="hint" class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+    <p v-else-if="hint" class="mt-1 text-xs text-on-surface-variant">
       {{ hint }}
     </p>
 
@@ -539,30 +539,28 @@ const sizeClasses = computed(() => {
           ref="dropdownRef"
           :style="dropdownStyle"
           dir="rtl"
-          class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl shadow-slate-900/15 dark:shadow-slate-950/60 overflow-hidden p-3.5 text-right font-sans select-none"
+          class="bg-surface-container-lowest dark:bg-surface-container-high border border-outline-variant rounded-2xl m3-elevation-3 overflow-hidden p-3.5 text-right font-sans select-none tabular-nums"
           @click.stop
         >
           <!-- Calendar Header Navigation -->
-          <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
-            <!-- Next Button (in RTL, Arrow Right moves backward in time, Arrow Left moves forward in time) -->
+          <div class="flex items-center justify-between pb-3 mb-2 border-b border-outline-variant/60">
             <button
               type="button"
-              class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest m3-transition cursor-pointer"
               title="ماه قبل"
               @click="handlePrev"
             >
               <ChevronRight class="w-4 h-4" />
             </button>
 
-            <!-- Month & Year Jump Buttons -->
-            <div class="flex items-center gap-1.5 font-bold text-sm text-slate-800 dark:text-slate-100">
+            <div class="flex items-center gap-1.5 font-semibold text-sm text-on-surface">
               <button
                 type="button"
                 :class="[
-                  'px-2.5 py-1 rounded-lg transition-colors cursor-pointer',
+                  'px-2.5 py-1 rounded-full m3-transition cursor-pointer',
                   currentView === 'months'
-                    ? 'bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400'
-                    : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100'
+                    ? 'bg-secondary-container text-on-secondary-container'
+                    : 'hover:bg-surface-container dark:hover:bg-surface-container-highest text-on-surface'
                 ]"
                 @click="toggleView('months')"
               >
@@ -572,10 +570,10 @@ const sizeClasses = computed(() => {
               <button
                 type="button"
                 :class="[
-                  'px-2.5 py-1 rounded-lg transition-colors cursor-pointer',
+                  'px-2.5 py-1 rounded-full m3-transition cursor-pointer',
                   currentView === 'years'
-                    ? 'bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400'
-                    : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100'
+                    ? 'bg-secondary-container text-on-secondary-container'
+                    : 'hover:bg-surface-container dark:hover:bg-surface-container-highest text-on-surface'
                 ]"
                 @click="toggleView('years')"
               >
@@ -583,10 +581,9 @@ const sizeClasses = computed(() => {
               </button>
             </div>
 
-            <!-- Prev Button -->
             <button
               type="button"
-              class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest m3-transition cursor-pointer"
               title="ماه بعد"
               @click="handleNext"
             >
@@ -596,7 +593,6 @@ const sizeClasses = computed(() => {
 
           <!-- VIEW 1: Days View -->
           <div v-if="currentView === 'days'">
-            <!-- Weekday Headers -->
             <div class="grid grid-cols-7 gap-1 text-center mb-1.5">
               <span
                 v-for="wd in PERSIAN_WEEK_DAYS"
@@ -604,8 +600,8 @@ const sizeClasses = computed(() => {
                 :class="[
                   'text-[11px] font-semibold py-1',
                   wd.isWeekend
-                    ? 'text-rose-500 dark:text-rose-400'
-                    : 'text-slate-400 dark:text-slate-500'
+                    ? 'text-error'
+                    : 'text-on-surface-variant'
                 ]"
                 :title="wd.name"
               >
@@ -613,7 +609,6 @@ const sizeClasses = computed(() => {
               </span>
             </div>
 
-            <!-- Month Days Grid -->
             <div class="grid grid-cols-7 gap-1 text-center">
               <button
                 v-for="(cell, idx) in calendarCells"
@@ -621,27 +616,26 @@ const sizeClasses = computed(() => {
                 type="button"
                 :disabled="cell.isDisabled"
                 :class="[
-                  'h-8 w-8 mx-auto text-xs rounded-lg transition-all duration-150 flex items-center justify-center relative cursor-pointer',
+                  'h-8 w-8 mx-auto text-xs rounded-full m3-transition flex items-center justify-center relative cursor-pointer',
                   cell.isDisabled
-                    ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed pointer-events-none'
+                    ? 'text-on-surface-variant/35 cursor-not-allowed pointer-events-none'
                     : cell.isSelected
-                      ? 'bg-brand-600 text-white font-bold shadow-md shadow-brand-500/25'
+                      ? 'bg-primary text-on-primary font-semibold'
                       : cell.isCurrentMonth
                         ? cell.isWeekend
-                          ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30'
-                          : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                        : 'text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800/60 opacity-60',
+                          ? 'text-error hover:bg-error-container hover:text-on-error-container'
+                          : 'text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest'
+                        : 'text-on-surface-variant/55 hover:bg-surface-container dark:hover:bg-surface-container-highest',
                   cell.isToday && !cell.isSelected
-                    ? 'ring-1.5 ring-brand-500 font-bold text-brand-600 dark:text-brand-400'
+                    ? 'ring-1.5 ring-primary font-semibold text-primary'
                     : '',
                 ]"
                 @click="selectCell(cell)"
               >
                 <span>{{ toPersianDigits(cell.day) }}</span>
-                <!-- Small dot indicator for today if not selected -->
                 <span
                   v-if="cell.isToday && !cell.isSelected"
-                  class="absolute bottom-0.5 w-1 h-1 rounded-full bg-brand-500"
+                  class="absolute bottom-0.5 w-1 h-1 rounded-full bg-primary"
                 />
               </button>
             </div>
@@ -654,10 +648,10 @@ const sizeClasses = computed(() => {
               :key="idx"
               type="button"
               :class="[
-                'py-2 px-1 text-xs rounded-xl font-medium transition-colors cursor-pointer',
+                'py-2 px-1 text-xs rounded-full font-medium m3-transition cursor-pointer',
                 viewMonth === idx + 1
-                  ? 'bg-brand-600 text-white font-bold shadow-sm'
-                  : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
+                  ? 'bg-primary text-on-primary font-semibold'
+                  : 'hover:bg-surface-container dark:hover:bg-surface-container-highest text-on-surface'
               ]"
               @click="selectMonth(idx + 1)"
             >
@@ -672,10 +666,10 @@ const sizeClasses = computed(() => {
               :key="year"
               type="button"
               :class="[
-                'py-2 px-1 text-xs rounded-xl font-medium transition-colors cursor-pointer',
+                'py-2 px-1 text-xs rounded-full font-medium m3-transition cursor-pointer',
                 viewYear === year
-                  ? 'bg-brand-600 text-white font-bold shadow-sm'
-                  : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
+                  ? 'bg-primary text-on-primary font-semibold'
+                  : 'hover:bg-surface-container dark:hover:bg-surface-container-highest text-on-surface'
               ]"
               @click="selectYear(year)"
             >
@@ -684,21 +678,21 @@ const sizeClasses = computed(() => {
           </div>
 
           <!-- Footer Actions Bar -->
-          <div class="flex items-center justify-between pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+          <div class="flex items-center justify-between pt-2.5 mt-2 border-t border-outline-variant/60 text-xs">
             <button
               type="button"
-              class="flex items-center gap-1 text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 font-semibold px-2 py-1 rounded-md hover:bg-brand-50 dark:hover:bg-brand-950/40 transition-colors"
+              class="flex items-center gap-1 text-primary hover:bg-primary-container/50 font-semibold px-2.5 py-1 rounded-full m3-transition cursor-pointer"
               @click="selectToday"
             >
               <RotateCcw class="w-3.5 h-3.5" />
               امروز
             </button>
 
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1">
               <button
                 v-if="selectedDate"
                 type="button"
-                class="text-slate-400 hover:text-rose-500 font-medium px-2 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                class="text-on-surface-variant hover:text-error font-medium px-2.5 py-1 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-highest m3-transition cursor-pointer"
                 @click="clearValue"
               >
                 پاک کردن
@@ -706,7 +700,7 @@ const sizeClasses = computed(() => {
 
               <button
                 type="button"
-                class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-medium px-2 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                class="text-on-surface-variant hover:text-on-surface font-medium px-2.5 py-1 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-highest m3-transition cursor-pointer"
                 @click="closeCalendar"
               >
                 بستن

@@ -92,30 +92,30 @@ function close() {
 <template>
   <div
     v-if="open"
-    class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+    class="fixed inset-0 z-50 overflow-y-auto m3-scrim flex items-center justify-center p-3 sm:p-4"
     dir="rtl"
   >
     <div
-      class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform transition-all"
+      class="relative w-full max-w-2xl bg-surface-container-lowest dark:bg-surface-container-high rounded-[24px] m3-elevation-3 border border-outline-variant overflow-hidden transform transition-all"
     >
       <!-- Modal Header -->
-      <div class="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
+      <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low dark:bg-surface-container">
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-brand-50 dark:bg-brand-950/60 flex items-center justify-center text-brand-600 dark:text-brand-400 shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
             <Search class="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <h3 class="font-extrabold text-sm sm:text-lg text-slate-900 dark:text-white">
+            <h3 class="font-semibold text-sm sm:text-base text-on-surface">
               استعلام و پیگیری وضعیت پرونده
             </h3>
-            <p class="text-3xs sm:text-xs text-slate-500 dark:text-slate-400">
+            <p class="text-xs text-on-surface-variant">
               مشاهده روند بررسی پرونده عضویت با کد رهگیری یا کد ملی
             </p>
           </div>
         </div>
         <button
           type="button"
-          class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          class="h-9 w-9 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high m3-transition cursor-pointer"
           @click="close"
         >
           <X class="w-5 h-5" />

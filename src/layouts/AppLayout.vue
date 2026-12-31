@@ -15,7 +15,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen flex bg-slate-50 dark:bg-slate-950 font-sans" dir="rtl">
+  <div class="min-h-screen flex bg-surface text-on-surface font-sans" dir="rtl">
     <!-- Desktop Sidebar (persistent) -->
     <div class="hidden lg:block shrink-0">
       <Sidebar />
@@ -28,31 +28,31 @@ onMounted(() => {
         class="fixed inset-0 z-50 lg:hidden overflow-hidden"
         dir="rtl"
       >
-        <!-- Backdrop -->
+        <!-- Opaque-tinted M3 Scrim -->
         <Transition
-          enter-active-class="transition-opacity duration-300 ease-out"
+          enter-active-class="transition-opacity duration-200 ease-out"
           enter-from-class="opacity-0"
           enter-to-class="opacity-100"
-          leave-active-class="transition-opacity duration-200 ease-in"
+          leave-active-class="transition-opacity duration-150 ease-in"
           leave-from-class="opacity-100"
           leave-to-class="opacity-0"
         >
           <div
-            class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"
+            class="fixed inset-0 m3-scrim"
             @click="themeStore.toggleMobileSidebar(false)"
           />
         </Transition>
 
         <!-- Off-canvas panel -->
         <Transition
-          enter-active-class="transform transition ease-out duration-300"
+          enter-active-class="transform transition ease-out duration-250"
           enter-from-class="translate-x-full"
           enter-to-class="translate-x-0"
           leave-active-class="transform transition ease-in duration-200"
           leave-from-class="translate-x-0"
           leave-to-class="translate-x-full"
         >
-          <div class="fixed inset-y-0 right-0 w-72 max-w-full shadow-2xl flex">
+          <div class="fixed inset-y-0 right-0 w-72 max-w-full m3-elevation-3 flex">
             <Sidebar class="w-full" />
           </div>
         </Transition>
@@ -73,22 +73,22 @@ onMounted(() => {
             enter-to-class="opacity-100 translate-y-0"
             leave-active-class="transition duration-100 ease-in"
             leave-from-class="opacity-100 translate-y-0"
-            leave-to-class="opacity-0 translate-y-1"
+            leave-to-class="opacity-0"
           >
             <component :is="Component" />
           </transition>
         </router-view>
       </main>
 
-      <!-- Panel Footer -->
-      <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xs py-3.5 px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10">
-        <div class="max-w-[1920px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <!-- Panel Footer (Opaque M3 Surface) -->
+      <footer class="mt-auto border-t border-outline-variant bg-surface-container-low py-3.5 px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10">
+        <div class="max-w-[1920px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-on-surface-variant">
           <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-700 dark:text-slate-300">سامانه نصر پلاس</span>
-            <span class="text-slate-300 dark:text-slate-700">&bull;</span>
+            <span class="font-semibold text-on-surface">سامانه نصر پلاس</span>
+            <span class="text-outline-variant">&bull;</span>
             <span>سازمان نظام صنفی رایانه‌ای</span>
           </div>
-          <div class="font-medium text-slate-600 dark:text-slate-300">
+          <div class="font-medium text-on-surface-variant">
             کاری از متخصصان کمسیون نرم افزار استان اردبیل
           </div>
         </div>

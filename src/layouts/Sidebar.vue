@@ -299,7 +299,7 @@ function navigateToLookups(tab?: string) {
 <template>
   <aside
     :class="[
-      'h-full flex flex-col bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 transition-all duration-300 select-none z-30',
+      'h-full flex flex-col bg-surface-container-low border-l border-outline-variant transition-all duration-200 select-none z-30',
       themeStore.sidebarCollapsed ? 'w-20' : 'w-64',
     ]"
     dir="rtl"
@@ -307,7 +307,7 @@ function navigateToLookups(tab?: string) {
     <!-- Brand Header -->
     <div
       :class="[
-        'h-16 flex items-center px-4 border-b border-slate-200 dark:border-slate-800 shrink-0',
+        'h-16 flex items-center px-4 border-b border-outline-variant shrink-0',
         themeStore.sidebarCollapsed ? 'justify-center' : 'justify-between',
       ]"
     >
@@ -324,7 +324,7 @@ function navigateToLookups(tab?: string) {
       <!-- Close Mobile Sidebar Button -->
       <button
         type="button"
-        class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+        class="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high m3-transition cursor-pointer"
         @click="themeStore.toggleMobileSidebar(false)"
       >
         <X class="w-5 h-5" />
@@ -335,7 +335,7 @@ function navigateToLookups(tab?: string) {
     <div class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
       <div
         v-if="!themeStore.sidebarCollapsed"
-        class="px-3 pb-2 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider"
+        class="px-3 pb-2 text-[11px] font-semibold text-on-surface-variant"
       >
         منوی اصلی
       </div>
@@ -350,19 +350,16 @@ function navigateToLookups(tab?: string) {
               type="button"
               :title="item.label"
               :class="[
-                'w-full flex items-center justify-center px-0 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer',
+                'w-full flex items-center justify-center px-0 py-2.5 rounded-full text-sm font-medium m3-transition cursor-pointer',
                 isMembersSectionActive
-                  ? 'bg-brand-600 text-white font-semibold shadow-sm shadow-brand-600/25'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                  : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
               ]"
               @click="handleMembersParentClick"
             >
               <component
                 :is="item.icon"
-                :class="[
-                  'w-5 h-5 shrink-0 transition-transform',
-                  isMembersSectionActive ? 'text-white' : 'text-slate-400 dark:text-slate-400 group-hover:text-slate-600',
-                ]"
+                class="w-5 h-5 shrink-0"
               />
             </button>
 
@@ -371,10 +368,10 @@ function navigateToLookups(tab?: string) {
               <button
                 type="button"
                 :class="[
-                  'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer',
+                  'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium m3-transition cursor-pointer',
                   isMembersSectionActive
-                    ? 'bg-brand-50/80 text-brand-900 dark:bg-brand-950/40 dark:text-brand-100 font-bold border border-brand-200/50 dark:border-brand-800/40'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+                    ? 'bg-surface-container-high text-on-surface font-semibold'
+                    : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
                 ]"
                 @click="handleMembersParentClick"
               >
@@ -382,8 +379,8 @@ function navigateToLookups(tab?: string) {
                   <component
                     :is="item.icon"
                     :class="[
-                      'w-5 h-5 shrink-0 transition-transform',
-                      isMembersSectionActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 dark:text-slate-400',
+                      'w-5 h-5 shrink-0',
+                      isMembersSectionActive ? 'text-primary' : 'text-on-surface-variant',
                     ]"
                   />
                   <span class="truncate text-right">{{ item.label }}</span>
@@ -391,7 +388,7 @@ function navigateToLookups(tab?: string) {
 
                 <ChevronDown
                   :class="[
-                    'w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200',
+                    'w-4 h-4 shrink-0 text-on-surface-variant m3-transition',
                     isMembersSubmenuOpen ? 'rotate-180' : '',
                   ]"
                 />
@@ -400,23 +397,23 @@ function navigateToLookups(tab?: string) {
               <!-- Collapsible Submenu -->
               <div
                 v-show="isMembersSubmenuOpen"
-                class="pr-3 mr-3.5 border-r-2 border-slate-200/80 dark:border-slate-800 space-y-1 mt-1 transition-all"
+                class="pr-3 mr-4 border-r border-outline-variant space-y-1 mt-1"
               >
                 <!-- 1. All Members Option -->
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isAllMembersActive
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToMembers(undefined)"
                 >
                   <span
                     :class="[
-                      'w-1.5 h-1.5 rounded-full shrink-0 transition-colors',
-                      isAllMembersActive ? 'bg-white' : 'bg-slate-400 dark:bg-slate-500',
+                      'w-1.5 h-1.5 rounded-full shrink-0',
+                      isAllMembersActive ? 'bg-primary' : 'bg-outline',
                     ]"
                   ></span>
                   <span class="truncate">مشاهده همه اعضا</span>
@@ -428,17 +425,17 @@ function navigateToLookups(tab?: string) {
                   :key="mType._id"
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isMembershipTypeActive(mType._id, mType.title)
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToMembers(mType._id)"
                 >
                   <span
                     :class="[
-                      'w-1.5 h-1.5 rounded-full shrink-0 transition-colors',
-                      isMembershipTypeActive(mType._id, mType.title) ? 'bg-white' : 'bg-slate-400 dark:bg-slate-500',
+                      'w-1.5 h-1.5 rounded-full shrink-0',
+                      isMembershipTypeActive(mType._id, mType.title) ? 'bg-primary' : 'bg-outline',
                     ]"
                   ></span>
                   <span class="truncate">{{ mType.title }}</span>
@@ -455,25 +452,22 @@ function navigateToLookups(tab?: string) {
               type="button"
               :title="item.label"
               :class="[
-                'w-full flex items-center justify-center px-0 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer relative',
+                'w-full flex items-center justify-center px-0 py-2.5 rounded-full text-sm font-medium m3-transition cursor-pointer relative',
                 isDeskSectionActive
-                  ? 'bg-brand-600 text-white font-semibold shadow-sm shadow-brand-600/25'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                  : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
               ]"
               @click="handleDeskParentClick"
             >
               <div class="relative">
                 <component
                   :is="item.icon"
-                  :class="[
-                    'w-5 h-5 shrink-0 transition-transform',
-                    isDeskSectionActive ? 'text-white' : 'text-slate-400 dark:text-slate-400 group-hover:text-slate-600',
-                  ]"
+                  class="w-5 h-5 shrink-0"
                 />
                 <!-- Collapsed numeric badge indicator -->
                 <span
                   v-if="deskStore.totalPendingCount > 0"
-                  class="absolute -top-1 -left-1.5 min-w-[15px] h-3.5 px-0.5 rounded-full bg-amber-500 text-white text-[9px] font-bold leading-none inline-flex items-center justify-center shadow-xs tabular-nums"
+                  class="absolute -top-1.5 -left-2 min-w-[16px] h-4 px-1 rounded-full bg-warning-container text-on-warning-container text-[10px] font-bold leading-none inline-flex items-center justify-center tabular-nums"
                 >
                   {{ toPersianDigits(deskStore.totalPendingCount) }}
                 </span>
@@ -485,10 +479,10 @@ function navigateToLookups(tab?: string) {
               <button
                 type="button"
                 :class="[
-                  'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer',
+                  'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium m3-transition cursor-pointer',
                   isDeskSectionActive
-                    ? 'bg-brand-50/80 text-brand-900 dark:bg-brand-950/40 dark:text-brand-100 font-bold border border-brand-200/50 dark:border-brand-800/40'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+                    ? 'bg-surface-container-high text-on-surface font-semibold'
+                    : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
                 ]"
                 @click="handleDeskParentClick"
               >
@@ -496,8 +490,8 @@ function navigateToLookups(tab?: string) {
                   <component
                     :is="item.icon"
                     :class="[
-                      'w-5 h-5 shrink-0 transition-transform',
-                      isDeskSectionActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 dark:text-slate-400',
+                      'w-5 h-5 shrink-0',
+                      isDeskSectionActive ? 'text-primary' : 'text-on-surface-variant',
                     ]"
                   />
                   <span class="truncate text-right">{{ item.label }}</span>
@@ -507,12 +501,7 @@ function navigateToLookups(tab?: string) {
                   <!-- Total Pending Badge on Parent Desk -->
                   <span
                     v-if="deskStore.totalPendingCount > 0"
-                    :class="[
-                      'h-4.5 min-w-[18px] px-1 text-[10px] font-bold leading-none rounded-full inline-flex items-center justify-center tabular-nums border transition-colors',
-                      isDeskSectionActive
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border-amber-300 dark:border-amber-700/80'
-                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60',
-                    ]"
+                    class="h-5 min-w-[20px] px-1.5 text-[10px] font-semibold leading-none rounded-full inline-flex items-center justify-center tabular-nums bg-warning-container text-on-warning-container"
                     :title="`${toPersianDigits(deskStore.totalPendingCount)} پرونده در انتظار بررسی`"
                   >
                     {{ toPersianDigits(deskStore.totalPendingCount) }}
@@ -520,7 +509,7 @@ function navigateToLookups(tab?: string) {
 
                   <ChevronDown
                     :class="[
-                      'w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200',
+                      'w-4 h-4 shrink-0 text-on-surface-variant m3-transition',
                       isDeskSubmenuOpen ? 'rotate-180' : '',
                     ]"
                   />
@@ -530,16 +519,16 @@ function navigateToLookups(tab?: string) {
               <!-- Collapsible Submenu -->
               <div
                 v-show="isDeskSubmenuOpen"
-                class="pr-3 mr-3.5 border-r-2 border-slate-200/80 dark:border-slate-800 space-y-1 mt-1 transition-all"
+                class="pr-3 mr-4 border-r border-outline-variant space-y-1 mt-1"
               >
                 <!-- 1. Academic Qualifications Verification Desk -->
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isQualificationsDeskActive
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateTo('/admin/desk/qualifications')"
                 >
@@ -551,12 +540,7 @@ function navigateToLookups(tab?: string) {
                   <!-- Qualifications Pending Badge -->
                   <span
                     v-if="deskStore.pendingQualificationsCount > 0"
-                    :class="[
-                      'h-4 min-w-[16px] px-1 text-[10px] font-bold leading-none rounded-full inline-flex items-center justify-center tabular-nums shrink-0 border transition-colors',
-                      isQualificationsDeskActive
-                        ? 'bg-white/20 text-white border-white/25'
-                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border-amber-200 dark:border-amber-800/80',
-                    ]"
+                    class="h-4.5 min-w-[18px] px-1.5 text-[10px] font-semibold leading-none rounded-full inline-flex items-center justify-center tabular-nums shrink-0 bg-warning-container text-on-warning-container"
                     :title="`${toPersianDigits(deskStore.pendingQualificationsCount)} مدرک در انتظار بررسی`"
                   >
                     {{ toPersianDigits(deskStore.pendingQualificationsCount) }}
@@ -567,10 +551,10 @@ function navigateToLookups(tab?: string) {
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isSkillsDeskActive
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateTo('/admin/desk/skills')"
                 >
@@ -582,12 +566,7 @@ function navigateToLookups(tab?: string) {
                   <!-- Skills Pending Badge -->
                   <span
                     v-if="deskStore.pendingSkillsCount > 0"
-                    :class="[
-                      'h-4 min-w-[16px] px-1 text-[10px] font-bold leading-none rounded-full inline-flex items-center justify-center tabular-nums shrink-0 border transition-colors',
-                      isSkillsDeskActive
-                        ? 'bg-white/20 text-white border-white/25'
-                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border-amber-200 dark:border-amber-800/80',
-                    ]"
+                    class="h-4.5 min-w-[18px] px-1.5 text-[10px] font-semibold leading-none rounded-full inline-flex items-center justify-center tabular-nums shrink-0 bg-warning-container text-on-warning-container"
                     :title="`${toPersianDigits(deskStore.pendingSkillsCount)} مهارت در انتظار بررسی`"
                   >
                     {{ toPersianDigits(deskStore.pendingSkillsCount) }}
@@ -605,19 +584,16 @@ function navigateToLookups(tab?: string) {
               type="button"
               :title="item.label"
               :class="[
-                'w-full flex items-center justify-center px-0 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer',
+                'w-full flex items-center justify-center px-0 py-2.5 rounded-full text-sm font-medium m3-transition cursor-pointer',
                 isLookupsSectionActive
-                  ? 'bg-brand-600 text-white font-semibold shadow-sm shadow-brand-600/25'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                  : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
               ]"
               @click="handleLookupsParentClick"
             >
               <component
                 :is="item.icon"
-                :class="[
-                  'w-5 h-5 shrink-0 transition-transform',
-                  isLookupsSectionActive ? 'text-white' : 'text-slate-400 dark:text-slate-400 group-hover:text-slate-600',
-                ]"
+                class="w-5 h-5 shrink-0"
               />
             </button>
 
@@ -626,10 +602,10 @@ function navigateToLookups(tab?: string) {
               <button
                 type="button"
                 :class="[
-                  'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer',
+                  'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium m3-transition cursor-pointer',
                   isLookupsSectionActive
-                    ? 'bg-brand-50/80 text-brand-900 dark:bg-brand-950/40 dark:text-brand-100 font-bold border border-brand-200/50 dark:border-brand-800/40'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+                    ? 'bg-surface-container-high text-on-surface font-semibold'
+                    : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
                 ]"
                 @click="handleLookupsParentClick"
               >
@@ -637,8 +613,8 @@ function navigateToLookups(tab?: string) {
                   <component
                     :is="item.icon"
                     :class="[
-                      'w-5 h-5 shrink-0 transition-transform',
-                      isLookupsSectionActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 dark:text-slate-400',
+                      'w-5 h-5 shrink-0',
+                      isLookupsSectionActive ? 'text-primary' : 'text-on-surface-variant',
                     ]"
                   />
                   <span class="truncate text-right">{{ item.label }}</span>
@@ -647,7 +623,7 @@ function navigateToLookups(tab?: string) {
                 <div class="flex items-center gap-1.5 shrink-0">
                   <ChevronDown
                     :class="[
-                      'w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200',
+                      'w-4 h-4 shrink-0 text-on-surface-variant m3-transition',
                       isLookupsSubmenuOpen ? 'rotate-180' : '',
                     ]"
                   />
@@ -657,16 +633,16 @@ function navigateToLookups(tab?: string) {
               <!-- Collapsible Submenu -->
               <div
                 v-show="isLookupsSubmenuOpen"
-                class="pr-3 mr-3.5 border-r-2 border-slate-200/80 dark:border-slate-800 space-y-1 mt-1 transition-all"
+                class="pr-3 mr-4 border-r border-outline-variant space-y-1 mt-1"
               >
                 <!-- 1. All Lookups / Hub -->
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isAllLookupsActive
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToLookups(undefined)"
                 >
@@ -674,14 +650,14 @@ function navigateToLookups(tab?: string) {
                   <span class="truncate">پیشخوان اطلاعات پایه</span>
                 </button>
 
-                <!-- 2. Specializations (مدیریت رسته‌های تخصصی فاوا) -->
+                <!-- 2. Specializations -->
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isSpecializationsLookupActive
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToLookups('specializations')"
                 >
@@ -692,12 +668,7 @@ function navigateToLookups(tab?: string) {
 
                   <span
                     v-if="lookupsStore.specializations.length > 0"
-                    :class="[
-                      'h-4 min-w-[16px] px-1 text-[10px] font-bold leading-none rounded-full inline-flex items-center justify-center tabular-nums shrink-0 border transition-colors',
-                      isSpecializationsLookupActive
-                        ? 'bg-white/20 text-white border-white/25'
-                        : 'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/80',
-                    ]"
+                    class="h-4.5 min-w-[18px] px-1.5 text-[10px] font-semibold leading-none rounded-full inline-flex items-center justify-center tabular-nums shrink-0 bg-surface-container-highest text-on-surface-variant"
                   >
                     {{ toPersianDigits(lookupsStore.specializations.length) }}
                   </span>
@@ -707,10 +678,10 @@ function navigateToLookups(tab?: string) {
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isLookupTabActive('membership-types')
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToLookups('membership-types')"
                 >
@@ -722,10 +693,10 @@ function navigateToLookups(tab?: string) {
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isLookupTabActive('ranks')
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToLookups('ranks')"
                 >
@@ -737,10 +708,10 @@ function navigateToLookups(tab?: string) {
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isLookupTabActive('nature-of-memberships')
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToLookups('nature-of-memberships')"
                 >
@@ -752,10 +723,10 @@ function navigateToLookups(tab?: string) {
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isLookupTabActive('academic-fields')
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToLookups('academic-fields')"
                 >
@@ -767,10 +738,10 @@ function navigateToLookups(tab?: string) {
                 <button
                   type="button"
                   :class="[
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all duration-150 cursor-pointer text-right',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
                     isLookupTabActive('degree-levels')
-                      ? 'bg-brand-600 text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 font-medium',
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
                   ]"
                   @click="navigateToLookups('degree-levels')"
                 >
@@ -787,10 +758,10 @@ function navigateToLookups(tab?: string) {
             type="button"
             :title="themeStore.sidebarCollapsed ? item.label : undefined"
             :class="[
-              'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer',
+              'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium m3-transition cursor-pointer',
               isItemActive(item.path)
-                ? 'bg-brand-600 text-white font-semibold shadow-sm shadow-brand-600/25'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+                ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
               themeStore.sidebarCollapsed ? 'justify-center px-0' : '',
             ]"
             @click="navigateTo(item.path)"
@@ -798,8 +769,8 @@ function navigateToLookups(tab?: string) {
             <component
               :is="item.icon"
               :class="[
-                'w-5 h-5 shrink-0 transition-transform',
-                isItemActive(item.path) ? 'text-white' : 'text-slate-400 dark:text-slate-400 group-hover:text-slate-600',
+                'w-5 h-5 shrink-0',
+                isItemActive(item.path) ? 'text-primary' : 'text-on-surface-variant',
               ]"
             />
 
@@ -809,7 +780,7 @@ function navigateToLookups(tab?: string) {
 
             <span
               v-if="!themeStore.sidebarCollapsed && item.badge"
-              class="text-[11px] px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-100 font-bold"
+              class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold"
             >
               {{ item.badge }}
             </span>
@@ -820,11 +791,11 @@ function navigateToLookups(tab?: string) {
 
     <!-- Sidebar Footer / Collapse Toggle on Desktop -->
     <div
-      class="p-3 border-t border-slate-200 dark:border-slate-800 shrink-0 hidden lg:flex items-center justify-between"
+      class="p-3 border-t border-outline-variant shrink-0 hidden lg:flex items-center justify-between"
     >
       <button
         type="button"
-        class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+        class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-full text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high m3-transition cursor-pointer"
         @click="themeStore.toggleSidebar"
       >
         <component

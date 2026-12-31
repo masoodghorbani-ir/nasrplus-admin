@@ -190,7 +190,7 @@ async function handleSubmitDecision() {
     <!-- Modal Content -->
     <div v-if="skill" class="space-y-5 text-right select-none" dir="rtl">
       <!-- 1. Skill & Certificate Summary Card -->
-      <div class="bg-gradient-to-b from-slate-50 to-slate-100/60 dark:from-slate-800/50 dark:to-slate-900/50 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 space-y-4 shadow-xs">
+      <div class="bg-surface-container-low dark:bg-surface-container rounded-2xl border border-outline-variant p-4 sm:p-5 space-y-4">
         <!-- Header: Specialization Title & Self-Assessment Pill/Meter -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-700/60">
           <div class="flex items-center gap-3 min-w-0">

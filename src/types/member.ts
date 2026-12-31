@@ -119,6 +119,8 @@ export interface CreateMemberInput {
 }
 
 export interface UpdateMemberInput {
+  memberCode?: string;
+  nationalCode?: string;
   firstName?: string;
   lastName?: string;
   fatherName?: string;

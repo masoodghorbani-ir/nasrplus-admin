@@ -20,7 +20,7 @@ function handleRegistrationCompleted(code: string) {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white relative" dir="rtl">
+  <div class="min-h-screen flex flex-col justify-between bg-surface font-sans text-on-surface antialiased selection:bg-primary selection:text-on-primary relative" dir="rtl">
     <!-- Navbar -->
     <LandingNavbar
       @open-tracking="openTrackingModal"
@@ -28,24 +28,21 @@ function handleRegistrationCompleted(code: string) {
 
     <!-- Main Container -->
     <main class="flex-1 py-6 sm:py-10 px-3.5 sm:px-6 relative z-10 flex flex-col items-center">
-      <!-- Subtle Ambient Background Accents -->
-      <div class="absolute top-6 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-gradient-to-b from-brand-500/10 via-emerald-500/5 to-transparent blur-3xl pointer-events-none" />
-
       <div class="w-full max-w-3xl space-y-5 sm:space-y-8">
         <!-- Compact Page Header -->
         <div class="text-center space-y-2">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs">
-            <ShieldCheck class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
-            <span class="text-3xs sm:text-2xs font-extrabold text-slate-700 dark:text-slate-300">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container border border-outline-variant">
+            <ShieldCheck class="w-3.5 h-3.5 text-primary shrink-0" />
+            <span class="text-xs font-medium text-on-surface-variant">
               سازمان نظام صنفی رایانه‌ای اردبیل
             </span>
           </div>
 
-          <h1 class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 class="text-xl sm:text-3xl font-bold text-on-surface">
             ثبت‌نام آنلاین متقاضیان عضویت
           </h1>
 
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto leading-relaxed px-1">
+          <p class="text-xs sm:text-sm text-on-surface-variant max-w-lg mx-auto leading-relaxed px-1">
             جهت استفاده از خدمات نصر پلاس (اشخاص حقیقی و حقوقی)، مشخصات خود را در فرم زیر وارد نمایید.
           </p>
         </div>
@@ -56,22 +53,22 @@ function handleRegistrationCompleted(code: string) {
         />
 
         <!-- Secondary Tracking Box -->
-        <div class="p-3.5 sm:p-4 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right shadow-2xs">
+        <div class="p-4 rounded-2xl m3-card-tonal flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
           <div>
-            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <h4 class="text-xs font-semibold text-on-surface">
               قبلاً ثبت‌نام کرده‌اید و قصد پیگیری پرونده را دارید؟
             </h4>
-            <p class="text-2xs text-slate-400 dark:text-slate-500 mt-0.5">
+            <p class="text-xs text-on-surface-variant mt-0.5">
               با وارد کردن کد رهگیری یا کد ملی، وضعیت بررسی پرونده خود را استعلام نمایید.
             </p>
           </div>
 
           <button
             type="button"
-            class="w-full sm:w-auto h-9 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            class="w-full sm:w-auto h-9 px-4 rounded-xl bg-secondary-container text-on-secondary-container hover:brightness-95 dark:hover:brightness-110 text-xs font-medium flex items-center justify-center gap-1.5 m3-transition cursor-pointer shrink-0"
             @click="openTrackingModal()"
           >
-            <Search class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
+            <Search class="w-3.5 h-3.5" />
             <span>پیگیری وضعیت پرونده</span>
           </button>
         </div>

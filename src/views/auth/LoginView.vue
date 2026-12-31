@@ -63,12 +63,10 @@ async function handleLogin() {
 <template>
   <div class="w-full max-w-md mx-auto" dir="rtl">
     <!-- Card Container -->
-    <div
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 dark:shadow-none"
-    >
+    <div class="m3-card-elevated rounded-3xl p-6 sm:p-8">
       <!-- Header with public logos -->
-      <div class="text-center mb-8">
-        <div class="w-20 h-20 mx-auto rounded-3xl bg-slate-50 dark:bg-slate-800 p-2.5 border border-slate-200 dark:border-slate-700 shadow-md mb-4 flex items-center justify-center">
+      <div class="text-center mb-7">
+        <div class="w-18 h-18 mx-auto rounded-2xl bg-surface-container-low p-2.5 border border-outline-variant mb-4 flex items-center justify-center">
           <img
             src="/logo.png"
             alt="لوگوی نظام صنفی رایانه‌ای"
@@ -76,10 +74,10 @@ async function handleLogin() {
           />
         </div>
 
-        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+        <h1 class="text-lg sm:text-xl font-bold text-on-surface">
           ورود به پنل مدیریت نصر پلاس
         </h1>
-        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p class="mt-1 text-xs text-on-surface-variant">
           سامانه اختصاصی مدیران و کارشناسان دبیرخانه
         </p>
       </div>
@@ -114,7 +112,7 @@ async function handleLogin() {
           <template #suffix>
             <button
               type="button"
-              class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+              class="text-on-surface-variant hover:text-on-surface cursor-pointer"
               tabindex="-1"
               @click="showPassword = !showPassword"
             >
@@ -126,11 +124,11 @@ async function handleLogin() {
 
         <!-- Options: Remember me -->
         <div class="flex items-center text-xs pt-1">
-          <label class="flex items-center gap-2 cursor-pointer select-none text-slate-700 dark:text-slate-300">
+          <label class="flex items-center gap-2 cursor-pointer select-none text-on-surface">
             <input
               v-model="rememberMe"
               type="checkbox"
-              class="rounded border-slate-300 dark:border-slate-700 text-brand-600 focus:ring-brand-500 w-4 h-4 cursor-pointer"
+              class="rounded border-outline text-primary focus:ring-primary w-4 h-4 cursor-pointer"
             />
             مرا به خاطر بسپار
           </label>
@@ -151,10 +149,10 @@ async function handleLogin() {
       </form>
 
       <!-- Link to Home -->
-      <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center">
+      <div class="mt-6 pt-5 border-t border-outline-variant/60 text-center">
         <router-link
           to="/"
-          class="text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors inline-flex items-center gap-1"
+          class="text-xs font-medium text-on-surface-variant hover:text-primary m3-transition inline-flex items-center gap-1"
         >
           <span>بازگشت به صفحه اصلی درگاه</span>
           <span dir="ltr">&larr;</span>

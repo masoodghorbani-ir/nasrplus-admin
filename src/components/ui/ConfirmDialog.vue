@@ -48,20 +48,20 @@ function onConfirm() {
     <div class="flex items-start gap-4">
       <div
         :class="[
-          'p-3 rounded-full shrink-0',
+          'h-11 w-11 rounded-2xl flex items-center justify-center shrink-0',
           variant === 'danger'
-            ? 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400'
-            : 'bg-brand-100 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400',
+            ? 'bg-error-container text-on-error-container'
+            : 'bg-primary-container text-on-primary-container',
         ]"
       >
-        <AlertTriangle class="w-6 h-6" />
+        <AlertTriangle class="w-5 h-5" />
       </div>
 
       <div class="flex-1 text-right">
-        <h4 class="text-base font-bold text-slate-900 dark:text-slate-100">
+        <h4 class="text-base font-semibold text-on-surface">
           {{ title }}
         </h4>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        <p class="mt-1.5 text-sm text-on-surface-variant leading-relaxed">
           {{ description }}
         </p>
       </div>

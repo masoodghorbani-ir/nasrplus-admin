@@ -102,7 +102,7 @@ onMounted(async () => {
     class="portal-page relative flex min-h-screen flex-col justify-between overflow-x-hidden font-sans transition-colors selection:bg-brand-600 selection:text-white"
     dir="rtl"
   >
-    <header class="sticky top-0 z-30 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
+    <header class="sticky top-0 z-30 w-full border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container">
       <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
         <div class="cursor-pointer" title="رفتن به صفحه اصلی" @click="goHome">
           <AppLogo size="md" />
@@ -157,7 +157,7 @@ onMounted(async () => {
 
     <!-- Integrated underline navigation -->
     <nav
-      class="sticky top-14 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95 sm:top-16"
+      class="sticky top-14 z-20 border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container sm:top-16"
       aria-label="بخش‌های پرونده"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6">

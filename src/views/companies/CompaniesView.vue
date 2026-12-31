@@ -269,10 +269,10 @@ onMounted(() => {
     <!-- Header Title & Action Buttons -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
       <div>
-        <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+        <h1 class="m3-page-title">
           مدیریت شرکت‌ها و اشخاص حقوقی
         </h1>
-        <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p class="mt-1 m3-page-subtitle">
           ساماندهی مشخصات شرکت‌ها، شناسه ملی، شماره ثبت و وضعیت حقوقی اعضا
         </p>
       </div>
@@ -310,9 +310,7 @@ onMounted(() => {
     </div>
 
     <!-- Search Bar Card -->
-    <div
-      class="p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs space-y-3"
-    >
+    <div class="m3-toolbar sm:p-5 space-y-3">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-center">
         <div class="lg:col-span-2">
           <Input
@@ -368,25 +366,23 @@ onMounted(() => {
     </div>
 
     <!-- Companies Data Table Card -->
-    <div
-      class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xs overflow-hidden"
-    >
+    <div class="m3-table-card">
       <div class="overflow-x-auto">
-        <table class="w-full text-right text-xs">
+        <table class="m3-table">
           <thead>
-            <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-bold">
-              <th class="py-3.5 px-4">نام شرکت و هویت</th>
-              <th class="py-3.5 px-4">نوع شخصیت حقوقی</th>
-              <th class="py-3.5 px-4">شناسه ملی</th>
-              <th class="py-3.5 px-4">شماره ثبت</th>
-              <th class="py-3.5 px-4">کد اقتصادی</th>
-              <th class="py-3.5 px-4">مدیرعامل</th>
-              <th class="py-3.5 px-4">ارتباطات</th>
-              <th class="py-3.5 px-4 text-left">عملیات</th>
+            <tr>
+              <th>نام شرکت و هویت</th>
+              <th>نوع شخصیت حقوقی</th>
+              <th>شناسه ملی</th>
+              <th>شماره ثبت</th>
+              <th>کد اقتصادی</th>
+              <th>مدیرعامل</th>
+              <th>ارتباطات</th>
+              <th class="text-left">عملیات</th>
             </tr>
           </thead>
 
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <tbody>
             <!-- Loading Skeleton -->
             <template v-if="isLoading">
               <tr v-for="i in 5" :key="i">

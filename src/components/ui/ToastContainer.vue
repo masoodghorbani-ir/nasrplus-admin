@@ -28,28 +28,28 @@ function getStyles(type: string) {
   switch (type) {
     case 'success':
       return {
-        border: 'border-emerald-200 dark:border-emerald-800',
-        bg: 'bg-emerald-50 dark:bg-emerald-950/90 text-emerald-900 dark:text-emerald-100',
-        icon: 'text-emerald-600 dark:text-emerald-400',
+        border: 'border-success/25',
+        bg: 'bg-success-container text-on-success-container',
+        icon: 'text-success',
       };
     case 'error':
       return {
-        border: 'border-rose-200 dark:border-rose-800',
-        bg: 'bg-rose-50 dark:bg-rose-950/90 text-rose-900 dark:text-rose-100',
-        icon: 'text-rose-600 dark:text-rose-400',
+        border: 'border-error/25',
+        bg: 'bg-error-container text-on-error-container',
+        icon: 'text-error',
       };
     case 'warning':
       return {
-        border: 'border-amber-200 dark:border-amber-800',
-        bg: 'bg-amber-50 dark:bg-amber-950/90 text-amber-900 dark:text-amber-100',
-        icon: 'text-amber-600 dark:text-amber-400',
+        border: 'border-warning/25',
+        bg: 'bg-warning-container text-on-warning-container',
+        icon: 'text-warning',
       };
     case 'info':
     default:
       return {
-        border: 'border-blue-200 dark:border-blue-800',
-        bg: 'bg-blue-50 dark:bg-blue-950/90 text-blue-900 dark:text-blue-100',
-        icon: 'text-blue-600 dark:text-blue-400',
+        border: 'border-info/25',
+        bg: 'bg-info-container text-on-info-container',
+        icon: 'text-info',
       };
   }
 }
@@ -62,10 +62,10 @@ function getStyles(type: string) {
       dir="rtl"
     >
       <TransitionGroup
-        enter-active-class="transition duration-300 ease-out transform"
-        enter-from-class="opacity-0 translate-y-3 scale-95"
+        enter-active-class="transition duration-200 ease-out transform"
+        enter-from-class="opacity-0 translate-y-2 scale-95"
         enter-to-class="opacity-100 translate-y-0 scale-100"
-        leave-active-class="transition duration-200 ease-in transform"
+        leave-active-class="transition duration-150 ease-in transform"
         leave-from-class="opacity-100 scale-100"
         leave-to-class="opacity-0 scale-95"
       >
@@ -73,7 +73,7 @@ function getStyles(type: string) {
           v-for="toast in notificationStore.notifications"
           :key="toast.id"
           :class="[
-            'pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-lg border backdrop-blur-md transition-all',
+            'pointer-events-auto flex items-start gap-3 p-4 rounded-2xl m3-elevation-2 border m3-transition',
             getStyles(toast.type).bg,
             getStyles(toast.type).border,
           ]"
@@ -84,7 +84,7 @@ function getStyles(type: string) {
           />
 
           <div class="flex-1 text-right text-xs">
-            <h4 v-if="toast.title" class="font-bold text-sm mb-0.5">
+            <h4 v-if="toast.title" class="font-semibold text-sm mb-0.5">
               {{ toast.title }}
             </h4>
             <p class="leading-relaxed opacity-90">
@@ -94,7 +94,8 @@ function getStyles(type: string) {
 
           <button
             type="button"
-            class="p-1 rounded-md opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
+            class="p-1 rounded-full opacity-70 hover:opacity-100 m3-transition cursor-pointer"
+            aria-label="بستن پیام"
             @click="notificationStore.remove(toast.id)"
           >
             <X class="w-4 h-4" />

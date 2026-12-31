@@ -412,7 +412,7 @@ function resetForm() {
         <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
           <button
             type="button"
-            class="h-11 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-brand-600/25 transition-all cursor-pointer"
+            class="h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover text-on-primary font-medium text-xs flex items-center gap-2 m3-transition active:scale-[0.98] cursor-pointer"
             @click="printReceipt"
           >
             <Printer class="w-4 h-4" />
@@ -482,7 +482,7 @@ function resetForm() {
               class="w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-extrabold flex items-center justify-center transition-all shrink-0"
               :class="[
                 currentStep === st.num
-                  ? 'bg-brand-600 text-white shadow-xs shadow-brand-600/30'
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
                   : currentStep > st.num
                   ? 'bg-emerald-500 text-white'
                   : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400',

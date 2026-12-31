@@ -564,7 +564,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
           <!-- Avatar with photo edit trigger -->
           <div
             v-if="companyDetails && !member.firstName && !member.lastName"
-            class="w-12 h-12 rounded-2xl font-black flex items-center justify-center text-base shadow-sm shrink-0 bg-gradient-to-br from-blue-600 to-indigo-700 text-white"
+            class="w-12 h-12 rounded-2xl font-bold flex items-center justify-center text-base shrink-0 bg-primary-container text-on-primary-container"
           >
             <Building2 class="w-6 h-6" />
           </div>
@@ -805,7 +805,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
       <div v-if="activeTab === 'info'" class="space-y-6">
         <!-- Tab 1: Info -->
         <!-- Personal Photo & Identification Card -->
-        <div class="p-4 sm:p-5 bg-gradient-to-l from-slate-50 to-brand-50/20 dark:from-slate-800/60 dark:to-brand-950/20 border border-slate-200/80 dark:border-slate-800 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div class="p-4 sm:p-5 bg-surface-container-low dark:bg-surface-container border border-outline-variant rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-5">
           <!-- Portrait Avatar (3:4 ratio) with hover overlay -->
           <div
             class="relative group shrink-0 cursor-pointer shadow-md rounded-2xl overflow-hidden"
@@ -822,7 +822,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
               :timestamp="photoTimestamp"
             />
             <div
-              class="absolute inset-0 bg-black/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition duration-200 flex flex-col items-center justify-center text-white text-xs gap-1.5 p-2 text-center"
+              class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 m3-transition flex flex-col items-center justify-center text-white text-xs gap-1.5 p-2 text-center"
             >
               <Camera class="w-6 h-6" />
               <span class="font-bold">{{ member.profileImage ? 'تغییر تصویر' : 'بارگذاری تصویر' }}</span>
@@ -947,7 +947,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
             <span>وابستگی حقوقی و شرکت مربوطه</span>
           </h4>
 
-          <div class="p-4 bg-gradient-to-r from-blue-50/70 to-indigo-50/40 dark:from-blue-950/30 dark:to-indigo-950/20 rounded-2xl border border-blue-200/70 dark:border-blue-900/60 space-y-3">
+          <div class="p-4 bg-info-container/40 dark:bg-info-container/25 rounded-2xl border border-info/20 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-blue-200/50 dark:border-blue-900/50">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-2xs">
@@ -1037,7 +1037,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
                 <Award class="w-4 h-4" />
               </div>
               <div>
-                <span class="text-slate-400 block text-[11px]">رتبه صنفی:</span>
+                <span class="text-slate-400 block text-[11px]">رتبه در نصر پلاس:</span>
                 <span class="font-bold text-slate-800 dark:text-slate-200 text-sm">
                   {{ lookupsStore.getRankTitle(member.rankId) }}
                 </span>
@@ -1181,7 +1181,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
           </div>
 
           <div
-            class="p-4 bg-gradient-to-l from-slate-50 to-purple-50/20 dark:from-slate-800/40 dark:to-purple-950/20 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-xs flex items-center justify-between gap-3 cursor-pointer hover:border-purple-300 transition"
+            class="p-4 bg-surface-container-low dark:bg-surface-container rounded-2xl border border-outline-variant text-xs flex items-center justify-between gap-3 cursor-pointer hover:border-primary/50 m3-transition"
             @click="activeTab = 'skills'"
           >
             <div class="flex items-center gap-3">

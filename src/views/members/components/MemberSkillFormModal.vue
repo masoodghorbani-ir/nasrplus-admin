@@ -66,7 +66,7 @@ const isEditMode = computed(() => Boolean(props.skill && props.skill._id));
 // Specialization Options for Select
 const specializationOptions = computed(() => {
   return lookupsStore.specializations.map((s) => ({
-    label: `${s.title}${s.code ? ` (${s.code})` : ''}`,
+    label: s.title,
     value: s._id,
   }));
 });

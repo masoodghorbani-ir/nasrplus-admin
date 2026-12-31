@@ -2,10 +2,159 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* ==========================================================================
+   Material Design 3 (M3) — Shared Design Tokens (Light & Dark)
+   Seed Brand Color: #00643c (Nasr Plus Forest Green)
+   Visual Budget: 85–90% Neutral Surfaces / 10–15% Brand & Semantic Accent
+   ========================================================================== */
+
+:root {
+  /* Primary Tonal Role */
+  --md-primary: #00643c;
+  --md-primary-hover: #005432;
+  --md-primary-active: #004529;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #c8eed8;
+  --md-on-primary-container: #002112;
+
+  /* Secondary Tonal Role (desaturated sage-neutral for nav pills & chips) */
+  --md-secondary: #4a6355;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #d2e8da;
+  --md-on-secondary-container: #092015;
+
+  /* Tertiary Tonal Role (slate-teal for secondary visual accents) */
+  --md-tertiary: #3a6472;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #bfe9f9;
+  --md-on-tertiary-container: #001f28;
+
+  /* M3 Surface Container Hierarchy (Light) */
+  --md-surface: #f6f8f6;
+  --md-surface-dim: #d7dcd8;
+  --md-surface-bright: #f6f8f6;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f0f4f1;
+  --md-surface-container: #eaefec;
+  --md-surface-container-high: #e3e9e5;
+  --md-surface-container-highest: #dce3de;
+
+  /* Ink & Outline Roles (WCAG AA/AAA) */
+  --md-on-surface: #171d1a;
+  --md-on-surface-variant: #424b45;
+  --md-outline: #717b74;
+  --md-outline-variant: #c6cfc9;
+  --md-scrim: rgba(15, 22, 18, 0.48);
+
+  /* Semantic Status Roles (Low-saturation tonal containers + crisp ink) */
+  --md-success: #146c43;
+  --md-on-success: #ffffff;
+  --md-success-container: #d4f2e1;
+  --md-on-success-container: #073820;
+
+  --md-warning: #8f5600;
+  --md-on-warning: #ffffff;
+  --md-warning-container: #fce8c5;
+  --md-on-warning-container: #3b2200;
+
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #fadad6;
+  --md-on-error-container: #410002;
+
+  --md-info: #185fa0;
+  --md-on-info: #ffffff;
+  --md-info-container: #d6e7fa;
+  --md-on-info-container: #062a4c;
+
+  /* M3 Elevation Shadows (Restrained, neutral-tinted) */
+  --md-elevation-1: 0 1px 2px rgba(15, 23, 19, 0.06), 0 1px 3px 1px rgba(15, 23, 19, 0.04);
+  --md-elevation-2: 0 2px 6px 2px rgba(15, 23, 19, 0.06), 0 1px 2px rgba(15, 23, 19, 0.08);
+  --md-elevation-3: 0 4px 12px 3px rgba(15, 23, 19, 0.08), 0 1px 3px rgba(15, 23, 19, 0.1);
+
+  /* M3 Motion System */
+  --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-duration-short: 150ms;
+  --md-duration-medium: 240ms;
+  --md-duration-long: 320ms;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.dark {
+  /* Primary Tonal Role (Dark) */
+  --md-primary: #7cd6a8;
+  --md-primary-hover: #95e0b9;
+  --md-primary-active: #65c694;
+  --md-on-primary: #00381f;
+  --md-primary-container: #00512f;
+  --md-on-primary-container: #c8eed8;
+
+  /* Secondary Tonal Role (Dark) */
+  --md-secondary: #b5ccbe;
+  --md-on-secondary: #1e3529;
+  --md-secondary-container: #253d31;
+  --md-on-secondary-container: #d2e8da;
+
+  /* Tertiary Tonal Role (Dark) */
+  --md-tertiary: #a2cddc;
+  --md-on-tertiary: #043542;
+  --md-tertiary-container: #224c59;
+  --md-on-tertiary-container: #bfe9f9;
+
+  /* M3 Surface Container Hierarchy (Dark — deep charcoal-pine, never #000000) */
+  --md-surface: #111613;
+  --md-surface-dim: #111613;
+  --md-surface-bright: #363c38;
+  --md-surface-container-lowest: #0c110e;
+  --md-surface-container-low: #161c19;
+  --md-surface-container: #1b221e;
+  --md-surface-container-high: #242c28;
+  --md-surface-container-highest: #2e3632;
+
+  /* Ink & Outline Roles (Dark — WCAG AA/AAA) */
+  --md-on-surface: #e2e8e4;
+  --md-on-surface-variant: #b8c2bc;
+  --md-outline: #859089;
+  --md-outline-variant: #38423c;
+  --md-scrim: rgba(5, 9, 7, 0.72);
+
+  /* Semantic Status Roles (Dark) */
+  --md-success: #6ed69f;
+  --md-on-success: #00391f;
+  --md-success-container: #11472c;
+  --md-on-success-container: #c9f3dc;
+
+  --md-warning: #f1bf6a;
+  --md-on-warning: #442900;
+  --md-warning-container: #55390c;
+  --md-on-warning-container: #fde6be;
+
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #681b1a;
+  --md-on-error-container: #ffd9d5;
+
+  --md-info: #8ec3f8;
+  --md-on-info: #003258;
+  --md-info-container: #143d63;
+  --md-on-info-container: #d3e7fc;
+
+  /* M3 Elevation Shadows (Dark — tonal elevation does the heavy lifting) */
+  --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 3px 1px rgba(0, 0, 0, 0.18);
+  --md-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --md-elevation-3: 0 6px 16px 4px rgba(0, 0, 0, 0.42), 0 2px 4px rgba(0, 0, 0, 0.28);
+}
+
+@theme inline {
   --font-sans: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   --font-mono: 'Vazirmatn', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
+  /* Brand Scale (kept for backward compatibility & fine tonal steps) */
   --color-brand-50: #edf8f2;
   --color-brand-100: #d6f0e2;
   --color-brand-200: #afe2c6;
@@ -17,9 +166,61 @@
   --color-brand-800: #07422b;
   --color-brand-900: #073724;
   --color-brand-950: #021f14;
+
+  /* M3 Semantic Color Utilities */
+  --color-primary: var(--md-primary);
+  --color-primary-hover: var(--md-primary-hover);
+  --color-primary-active: var(--md-primary-active);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+
+  --color-tertiary: var(--md-tertiary);
+  --color-on-tertiary: var(--md-on-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+
+  --color-surface: var(--md-surface);
+  --color-surface-dim: var(--md-surface-dim);
+  --color-surface-bright: var(--md-surface-bright);
+  --color-surface-container-lowest: var(--md-surface-container-lowest);
+  --color-surface-container-low: var(--md-surface-container-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-container-high: var(--md-surface-container-high);
+  --color-surface-container-highest: var(--md-surface-container-highest);
+
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+
+  --color-success: var(--md-success);
+  --color-on-success: var(--md-on-success);
+  --color-success-container: var(--md-success-container);
+  --color-on-success-container: var(--md-on-success-container);
+
+  --color-warning: var(--md-warning);
+  --color-on-warning: var(--md-on-warning);
+  --color-warning-container: var(--md-warning-container);
+  --color-on-warning-container: var(--md-on-warning-container);
+
+  --color-error: var(--md-error);
+  --color-on-error: var(--md-on-error);
+  --color-error-container: var(--md-error-container);
+  --color-on-error-container: var(--md-on-error-container);
+
+  --color-info: var(--md-info);
+  --color-on-info: var(--md-on-info);
+  --color-info-container: var(--md-info-container);
+  --color-on-info-container: var(--md-on-info-container);
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar (Restrained, surface-aligned) */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -30,23 +231,15 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.4);
+  background: color-mix(in srgb, var(--md-outline) 35%, transparent);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.6);
+  background: color-mix(in srgb, var(--md-outline) 60%, transparent);
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.6);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.8);
-}
-
-/* Ensure Vazirmatn is consistently applied */
+/* Base Typography & Numeric Alignment */
 html,
 body,
 button,
@@ -59,11 +252,19 @@ td {
   font-family: var(--font-sans);
 }
 
-/* Typography refinements for Persian UI */
-:root {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+body {
+  background-color: var(--md-surface);
+  color: var(--md-on-surface);
+}
+
+/* Enforce tabular lining numerals on tables, metrics, counters, and numeric fields */
+table,
+td,
+th,
+time,
+.tabular-nums,
+.m3-numeric {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Persian connected script requires natural spacing - prevent negative tracking from clipping ligatures */
@@ -72,20 +273,175 @@ td {
   letter-spacing: normal !important;
 }
 
-/* Prevent unwanted browser focus outlines on click while preserving keyboard accessibility */
-button:focus:not(:focus-visible) {
+/* Accessible Focus Rings */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
   outline: none;
 }
 
-/*
-  Member portal design language
-  — Flat surfaces, border-first hierarchy, brand accent only
-  — Radius: controls lg / panels xl
-  — Status colors are semantic only (not decorative)
-*/
+:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   M3 Core Layout, Surface & Component Rules
+   ========================================================================== */
 @layer components {
+  /* Elevation Helpers */
+  .m3-elevation-1 {
+    box-shadow: var(--md-elevation-1);
+  }
+  .m3-elevation-2 {
+    box-shadow: var(--md-elevation-2);
+  }
+  .m3-elevation-3 {
+    box-shadow: var(--md-elevation-3);
+  }
+
+  /* M3 Scrim (Opaque-tinted, zero glassmorphism blur) */
+  .m3-scrim {
+    background-color: var(--md-scrim);
+  }
+
+  /* M3 Cards & Panels */
+  .m3-card {
+    background-color: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 1rem;
+  }
+  .dark .m3-card {
+    background-color: var(--md-surface-container);
+  }
+
+  .m3-card-tonal {
+    background-color: var(--md-surface-container-low);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 1rem;
+  }
+
+  .m3-card-elevated {
+    background-color: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 1rem;
+    box-shadow: var(--md-elevation-1);
+  }
+  .dark .m3-card-elevated {
+    background-color: var(--md-surface-container-high);
+  }
+
+  /* M3 Toolbar / Filter Bar */
+  .m3-toolbar {
+    background-color: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+  .dark .m3-toolbar {
+    background-color: var(--md-surface-container);
+  }
+
+  /* M3 Typography Scale */
+  .m3-page-title {
+    @apply text-xl sm:text-2xl font-bold leading-snug text-on-surface;
+  }
+
+  .m3-page-subtitle {
+    @apply text-xs sm:text-sm font-normal leading-relaxed text-on-surface-variant;
+  }
+
+  .m3-section-title {
+    @apply text-sm sm:text-base font-semibold leading-snug text-on-surface;
+  }
+
+  .m3-label {
+    @apply text-xs font-medium text-on-surface-variant;
+  }
+
+  .m3-metric {
+    @apply text-2xl font-bold tabular-nums leading-tight text-on-surface;
+  }
+
+  /* M3 Data Table Container & Styling */
+  .m3-table-card {
+    background-color: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  .dark .m3-table-card {
+    background-color: var(--md-surface-container);
+  }
+
+  .m3-table {
+    @apply w-full text-right border-collapse;
+  }
+
+  .m3-table thead tr {
+    background-color: var(--md-surface-container-low);
+    border-bottom: 1px solid var(--md-outline-variant);
+  }
+  .dark .m3-table thead tr {
+    background-color: var(--md-surface-container-high);
+  }
+
+  .m3-table th {
+    @apply px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap;
+  }
+
+  .m3-table tbody tr {
+    border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 65%, transparent);
+    transition: background-color var(--md-duration-short) var(--md-ease-standard);
+  }
+
+  .m3-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .m3-table tbody tr:hover {
+    background-color: var(--md-surface-container-low);
+  }
+  .dark .m3-table tbody tr:hover {
+    background-color: var(--md-surface-container-high);
+  }
+
+  .m3-table td {
+    @apply px-4 py-3 text-xs sm:text-sm text-on-surface align-middle;
+  }
+
+  /* M3 Motion Utilities */
+  .m3-transition {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: var(--md-duration-short);
+    transition-timing-function: var(--md-ease-standard);
+  }
+
+  .m3-transition-emphasized {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: var(--md-duration-medium);
+    transition-timing-function: var(--md-ease-emphasized);
+  }
+
+  /* ========================================================================
+     Member Portal Design Language (Aligned with M3 Surface Tokens)
+     ======================================================================== */
   .portal-page {
-    @apply flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 dark:bg-slate-950 dark:text-slate-100;
+    @apply flex min-h-screen flex-col bg-surface font-sans text-on-surface;
   }
 
   .portal-shell {
@@ -93,52 +449,50 @@ button:focus:not(:focus-visible) {
   }
 
   .portal-panel {
-    @apply rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+    @apply rounded-2xl border border-outline-variant bg-surface-container-lowest dark:bg-surface-container;
   }
 
   .portal-section-title {
-    @apply text-sm font-semibold text-slate-900 dark:text-slate-100;
+    @apply text-sm font-semibold text-on-surface;
   }
 
   .portal-section-desc {
-    @apply mt-0.5 text-xs font-normal leading-relaxed text-slate-500 dark:text-slate-400;
+    @apply mt-0.5 text-xs font-normal leading-relaxed text-on-surface-variant;
   }
 
   .portal-muted {
-    @apply text-xs font-normal text-slate-500 dark:text-slate-400;
+    @apply text-xs font-normal text-on-surface-variant;
   }
 
   .portal-label {
-    @apply text-xs font-medium text-slate-500 dark:text-slate-400;
+    @apply text-xs font-medium text-on-surface-variant;
   }
 
   .portal-value {
-    @apply text-sm font-medium text-slate-900 dark:text-slate-100;
+    @apply text-sm font-medium text-on-surface;
   }
 
   .portal-metric {
-    @apply text-2xl font-semibold tabular-nums tracking-tight text-slate-900 dark:text-slate-50;
+    @apply text-2xl font-bold tabular-nums text-on-surface;
   }
 
   .portal-field {
-    @apply space-y-1 border-b border-slate-100 py-3 last:border-b-0 dark:border-slate-800/80;
+    @apply space-y-1 border-b border-outline-variant/60 py-3 last:border-b-0;
   }
 
   .portal-icon-box {
-    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300;
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-container text-on-surface-variant dark:bg-surface-container-high;
   }
 
   .portal-status {
-    @apply inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-xs font-medium;
   }
 
-  /* Single indicator: border-b-2 only (no ::after) — sits on nav border via -mb-px */
   .portal-nav-tab {
-    @apply inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200;
+    @apply inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-on-surface-variant transition-colors hover:text-on-surface;
   }
 
   .portal-nav-tab-active {
-    @apply border-brand-600 text-brand-700 dark:border-brand-400 dark:text-brand-300;
+    @apply border-primary text-primary font-semibold;
   }
 }
-

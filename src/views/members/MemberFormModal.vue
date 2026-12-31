@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue';
-import { useLookupsStore, useNotificationStore } from '@/stores';
+import { useAuthStore, useLookupsStore, useNotificationStore } from '@/stores';
 import { membersApi, companiesApi } from '@/api';
 import type { Member, CreateMemberInput, UpdateMemberInput, Gender, MemberStatus, Company } from '@/types';
 import { Modal, Button, Input, Select, DatePicker, MemberAvatar } from '@/components/ui';
@@ -23,6 +23,7 @@ const emit = defineEmits<{
   (e: 'saved', member: Member): void;
 }>();
 
+const authStore = useAuthStore();
 const lookupsStore = useLookupsStore();
 const notificationStore = useNotificationStore();
 
@@ -78,6 +79,7 @@ watch(initialProvince, (newProvId) => {
 const errors = ref<Record<string, string>>({});
 
 const isEdit = computed(() => Boolean(props.member));
+const canEditMemberCode = computed(() => !isEdit.value || authStore.isSuperAdmin);
 
 const selectedNature = computed(() =>
   lookupsStore.natureOfMemberships.find((n) => n._id === natureOfMembership.value)
@@ -209,6 +211,8 @@ async function handleSubmit() {
   try {
     if (isEdit.value && props.member) {
       const updatePayload: UpdateMemberInput = {
+        ...(authStore.isSuperAdmin ? { memberCode: memberCode.value.trim() } : {}),
+        nationalCode: nationalCode.value.trim() || undefined,
         firstName: firstName.value.trim() || undefined,
         lastName: lastName.value.trim() || undefined,
         fatherName: fatherName.value.trim() || undefined,
@@ -291,7 +295,13 @@ async function handleSubmit() {
       }
     }
   } catch (err) {
-    notificationStore.error(extractErrorMessage(err, 'خطا در ثبت اطلاعات عضو'));
+    const msg = extractErrorMessage(err, 'خطا در ثبت اطلاعات عضو');
+    if (msg.includes('کد عضویت')) {
+      errors.value.memberCode = msg;
+    } else if (msg.includes('کد ملی')) {
+      errors.value.nationalCode = msg;
+    }
+    notificationStore.error(msg);
   } finally {
     isSubmitting.value = false;
   }
@@ -341,7 +351,8 @@ async function handleSubmit() {
             placeholder="کد عضویت را وارد نمایید"
             dir="ltr"
             :error="errors.memberCode"
-            :disabled="isEdit"
+            :hint="isEdit && !authStore.isSuperAdmin ? 'ویرایش کد عضویت فقط برای سوپر ادمین مجاز است' : undefined"
+            :disabled="!canEditMemberCode"
             required
           />
 
@@ -442,7 +453,7 @@ async function handleSubmit() {
 
           <Select
             v-model="rankId"
-            label="رتبه / گرید صنفی"
+            label="رتبه در نصر پلاس"
             placeholder="- انتخاب نشده -"
             :options="rankOptions"
           />

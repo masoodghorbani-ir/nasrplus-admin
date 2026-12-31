@@ -128,7 +128,7 @@ function copyText(val?: string, title: string = 'کپی شد') {
         </div>
 
         <div class="portal-field">
-          <dt class="portal-label">رتبه عضویت</dt>
+          <dt class="portal-label">رتبه در نصر پلاس</dt>
           <dd class="portal-value">{{ lookupsStore.getRankTitle(member.rankId) }}</dd>
         </div>
 

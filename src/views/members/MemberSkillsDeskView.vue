@@ -118,7 +118,7 @@ const specializationFilterOptions = computed(() => {
   return [
     { label: isExpert.value ? 'همه رسته‌های تحت بررسی شما' : 'همه رسته‌های تخصصی', value: '' },
     ...list.map((s) => ({
-      label: `${s.title}${s.code ? ` (${s.code})` : ''}`,
+      label: s.title,
       value: s._id,
     })),
   ];
@@ -367,20 +367,20 @@ function resetFilters() {
 <template>
   <div class="space-y-6 text-right select-none pb-12" dir="rtl">
     <!-- Header Banner -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 bg-gradient-to-l from-purple-50 via-brand-50/40 to-white dark:from-purple-950/40 dark:via-brand-950/30 dark:to-slate-900 rounded-3xl border border-purple-200/70 dark:border-purple-900/50 shadow-xs">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 m3-card-tonal">
       <div class="space-y-1.5">
-        <div class="flex items-center gap-2.5">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-brand-600 text-white flex items-center justify-center font-black shadow-md shadow-purple-500/20">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
             <Award class="w-6 h-6" />
           </div>
           <div>
-            <h1 class="text-xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h1 class="m3-page-title flex items-center gap-2">
               <span>کارتابل بررسی مهارت‌ها و گواهینامه‌های اعضا</span>
-              <span class="px-2 py-0.5 rounded-lg text-xs bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 font-bold border border-purple-200/80 dark:border-purple-800">
+              <span class="px-2 py-0.5 rounded-lg text-xs bg-tertiary-container text-on-tertiary-container font-medium">
                 میز کارشناسی صنف
               </span>
             </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-on-surface-variant mt-0.5">
               ممیزی تخصص‌های شغلی، استعلام اصالت گواهینامه‌های آزمون و صدور تائیدیه صلاحیت حرفه‌ای اعضای نظام صنفی
             </p>
           </div>
@@ -391,7 +391,6 @@ function resetFilters() {
         <Button
           variant="outline"
           size="sm"
-          class="bg-white/80 dark:bg-slate-900/80"
           :loading="isLoading"
           @click="loadSkills"
         >
@@ -404,7 +403,7 @@ function resetFilters() {
     <!-- EXPERT SCOPE RESTRICTION BANNER (Section 3.3) -->
     <div
       v-if="isExpert"
-      class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-white dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-slate-900 border border-emerald-200 dark:border-emerald-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      class="p-4 rounded-2xl bg-primary-container/40 dark:bg-primary-container/25 border border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
     >
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0 shadow-xs text-sm">
