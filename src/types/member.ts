@@ -149,3 +149,46 @@ export interface MemberFilterParams {
   specializationId?: string;
   rankId?: string;
 }
+
+export interface VerificationBucketStats {
+  total: number;
+  pending: number;
+  approved: number;
+  rejected: number;
+}
+
+export interface DashboardStats {
+  summary: {
+    totalMembers: number;
+    activeMembers: number;
+    pendingMembers: number;
+    suspendedMembers: number;
+    expiredMembers: number;
+    rejectedMembers: number;
+    expiringSoonMembers: number;
+    newMembersLast30Days: number;
+    membersGrowthPercent: number | null;
+    totalCompanies: number;
+    newCompaniesLast30Days: number;
+    companiesGrowthPercent: number | null;
+  };
+  verifications: {
+    skills: VerificationBucketStats;
+    qualifications: VerificationBucketStats;
+    totalPendingReviews: number;
+  };
+  bySpecialization: Array<{ id: string; title: string; count: number }>;
+  byMembershipType: Array<{ id: string; title: string; count: number }>;
+  byRank: Array<{ id: string; title: string; level: number | null; count: number }>;
+  byStatus: Array<{ status: MemberStatus; count: number }>;
+  monthlyRegistrations: Array<{ year: number; month: number; count: number }>;
+  recentMembers: Member[];
+  expiringMembers: Array<{
+    _id: string;
+    memberCode: string;
+    firstName?: string;
+    lastName?: string;
+    expiryDate?: string;
+    membershipTypeId?: string | { _id: string; title: string };
+  }>;
+}

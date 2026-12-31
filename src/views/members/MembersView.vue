@@ -37,6 +37,7 @@ import {
   MemberAvatar,
 } from '@/components/ui';
 import {
+  formatPersianDate,
   toPersianDigits,
   statusConfig,
 } from '@/utils/formatters';
@@ -296,13 +297,21 @@ async function handleDeleteMember() {
   }
 }
 
+function getExpiryColorClass(expiryDate?: string): string {
+  if (!expiryDate) return 'text-slate-400';
+  const diffDays = Math.ceil((new Date(expiryDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  if (diffDays < 0) return 'text-rose-600 dark:text-rose-400 font-semibold';
+  if (diffDays <= 30) return 'text-amber-600 dark:text-amber-400 font-medium';
+  return 'text-slate-600 dark:text-slate-300';
+}
+
 function exportCsv() {
   if (members.value.length === 0) {
     notificationStore.warning('داده‌ای برای خروجی وجود ندارد.');
     return;
   }
 
-  const headers = ['کد عضویت', 'نام', 'نام خانوادگی', 'کد ملی', 'ماهیت عضویت', 'نوع عضویت', 'وضعیت'];
+  const headers = ['کد عضویت', 'نام', 'نام خانوادگی', 'کد ملی', 'ماهیت عضویت', 'نوع عضویت', 'تاریخ پایان اعتبار', 'وضعیت'];
   const rows = members.value.map((m) => [
     m.memberCode,
     m.firstName || '',
@@ -310,6 +319,7 @@ function exportCsv() {
     m.nationalCode || '',
     lookupsStore.getNatureTitle(m.natureOfMembership),
     lookupsStore.getMembershipTypeTitle(m.membershipTypeId),
+    m.expiryDate ? formatPersianDate(m.expiryDate, false) : '',
     statusConfig[m.status]?.label || m.status,
   ]);
 
@@ -621,6 +631,7 @@ onMounted(async () => {
               <th class="py-3.5 px-4">رسته تخصصی</th>
               <th class="py-3.5 px-4">رتبه در نصر پلاس</th>
               <th class="py-3.5 px-4">درجه تحصیلی</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">پایان اعتبار</th>
               <th class="py-3.5 px-4">وضعیت</th>
               <th class="py-3.5 px-4 text-left">عملیات</th>
             </tr>
@@ -630,7 +641,7 @@ onMounted(async () => {
             <!-- Loading Skeleton -->
             <template v-if="isLoading">
               <tr v-for="i in 5" :key="i">
-                <td colspan="10" class="py-4 px-4">
+                <td colspan="11" class="py-4 px-4">
                   <Skeleton height="h-7" />
                 </td>
               </tr>
@@ -639,7 +650,7 @@ onMounted(async () => {
             <!-- Empty State -->
             <template v-else-if="displayedMembers.length === 0">
               <tr>
-                <td colspan="10">
+                <td colspan="11">
                   <EmptyState
                     title="هیچ عضوی یافت نشد"
                     description="پرونده‌ای با فیلترهای انتخابی پیدا نشد. می‌توانید فیلترها را تغییر دهید یا عضو جدیدی ثبت کنید."
@@ -735,6 +746,11 @@ onMounted(async () => {
                   {{ getMemberLatestDegree(member) }}
                 </Badge>
                 <span v-else class="text-slate-400 font-bold tabular-nums">—</span>
+              </td>
+
+              <!-- Expiry Date -->
+              <td :class="['py-3.5 px-4 whitespace-nowrap tabular-nums', getExpiryColorClass(member.expiryDate)]">
+                {{ member.expiryDate ? formatPersianDate(member.expiryDate, false) : '—' }}
               </td>
 
               <!-- Status Badge -->

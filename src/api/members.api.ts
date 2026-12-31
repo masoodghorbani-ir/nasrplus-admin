@@ -5,6 +5,7 @@ import type {
   CreateMemberInput,
   UpdateMemberInput,
   MemberFilterParams,
+  DashboardStats,
   MemberAddress,
   CreateAddressInput,
   MemberTelephone,
@@ -32,6 +33,11 @@ import {
 } from '@/utils/skills';
 
 export const membersApi = {
+  async getDashboardStats(): Promise<ApiResponse<DashboardStats>> {
+    const response = await apiClient.get<ApiResponse<DashboardStats>>('/members/dashboard/stats');
+    return response.data;
+  },
+
   async getMembers(params?: MemberFilterParams): Promise<ApiResponse<Member[]>> {
     const response = await apiClient.get<ApiResponse<Member[]>>('/members', { params });
     return response.data;

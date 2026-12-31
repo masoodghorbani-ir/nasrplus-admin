@@ -829,8 +829,7 @@ onMounted(() => {
           :loading="isAnalyzing"
           @click="analyzeFile"
         >
-          <RefreshCw v-if="isAnalyzing" class="w-4 h-4 ml-1.5 animate-spin" />
-          <Upload v-else class="w-4 h-4 ml-1.5" />
+          <Upload v-if="!isAnalyzing" class="w-4 h-4 ml-1.5" />
           تحلیل و پردازش اولیه فایل
         </Button>
       </div>
@@ -1092,8 +1091,7 @@ onMounted(() => {
           :loading="isValidating"
           @click="validateAndGoToStep3"
         >
-          <RefreshCw v-if="isValidating" class="w-4 h-4 ml-1.5 animate-spin" />
-          <ArrowLeft v-else class="w-4 h-4 ml-1.5" />
+          <ArrowLeft v-if="!isValidating" class="w-4 h-4 ml-1.5" />
           مرحله بعد: بررسی و اعتبارسنجی داده‌ها
         </Button>
       </div>
@@ -1403,8 +1401,7 @@ onMounted(() => {
           :disabled="validationResult.summary.validCount === 0 || isSubmitting"
           @click="confirmAndImport"
         >
-          <RefreshCw v-if="isSubmitting" class="w-4 h-4 ml-1.5 animate-spin" />
-          <CheckCircle2 v-else class="w-4 h-4 ml-1.5" />
+          <CheckCircle2 v-if="!isSubmitting" class="w-4 h-4 ml-1.5" />
           {{
             validationResult.summary.validCount > 0
               ? `تأیید نهایی و واردسازی (${toPersianDigits(validationResult.summary.validCount)} عضو معتبر)`
