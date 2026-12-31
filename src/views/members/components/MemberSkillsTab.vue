@@ -476,7 +476,7 @@ function getSpecTitle(skill: IMemberSkill): string {
             <span
               v-if="isTimeRestricted"
               :class="[
-                'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-2xs font-bold border transition-colors',
+                'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-normal border transition-colors',
                 canEditOrDelete(skill)
                   ? 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800'
                   : isReviewedByExpert(skill)
