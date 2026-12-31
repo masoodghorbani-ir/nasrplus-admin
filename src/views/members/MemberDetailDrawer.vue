@@ -51,6 +51,7 @@ import {
   ShieldCheck,
   FileText,
   Camera,
+  Globe,
 } from 'lucide-vue-next';
 import { extractErrorMessage } from '@/utils/errors';
 import { getStoredMemberQualifications } from '@/utils/qualifications';
@@ -58,12 +59,13 @@ import { getStoredMemberSkills } from '@/utils/skills';
 import MemberQualificationsTab from './components/MemberQualificationsTab.vue';
 import MemberSkillsTab from './components/MemberSkillsTab.vue';
 import MemberSubMembersTab from './components/MemberSubMembersTab.vue';
+import MemberPublicProfileTab from './components/MemberPublicProfileTab.vue';
 import { MemberAvatar, MemberPhotoModal } from './components';
 
 interface Props {
   open: boolean;
   memberId: string | null;
-  initialTab?: 'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills' | 'sub-members';
+  initialTab?: 'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills' | 'sub-members' | 'public-profile';
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -83,7 +85,7 @@ const notificationStore = useNotificationStore();
 
 const member = ref<Member | null>(null);
 const isLoading = ref(false);
-const activeTab = ref<'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills' | 'sub-members'>(props.initialTab);
+const activeTab = ref<'info' | 'addresses' | 'telephones' | 'qualifications' | 'skills' | 'sub-members' | 'public-profile'>(props.initialTab);
 const memberSkillsCount = ref(0);
 const memberSubMembersCount = ref(0);
 
@@ -824,6 +826,20 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
             {{ toPersianDigits(memberSubMembersCount) }}
           </span>
         </button>
+
+        <button
+          type="button"
+          :class="[
+            'flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap border outline-none focus:outline-none focus-visible:outline-none focus:ring-0 active:outline-none select-none',
+            activeTab === 'public-profile'
+              ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-2xs border-emerald-200/80 dark:border-emerald-800/80'
+              : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50',
+          ]"
+          @click="activeTab = 'public-profile'"
+        >
+          <Globe class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          پروفایل عمومی
+        </button>
       </div>
 
       <div v-if="activeTab === 'info'" class="space-y-6">
@@ -1433,6 +1449,17 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
           :member-id="member._id"
           :member="member"
           @updated="(count) => { memberSubMembersCount = count; emit('updated'); }"
+        />
+      </div>
+
+      <div v-else-if="activeTab === 'public-profile'" class="space-y-4">
+        <!-- Tab 7: Member Public Profile (Admin Management) -->
+        <MemberPublicProfileTab
+          v-if="member && member._id"
+          :member-id="member._id"
+          :member="member"
+          :is-admin-mode="true"
+          @updated="emit('updated')"
         />
       </div>
     </div>

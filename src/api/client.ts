@@ -53,7 +53,9 @@ apiClient.interceptors.response.use(
         currentPath.startsWith('/join') ||
         currentPath.startsWith('/inquiry') ||
         currentPath.startsWith('/member-inquiry') ||
-        currentPath.startsWith('/estelam');
+        currentPath.startsWith('/estelam') ||
+        currentPath.startsWith('/p/') ||
+        currentPath.startsWith('/cv/');
 
       if (!isPublicRoute && !isPasswordChange) {
         localStorage.removeItem('nasrplus_token');

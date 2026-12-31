@@ -8,3 +8,4 @@ export * from './health.api';
 export * from './public.api';
 export * from './member-portal.api';
 export * from './inquiry.api';
+export * from './public-profile.api';

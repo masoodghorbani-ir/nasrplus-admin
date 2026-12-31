@@ -11,14 +11,16 @@ import MemberChangePasswordTab from './components/MemberChangePasswordTab.vue';
 import MemberQualificationsTab from '@/views/members/components/MemberQualificationsTab.vue';
 import MemberSkillsTab from '@/views/members/components/MemberSkillsTab.vue';
 import MemberSubMembersTab from '@/views/members/components/MemberSubMembersTab.vue';
+import MemberPublicProfileTab from '@/views/members/components/MemberPublicProfileTab.vue';
 import MemberPhotoModal from '@/views/members/components/MemberPhotoModal.vue';
-import { AppLogo } from '@/components/ui';
+import { AppLogo, ToastContainer } from '@/components/ui';
 import {
   LayoutDashboard,
   User,
   Users,
   GraduationCap,
   Sparkles,
+  Globe,
   Camera,
   KeyRound,
   Sun,
@@ -26,7 +28,7 @@ import {
   ArrowRight,
 } from 'lucide-vue-next';
 
-type TabKey = 'dashboard' | 'info' | 'sub-members' | 'qualifications' | 'skills' | 'photo' | 'password';
+type TabKey = 'dashboard' | 'info' | 'public-profile' | 'sub-members' | 'qualifications' | 'skills' | 'photo' | 'password';
 
 const route = useRoute();
 const router = useRouter();
@@ -41,6 +43,7 @@ const tabContainerRef = ref<HTMLElement | null>(null);
 const tabs = [
   { key: 'dashboard', label: 'پیشخوان', icon: LayoutDashboard },
   { key: 'info', label: 'شناسنامه', icon: User },
+  { key: 'public-profile', label: 'پروفایل عمومی', icon: Globe },
   { key: 'sub-members', label: 'اعضای زیرمجموعه', icon: Users },
   { key: 'qualifications', label: 'مدارک تحصیلی', icon: GraduationCap },
   { key: 'skills', label: 'مهارت‌ها', icon: Sparkles },
@@ -79,7 +82,7 @@ function goHome() {
 watch(
   () => route.query.tab,
   (newTab) => {
-    if (newTab && ['dashboard', 'info', 'sub-members', 'qualifications', 'skills', 'photo', 'password'].includes(newTab as string)) {
+    if (newTab && ['dashboard', 'info', 'public-profile', 'sub-members', 'qualifications', 'skills', 'photo', 'password'].includes(newTab as string)) {
       activeTab.value = newTab as TabKey;
       scrollActiveTabIntoView(newTab as string);
     } else {
@@ -206,6 +209,23 @@ onMounted(async () => {
         />
       </div>
 
+      <div v-else-if="activeTab === 'public-profile'" class="space-y-4">
+        <header class="space-y-1">
+          <h2 class="portal-section-title text-base">صفحه شخصی و پروفایل عمومی</h2>
+          <p class="portal-muted leading-relaxed">
+            پروفایل عمومی و رزومه حرفه‌ای خود را طراحی کنید تا پس از تائید کارشناس، برای عموم بدون نیاز به ورود قابل مشاهده باشد.
+          </p>
+        </header>
+
+        <MemberPublicProfileTab
+          v-if="memberAuthStore.member"
+          :member-id="memberAuthStore.member._id"
+          :member="memberAuthStore.member"
+          :is-admin-mode="false"
+          @updated="handleDataUpdated"
+        />
+      </div>
+
       <div v-else-if="activeTab === 'sub-members'" class="space-y-4">
         <header class="space-y-1">
           <h2 class="portal-section-title text-base">اعضای زیرمجموعه</h2>
@@ -299,4 +319,6 @@ onMounted(async () => {
       </div>
     </footer>
   </div>
+
+  <ToastContainer />
 </template>

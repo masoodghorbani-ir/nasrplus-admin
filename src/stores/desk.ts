@@ -1,15 +1,20 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { lookupsApi, membersApi } from '@/api';
+import { lookupsApi, membersApi, publicProfileApi } from '@/api';
 
 export const useDeskStore = defineStore('desk', () => {
   const pendingQualificationsCount = ref<number>(0);
   const pendingSkillsCount = ref<number>(0);
+  const pendingPublicProfilesCount = ref<number>(0);
   const isLoading = ref<boolean>(false);
   const hasLoaded = ref<boolean>(false);
 
   const totalPendingCount = computed<number>(() => {
-    return pendingQualificationsCount.value + pendingSkillsCount.value;
+    return (
+      pendingQualificationsCount.value +
+      pendingSkillsCount.value +
+      pendingPublicProfilesCount.value
+    );
   });
 
   async function fetchPendingCounts(force = false): Promise<void> {
@@ -18,9 +23,10 @@ export const useDeskStore = defineStore('desk', () => {
     }
     isLoading.value = true;
     try {
-      const [qualRes, skillsRes] = await Promise.allSettled([
+      const [qualRes, skillsRes, profilesRes] = await Promise.allSettled([
         lookupsApi.getAcademicQualifications(),
         membersApi.getAllSkills(),
+        publicProfileApi.getAllPublicProfiles({ verificationStatus: 'PENDING' }),
       ]);
 
       if (qualRes.status === 'fulfilled' && qualRes.value?.success && Array.isArray(qualRes.value.data)) {
@@ -39,6 +45,12 @@ export const useDeskStore = defineStore('desk', () => {
         pendingSkillsCount.value = count;
       }
 
+      if (profilesRes.status === 'fulfilled' && profilesRes.value?.success && Array.isArray(profilesRes.value.data)) {
+        pendingPublicProfilesCount.value = profilesRes.value.data.filter(
+          (p: any) => p.verificationStatus === 'PENDING'
+        ).length;
+      }
+
       hasLoaded.value = true;
     } catch {
       // Graceful fallback
@@ -55,6 +67,10 @@ export const useDeskStore = defineStore('desk', () => {
     pendingSkillsCount.value = Math.max(0, count);
   }
 
+  function setPendingPublicProfilesCount(count: number) {
+    pendingPublicProfilesCount.value = Math.max(0, count);
+  }
+
   function decrementQualifications() {
     if (pendingQualificationsCount.value > 0) {
       pendingQualificationsCount.value--;
@@ -67,16 +83,25 @@ export const useDeskStore = defineStore('desk', () => {
     }
   }
 
+  function decrementPublicProfiles() {
+    if (pendingPublicProfilesCount.value > 0) {
+      pendingPublicProfilesCount.value--;
+    }
+  }
+
   return {
     pendingQualificationsCount,
     pendingSkillsCount,
+    pendingPublicProfilesCount,
     totalPendingCount,
     isLoading,
     hasLoaded,
     fetchPendingCounts,
     setPendingQualificationsCount,
     setPendingSkillsCount,
+    setPendingPublicProfilesCount,
     decrementQualifications,
     decrementSkills,
+    decrementPublicProfiles,
   };
 });

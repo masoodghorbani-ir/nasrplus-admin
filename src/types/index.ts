@@ -10,5 +10,6 @@ export * from './member-photo.types';
 export * from './member-skill.types';
 export * from './sub-member.types';
 export * from './inquiry.types';
+export * from './member-public-profile.types';
 export type { IMemberSummary } from './member-photo.types';
 

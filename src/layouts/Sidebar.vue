@@ -22,6 +22,7 @@ import {
   BookOpen,
   LayoutGrid,
   Settings,
+  Globe,
 } from 'lucide-vue-next';
 
 interface NavItem {
@@ -153,6 +154,13 @@ const isSkillsDeskActive = computed(() => {
     route.path.startsWith('/desk/skills') ||
     route.path.startsWith('/admin/members/skills') ||
     route.path.startsWith('/members/skills')
+  );
+});
+
+const isPublicProfilesDeskActive = computed(() => {
+  return (
+    route.path.startsWith('/admin/desk/public-profiles') ||
+    route.path.startsWith('/desk/public-profiles')
   );
 });
 
@@ -594,6 +602,32 @@ function navigateToLookups(tab?: string) {
                     :title="`${toPersianDigits(deskStore.pendingSkillsCount)} مهارت در انتظار بررسی`"
                   >
                     {{ toPersianDigits(deskStore.pendingSkillsCount) }}
+                  </span>
+                </button>
+
+                <!-- 3. Member Public Profiles Verification Desk -->
+                <button
+                  type="button"
+                  :class="[
+                    'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-full text-xs m3-transition cursor-pointer text-right',
+                    isPublicProfilesDeskActive
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-medium',
+                  ]"
+                  @click="navigateTo('/admin/desk/public-profiles')"
+                >
+                  <div class="flex items-center gap-2 truncate min-w-0">
+                    <Globe class="w-3.5 h-3.5 shrink-0" />
+                    <span class="truncate">بررسی پروفایل‌های عمومی</span>
+                  </div>
+
+                  <!-- Public Profiles Pending Badge -->
+                  <span
+                    v-if="deskStore.pendingPublicProfilesCount > 0"
+                    class="h-4.5 min-w-[18px] px-1.5 text-[10px] font-semibold leading-none rounded-full inline-flex items-center justify-center tabular-nums shrink-0 bg-warning-container text-on-warning-container"
+                    :title="`${toPersianDigits(deskStore.pendingPublicProfilesCount)} پروفایل عمومی در انتظار بررسی`"
+                  >
+                    {{ toPersianDigits(deskStore.pendingPublicProfilesCount) }}
                   </span>
                 </button>
               </div>

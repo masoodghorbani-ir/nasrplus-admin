@@ -77,6 +77,21 @@ const routes: RouteRecordRaw[] = [
     redirect: '/inquiry',
   },
 
+  // 3.2 Public Member Personal Profile / Resume Page (صفحه شخصی پروفایل عمومی اعضا)
+  {
+    path: '/p/:identifier',
+    name: 'MemberPublicProfile',
+    component: () => import('@/views/public/MemberPublicProfileView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: 'پروفایل عمومی عضو',
+    },
+  },
+  {
+    path: '/cv/:identifier',
+    redirect: (to) => `/p/${to.params.identifier}`,
+  },
+
   // 4. Admin Authentication
   {
     path: '/admin/login',
@@ -165,6 +180,16 @@ const routes: RouteRecordRaw[] = [
         meta: {
           requiresAuth: true,
           title: 'کارتابل بررسی مهارت‌ها و گواهینامه‌های اعضا',
+          permission: 'members:read',
+        },
+      },
+      {
+        path: 'desk/public-profiles',
+        name: 'MemberPublicProfilesDesk',
+        component: () => import('@/views/members/MemberPublicProfilesDeskView.vue'),
+        meta: {
+          requiresAuth: true,
+          title: 'کارتابل بررسی پروفایل‌های عمومی اعضا',
           permission: 'members:read',
         },
       },
