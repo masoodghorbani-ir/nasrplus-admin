@@ -14,7 +14,44 @@ function generateTrackingCode(): string {
   return `NSR-${year}-${randomNum}`;
 }
 
+export interface PublicMemberTypeStat {
+  id: string;
+  title: string;
+  code: string;
+  count: number;
+}
+
+export interface PublicLandingStats {
+  totalMembers: number;
+  activeMembers: number;
+  totalCompanies: number;
+  verifiedSkills: number;
+  totalSpecializations: number;
+  subMembers: {
+    total: number;
+    families: number;
+    employees: number;
+  };
+  totalCoveredPeople: number;
+  membersByType: PublicMemberTypeStat[];
+}
+
 export const publicApi = {
+  /**
+   * Fetch aggregate public statistics for the landing page
+   */
+  async getPublicStats(): Promise<PublicLandingStats | null> {
+    try {
+      const res = await apiClient.get<ApiResponse<PublicLandingStats>>('/members/public/stats');
+      if (res.data?.success && res.data.data) {
+        return res.data.data;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  },
+
   /**
    * Submit public member registration (Real or Legal)
    */
