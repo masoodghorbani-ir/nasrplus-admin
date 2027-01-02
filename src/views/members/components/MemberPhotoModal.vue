@@ -236,7 +236,7 @@
             class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs"
           >
             <!-- Zoom controls -->
-            <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <div class="flex items-center gap-2 flex-1 min-w-0 w-full sm:min-w-[200px]">
               <ZoomOut
                 class="w-4 h-4 text-slate-400 cursor-pointer hover:text-slate-700 dark:hover:text-slate-200"
                 @click="zoomStep(-0.15)"

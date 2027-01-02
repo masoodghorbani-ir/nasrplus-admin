@@ -8,11 +8,11 @@ const themeStore = useThemeStore();
 
 <template>
   <div
-    class="min-h-screen flex flex-col justify-between bg-surface text-on-surface font-sans relative overflow-hidden"
+    class="min-h-dvh flex flex-col justify-between bg-surface text-on-surface font-sans relative overflow-x-clip"
     dir="rtl"
   >
     <!-- Top Bar with Theme Toggle -->
-    <header class="w-full px-6 py-4 flex items-center justify-between border-b border-outline-variant/60 bg-surface-container-lowest dark:bg-surface-container z-10">
+    <header class="w-full px-4 sm:px-6 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 sm:py-4 flex items-center justify-between gap-3 border-b border-outline-variant/60 bg-surface-container-lowest dark:bg-surface-container z-10">
       <router-link to="/" class="group flex items-center" title="رفتن به درگاه اصلی">
         <AppLogo size="sm" />
       </router-link>
@@ -27,7 +27,7 @@ const themeStore = useThemeStore();
 
         <button
           type="button"
-          class="h-10 w-10 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
+          class="h-11 w-11 sm:h-10 sm:w-10 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
           :title="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
           :aria-label="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
           @click="themeStore.toggleTheme"
@@ -44,7 +44,7 @@ const themeStore = useThemeStore();
     </main>
 
     <!-- Footer -->
-    <footer class="w-full py-4 text-center text-xs text-on-surface-variant border-t border-outline-variant/60 bg-surface-container-low z-10 space-y-1">
+    <footer class="w-full px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-center text-xs text-on-surface-variant border-t border-outline-variant/60 bg-surface-container-low z-10 space-y-1">
       <div>سازمان نظام صنفی رایانه‌ای کشور &bull; سامانه جامع مدیریت اعضا (نصر پلاس)</div>
       <div class="font-medium text-on-surface">کاری از متخصصان کمسیون نرم افزار استان اردبیل</div>
     </footer>

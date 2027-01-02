@@ -176,7 +176,7 @@ function goToHome() {
 
 <template>
   <div
-    class="min-h-screen flex flex-col justify-between bg-surface font-sans text-on-surface m3-transition selection:bg-primary selection:text-on-primary"
+    class="min-h-dvh flex flex-col justify-between bg-surface font-sans text-on-surface m3-transition selection:bg-primary selection:text-on-primary overflow-x-clip"
     dir="rtl"
   >
     <!-- Top Navigation Header (Hidden on print) -->

@@ -795,7 +795,7 @@ function copyToClipboard(text: string, message = 'کپی شد') {
       />
 
       <!-- Postal code & Plaque -->
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Input
           v-model="postalCodeInput"
           label="کد پستی (۱۰ رقم)"
@@ -874,8 +874,8 @@ function copyToClipboard(text: string, message = 'کپی شد') {
       />
 
       <!-- Phone Number & Area Code -->
-      <div class="grid grid-cols-3 gap-3">
-        <div class="col-span-2">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
           <Input
             v-model="phoneNumberInput"
             label="شماره تماس"
@@ -894,7 +894,7 @@ function copyToClipboard(text: string, message = 'کپی شد') {
       </div>
 
       <!-- Extension & Title -->
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Input
           v-model="extensionInput"
           label="شماره داخلی"

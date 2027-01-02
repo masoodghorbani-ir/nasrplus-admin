@@ -352,12 +352,12 @@ onUnmounted(() => {
 const sizeClasses = computed(() => {
   switch (props.size) {
     case 'sm':
-      return 'h-9 px-3 text-xs';
+      return 'h-10 sm:h-9 px-3 text-xs';
     case 'lg':
       return 'h-12 px-4 text-base';
     case 'md':
     default:
-      return 'h-10 px-3.5 text-sm';
+      return 'h-11 sm:h-10 px-3.5 text-sm';
   }
 });
 </script>
@@ -483,7 +483,7 @@ const sizeClasses = computed(() => {
               v-model="searchQuery"
               type="text"
               :placeholder="searchPlaceholder"
-              class="w-full h-8.5 pr-8 pl-7 text-xs bg-surface-container-lowest dark:bg-surface-container-high text-on-surface placeholder:text-on-surface-variant/60 border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
+              class="w-full h-9 sm:h-8.5 ps-8 pe-7 text-base sm:text-xs bg-surface-container-lowest dark:bg-surface-container-high text-on-surface placeholder:text-on-surface-variant/60 border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
               @keydown="handleSearchKeydown"
             />
             <button

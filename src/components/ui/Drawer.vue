@@ -79,7 +79,7 @@ onUnmounted(() => {
         />
       </Transition>
 
-      <div class="fixed inset-y-0 right-0 max-w-full flex pl-10 pointer-events-none">
+      <div class="fixed inset-y-0 start-0 max-w-full flex pe-0 sm:pe-10 pointer-events-none">
         <!-- Sliding Side Sheet -->
         <Transition
           enter-active-class="transform transition ease-out duration-250"
@@ -91,18 +91,18 @@ onUnmounted(() => {
         >
           <div
             :class="[
-              'w-screen bg-surface-container-lowest dark:bg-surface-container-low m3-elevation-3 border-l border-outline-variant pointer-events-auto flex flex-col',
+              'w-screen h-dvh bg-surface-container-lowest dark:bg-surface-container-low m3-elevation-3 border-e border-outline-variant pointer-events-auto flex flex-col',
               width,
             ]"
           >
             <!-- Header -->
-            <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant shrink-0">
+            <div class="flex items-center justify-between gap-2 px-4 sm:px-6 pt-[calc(0.875rem+env(safe-area-inset-top))] pb-3.5 sm:py-4 border-b border-outline-variant shrink-0">
               <slot name="header">
-                <div>
-                  <h3 class="text-base font-semibold text-on-surface">
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-semibold text-on-surface truncate">
                     {{ title }}
                   </h3>
-                  <p v-if="subtitle" class="mt-0.5 text-xs text-on-surface-variant">
+                  <p v-if="subtitle" class="mt-0.5 text-xs text-on-surface-variant line-clamp-2">
                     {{ subtitle }}
                   </p>
                 </div>
@@ -110,7 +110,7 @@ onUnmounted(() => {
 
               <button
                 type="button"
-                class="h-9 w-9 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high rounded-full m3-transition cursor-pointer"
+                class="h-11 w-11 sm:h-9 sm:w-9 shrink-0 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high rounded-full m3-transition cursor-pointer"
                 aria-label="بستن"
                 @click="close"
               >
@@ -119,14 +119,14 @@ onUnmounted(() => {
             </div>
 
             <!-- Body -->
-            <div class="flex-1 overflow-y-auto p-6">
+            <div class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 min-w-0">
               <slot />
             </div>
 
             <!-- Footer -->
             <div
               v-if="$slots.footer"
-              class="flex items-center justify-end gap-2.5 px-6 py-4 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant shrink-0"
+              class="flex flex-wrap items-center justify-end gap-2 sm:gap-2.5 px-4 sm:px-6 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] sm:py-4 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant shrink-0"
             >
               <slot name="footer" />
             </div>

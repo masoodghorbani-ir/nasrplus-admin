@@ -198,7 +198,7 @@ onMounted(() => {
 
 <template>
   <div
-    class="min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100 font-sans selection:bg-blue-600 selection:text-white"
+    class="min-h-dvh flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100 font-sans selection:bg-blue-600 selection:text-white overflow-x-clip"
     dir="rtl"
   >
     <!-- Top Public Header -->

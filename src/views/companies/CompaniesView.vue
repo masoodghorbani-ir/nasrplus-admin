@@ -277,7 +277,7 @@ onMounted(() => {
         </p>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
         <Button
           variant="outline"
           size="sm"
@@ -335,7 +335,7 @@ onMounted(() => {
         />
       </div>
 
-      <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
         <span class="text-slate-500 dark:text-slate-400">
           مجموع نتایج:
           <strong class="font-bold text-slate-800 dark:text-slate-200">
@@ -367,7 +367,100 @@ onMounted(() => {
 
     <!-- Companies Data Table Card -->
     <div class="m3-table-card">
-      <div class="overflow-x-auto">
+      <!-- Mobile Stacked Card View (<768px) -->
+      <div class="md:hidden divide-y divide-outline-variant/60">
+        <template v-if="isLoading">
+          <div v-for="i in 4" :key="i" class="p-4 space-y-2.5">
+            <Skeleton height="h-5" />
+            <Skeleton height="h-4" />
+          </div>
+        </template>
+
+        <template v-else-if="displayedCompanies.length === 0">
+          <EmptyState
+            title="هیچ شرکتی یافت نشد"
+            description="شرکتی با فیلترهای انتخابی پیدا نشد. می‌توانید فیلترها را تغییر دهید یا شرکت جدیدی ثبت کنید."
+            :icon="Building2"
+          >
+            <template #action>
+              <Button variant="primary" size="sm" @click="openCreateModal">
+                ثبت شرکت جدید
+              </Button>
+            </template>
+          </EmptyState>
+        </template>
+
+        <div
+          v-for="company in displayedCompanies"
+          v-else
+          :key="`c_${company._id}`"
+          class="p-4 space-y-3"
+        >
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center shrink-0">
+                <Building2 class="w-4 h-4" />
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-on-surface truncate">{{ company.title }}</p>
+                <p v-if="company.ceoName" class="text-xs text-on-surface-variant truncate mt-0.5">
+                  مدیرعامل: {{ company.ceoName }}
+                </p>
+              </div>
+            </div>
+            <Badge :variant="company.companyType === 'KNOWLEDGE_BASED' ? 'brand' : 'default'" class="shrink-0">
+              {{ company.companyType ? companyTypeConfig[company.companyType] : 'نامشخص' }}
+            </Badge>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs bg-surface-container-low dark:bg-surface-container-high/50 rounded-xl p-2.5">
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">شناسه ملی</span>
+              <span class="font-semibold text-on-surface tabular-nums">{{ toPersianDigits(company.nationalId) || '—' }}</span>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">شماره ثبت</span>
+              <span class="font-medium text-on-surface tabular-nums">{{ toPersianDigits(company.registrationNumber) || '—' }}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <a
+                v-if="company.website"
+                :href="company.website.startsWith('http') ? company.website : `https://${company.website}`"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:text-primary"
+                title="وب‌سایت"
+              >
+                <Globe class="w-4 h-4" />
+              </a>
+              <a
+                v-if="company.email"
+                :href="`mailto:${company.email}`"
+                class="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:text-primary"
+                title="ایمیل"
+              >
+                <Mail class="w-4 h-4" />
+              </a>
+            </div>
+            <TableActions
+              primary-label="جزییات"
+              :primary-icon="Eye"
+              primary-title="مشاهده جزییات شرکت"
+              @primary="viewingCompany = company"
+              :items="[
+                { label: 'ویرایش شرکت', icon: Edit, onClick: () => openEditModal(company) },
+                { label: 'حذف شرکت', icon: Trash2, danger: true, divider: true, onClick: () => { companyToDelete = company; } },
+              ]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop & Tablet Table View (>=768px) -->
+      <div class="hidden md:block m3-table-scroll">
         <table class="m3-table">
           <thead>
             <tr>
@@ -420,7 +513,7 @@ onMounted(() => {
             >
               <!-- Title & Avatar -->
               <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-slate-100">
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
                   <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center shrink-0">
                     <Building2 class="w-4 h-4" />
                   </div>
@@ -640,7 +733,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl">
             <span class="text-slate-400 block mb-1">شناسه ملی:</span>
             <span class="font-bold text-slate-800 dark:text-slate-200 tabular-nums">

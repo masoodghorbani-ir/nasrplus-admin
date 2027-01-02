@@ -64,16 +64,16 @@ function handleLogout() {
 
 <template>
   <header
-    class="h-16 px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10 bg-surface-container-lowest dark:bg-surface-container border-b border-outline-variant sticky top-0 z-20 shrink-0 select-none"
+    class="min-h-16 pt-[env(safe-area-inset-top)] px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10 bg-surface-container-lowest dark:bg-surface-container border-b border-outline-variant sticky top-0 z-20 shrink-0 select-none"
     dir="rtl"
   >
-    <div class="w-full max-w-[1920px] mx-auto h-full flex items-center justify-between">
+    <div class="w-full max-w-[1920px] mx-auto h-16 flex items-center justify-between gap-2">
       <!-- Right side (RTL): Sidebar toggle & Breadcrumbs -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
         <!-- Mobile sidebar hamburger button -->
         <button
           type="button"
-          class="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
+          class="lg:hidden h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
           aria-label="باز کردن منو"
           @click="themeStore.toggleMobileSidebar(true)"
         >
@@ -83,7 +83,7 @@ function handleLogout() {
         <!-- Desktop collapse/expand toggle button -->
         <button
           type="button"
-          class="hidden lg:inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
+          class="hidden lg:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
           :title="themeStore.sidebarCollapsed ? 'باز کردن منوی کناری' : 'جمع کردن منوی کناری'"
           :aria-label="themeStore.sidebarCollapsed ? 'باز کردن منوی کناری' : 'جمع کردن منوی کناری'"
           @click="themeStore.toggleSidebar"
@@ -92,21 +92,21 @@ function handleLogout() {
         </button>
 
         <!-- Breadcrumbs -->
-        <div class="flex items-center gap-2 text-sm font-medium text-on-surface">
-          <span class="text-on-surface-variant hidden sm:inline">سامانه نصر پلاس</span>
-          <span class="text-outline-variant hidden sm:inline">/</span>
-          <h2 class="font-semibold text-on-surface text-sm sm:text-base">
+        <div class="flex items-center gap-2 text-sm font-medium text-on-surface min-w-0">
+          <span class="text-on-surface-variant hidden sm:inline shrink-0">سامانه نصر پلاس</span>
+          <span class="text-outline-variant hidden sm:inline shrink-0">/</span>
+          <h2 class="font-semibold text-on-surface text-sm sm:text-base truncate">
             {{ breadcrumbTitle }}
           </h2>
         </div>
       </div>
 
       <!-- Actions: Theme Switcher, User Menu -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
         <!-- Dark / Light Mode Switcher -->
         <button
           type="button"
-          class="h-10 w-10 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
+          class="h-11 w-11 sm:h-10 sm:w-10 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface m3-transition cursor-pointer"
           :title="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
           :aria-label="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
           @click="themeStore.toggleTheme"
@@ -165,7 +165,7 @@ function handleLogout() {
           >
             <div
               v-if="isUserMenuOpen"
-              class="absolute left-0 mt-2 w-72 bg-surface-container-lowest dark:bg-surface-container-high rounded-2xl m3-elevation-3 border border-outline-variant p-2 z-40 text-right"
+              class="absolute end-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-surface-container-lowest dark:bg-surface-container-high rounded-2xl m3-elevation-3 border border-outline-variant p-2 z-40 text-start"
               dir="rtl"
             >
               <!-- User Info Summary Header Card -->
@@ -263,7 +263,7 @@ function handleLogout() {
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant">
           <span class="text-on-surface-variant block mb-1">نوع کاربری:</span>
           <span class="font-semibold text-on-surface">

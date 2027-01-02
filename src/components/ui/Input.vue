@@ -14,6 +14,7 @@ interface Props {
   readonly?: boolean;
   dir?: 'rtl' | 'ltr' | 'auto';
   autocomplete?: string;
+  inputmode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search';
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -40,20 +41,20 @@ function handleInput(event: Event) {
 </script>
 
 <template>
-  <div class="w-full text-right">
+  <div class="w-full text-start">
     <label
       v-if="label"
       :for="inputId"
       class="block text-xs font-medium text-on-surface-variant mb-1.5"
     >
       {{ label }}
-      <span v-if="required" class="text-error font-bold mr-0.5">*</span>
+      <span v-if="required" class="text-error font-bold ms-0.5">*</span>
     </label>
 
     <div class="relative flex items-center">
       <div
         v-if="$slots.prefix"
-        class="absolute right-3 text-on-surface-variant flex items-center pointer-events-none"
+        class="absolute start-3 text-on-surface-variant flex items-center pointer-events-none"
       >
         <slot name="prefix" />
       </div>
@@ -68,16 +69,17 @@ function handleInput(event: Event) {
         :readonly="readonly"
         :dir="dir"
         :autocomplete="autocomplete"
+        :inputmode="inputmode"
         :class="[
-          'w-full h-10 px-3.5 text-sm rounded-xl m3-transition',
+          'w-full h-11 sm:h-10 px-3.5 text-base sm:text-sm rounded-xl m3-transition',
           'bg-surface-container-lowest dark:bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60',
           'border',
           error
             ? 'border-error focus:border-error focus:ring-2 focus:ring-error/20'
             : 'border-outline-variant hover:border-outline focus:border-primary focus:ring-2 focus:ring-primary/20',
           'focus:outline-none disabled:bg-surface-container disabled:opacity-60 disabled:cursor-not-allowed',
-          $slots.prefix ? 'pr-10' : '',
-          $slots.suffix ? 'pl-10' : '',
+          $slots.prefix ? 'ps-10' : '',
+          $slots.suffix ? 'pe-10' : '',
         ]"
         @input="handleInput"
         @blur="emit('blur', $event)"
@@ -86,7 +88,7 @@ function handleInput(event: Event) {
 
       <div
         v-if="$slots.suffix"
-        class="absolute left-3 text-on-surface-variant flex items-center"
+        class="absolute end-3 text-on-surface-variant flex items-center"
       >
         <slot name="suffix" />
       </div>

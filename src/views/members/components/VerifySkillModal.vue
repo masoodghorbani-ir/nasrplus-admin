@@ -351,7 +351,7 @@ async function handleSubmitDecision() {
           تصمیم کارشناس صنف:
         </label>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Option APPROVED -->
           <button
             type="button"

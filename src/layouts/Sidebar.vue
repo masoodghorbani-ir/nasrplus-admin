@@ -311,7 +311,7 @@ function navigateToLookups(tab?: string) {
 <template>
   <aside
     :class="[
-      'h-full flex flex-col bg-surface-container-low border-l border-outline-variant transition-all duration-200 select-none z-30',
+      'h-full flex flex-col bg-surface-container-low border-e border-outline-variant transition-all duration-200 select-none z-30',
       themeStore.sidebarCollapsed ? 'w-20' : 'w-64',
     ]"
     dir="rtl"
@@ -336,7 +336,8 @@ function navigateToLookups(tab?: string) {
       <!-- Close Mobile Sidebar Button -->
       <button
         type="button"
-        class="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high m3-transition cursor-pointer"
+        class="lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high m3-transition cursor-pointer shrink-0"
+        aria-label="بستن منو"
         @click="themeStore.toggleMobileSidebar(false)"
       >
         <X class="w-5 h-5" />
@@ -344,7 +345,7 @@ function navigateToLookups(tab?: string) {
     </div>
 
     <!-- Navigation Links -->
-    <div class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
+    <div class="flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-1.5">
       <div
         v-if="!themeStore.sidebarCollapsed"
         class="px-3 pb-2 text-[11px] font-semibold text-on-surface-variant"

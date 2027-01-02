@@ -20,7 +20,7 @@ function handleRegistrationCompleted(code: string) {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col justify-between bg-surface font-sans text-on-surface antialiased selection:bg-primary selection:text-on-primary relative" dir="rtl">
+  <div class="min-h-dvh flex flex-col justify-between bg-surface font-sans text-on-surface antialiased selection:bg-primary selection:text-on-primary relative overflow-x-clip" dir="rtl">
     <!-- Navbar -->
     <LandingNavbar
       @open-tracking="openTrackingModal"

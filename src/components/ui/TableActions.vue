@@ -64,24 +64,24 @@ const primaryVariantClasses = computed(() => {
 const sizeButtonClasses = computed(() => {
   switch (props.size) {
     case 'xs':
-      return 'h-7 px-2 text-2xs';
+      return 'h-8 sm:h-7 px-2.5 sm:px-2 text-2xs';
     case 'sm':
-      return 'h-9 px-3.5 text-xs';
+      return 'h-10 sm:h-9 px-3.5 text-xs';
     case 'default':
     default:
-      return 'h-7.5 px-2.5 text-xs';
+      return 'h-9 sm:h-7.5 px-3 sm:px-2.5 text-xs';
   }
 });
 
 const sizeTriggerClasses = computed(() => {
   switch (props.size) {
     case 'xs':
-      return 'h-7 w-7';
+      return 'h-8 w-8 sm:h-7 sm:w-7';
     case 'sm':
-      return 'h-9 w-9';
+      return 'h-10 w-10 sm:h-9 sm:w-9';
     case 'default':
     default:
-      return 'h-7.5 w-7.5';
+      return 'h-9 w-9 sm:h-7.5 sm:w-7.5';
   }
 });
 
@@ -266,7 +266,7 @@ onUnmounted(() => {
                 role="menuitem"
                 :disabled="item.disabled"
                 :class="[
-                  'w-full flex items-center gap-2.5 px-3 py-2 text-right m3-transition cursor-pointer',
+                  'w-full flex items-center gap-2.5 px-3 py-2.5 sm:py-2 text-start m3-transition cursor-pointer',
                   item.disabled ? 'opacity-40 cursor-not-allowed' : '',
                   item.danger
                     ? 'text-error hover:bg-error-container hover:text-on-error-container'

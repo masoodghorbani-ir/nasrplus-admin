@@ -87,7 +87,7 @@ const sizeClasses = computed(() => {
     case '3xl':
       return 'max-w-6xl';
     case 'full':
-      return 'max-w-[95vw] min-h-[85vh]';
+      return 'max-w-full sm:max-w-[95vw] min-h-[92dvh] sm:min-h-[85dvh]';
     default:
       return 'max-w-2xl';
   }
@@ -106,7 +106,7 @@ const sizeClasses = computed(() => {
     >
       <div
         v-if="open"
-        :class="['fixed inset-0 flex items-center justify-center p-4 sm:p-6 overflow-y-auto', zIndex]"
+        :class="['fixed inset-0 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto', zIndex]"
         dir="rtl"
       >
         <!-- Opaque-tinted M3 Scrim -->
@@ -118,7 +118,7 @@ const sizeClasses = computed(() => {
         <!-- M3 Dialog Panel -->
         <div
           :class="[
-            'relative w-full my-8 bg-surface-container-lowest dark:bg-surface-container-high rounded-[24px] m3-elevation-3 border border-outline-variant flex flex-col max-h-[90vh] overflow-hidden transform transition-all',
+            'relative w-full my-0 sm:my-8 bg-surface-container-lowest dark:bg-surface-container-high rounded-t-[24px] sm:rounded-[24px] m3-elevation-3 border border-b-0 sm:border-b border-outline-variant flex flex-col max-h-[92dvh] sm:max-h-[90dvh] overflow-hidden transform transition-all',
             sizeClasses,
           ]"
           @click.stop
@@ -126,14 +126,14 @@ const sizeClasses = computed(() => {
           <!-- Header -->
           <div
             v-if="title || $slots.header"
-            class="flex items-center justify-between px-6 py-4 border-b border-outline-variant shrink-0"
+            class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-outline-variant shrink-0"
           >
             <slot name="header">
-              <div>
-                <h3 class="text-base font-semibold text-on-surface">
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-semibold text-on-surface truncate">
                   {{ title }}
                 </h3>
-                <p v-if="subtitle" class="mt-0.5 text-xs text-on-surface-variant">
+                <p v-if="subtitle" class="mt-0.5 text-xs text-on-surface-variant line-clamp-2">
                   {{ subtitle }}
                 </p>
               </div>
@@ -142,7 +142,7 @@ const sizeClasses = computed(() => {
             <button
               v-if="closable"
               type="button"
-              class="h-9 w-9 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest rounded-full m3-transition cursor-pointer"
+              class="h-11 w-11 sm:h-9 sm:w-9 shrink-0 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-highest rounded-full m3-transition cursor-pointer"
               aria-label="بستن"
               @click="close"
             >
@@ -151,14 +151,14 @@ const sizeClasses = computed(() => {
           </div>
 
           <!-- Body -->
-          <div class="px-6 py-5 overflow-y-auto flex-1 text-on-surface text-sm">
+          <div class="px-4 sm:px-6 py-4 sm:py-5 overflow-y-auto overscroll-contain flex-1 text-on-surface text-sm min-w-0">
             <slot />
           </div>
 
           <!-- Footer -->
           <div
             v-if="$slots.footer"
-            class="flex items-center justify-end gap-2.5 px-6 py-4 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant shrink-0"
+            class="flex flex-wrap items-center justify-end gap-2 sm:gap-2.5 px-4 sm:px-6 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] sm:py-4 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant shrink-0"
           >
             <slot name="footer" />
           </div>

@@ -24,10 +24,13 @@ import {
   FileCheck2,
   CheckCircle2,
   Smartphone,
+  Menu,
+  X,
 } from 'lucide-vue-next';
 
 const router = useRouter();
 const themeStore = useThemeStore();
+const isMobileNavOpen = ref(false);
 
 const isLoadingStats = ref(true);
 const stats = ref<PublicLandingStats | null>(null);
@@ -305,14 +308,14 @@ const features = [
 
 <template>
   <div
-    class="min-h-screen flex flex-col bg-surface font-sans text-on-surface relative overflow-x-hidden m3-transition selection:bg-primary selection:text-on-primary"
+    class="min-h-dvh flex flex-col bg-surface font-sans text-on-surface relative overflow-x-clip m3-transition selection:bg-primary selection:text-on-primary"
     dir="rtl"
   >
     <!-- Top Navigation Header (Opaque M3 Surface) -->
     <header
-      class="w-full bg-surface-container-lowest dark:bg-surface-container border-b border-outline-variant sticky top-0 z-30 m3-transition"
+      class="w-full bg-surface-container-lowest dark:bg-surface-container border-b border-outline-variant sticky top-0 z-30 pt-[env(safe-area-inset-top)] m3-transition"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-4">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-4">
         <AppLogo size="md" />
 
         <!-- Desktop Navigation Links -->
@@ -347,11 +350,11 @@ const features = [
           </button>
         </nav>
 
-        <!-- Header Actions: Profile Login + Theme Toggle -->
-        <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Header Actions: Profile Login + Theme Toggle + Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
-            class="h-10 px-3.5 sm:px-4 rounded-xl bg-primary text-on-primary hover:bg-primary-hover text-xs sm:text-sm font-medium flex items-center gap-2 m3-transition active:scale-[0.98] cursor-pointer shrink-0"
+            class="h-11 sm:h-10 px-3 sm:px-4 rounded-xl bg-primary text-on-primary hover:bg-primary-hover text-xs sm:text-sm font-medium flex items-center gap-1.5 sm:gap-2 m3-transition active:scale-[0.98] cursor-pointer shrink-0"
             @click="goToProfile"
           >
             <UserCheck class="w-4 h-4 shrink-0" />
@@ -360,7 +363,7 @@ const features = [
 
           <button
             type="button"
-            class="h-10 w-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high m3-transition cursor-pointer shrink-0"
+            class="h-11 w-11 sm:h-10 sm:w-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high m3-transition cursor-pointer shrink-0"
             :title="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
             :aria-label="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
             @click="themeStore.toggleTheme"
@@ -368,8 +371,64 @@ const features = [
             <Sun v-if="themeStore.isDark" class="w-5 h-5 text-warning" />
             <Moon v-else class="w-5 h-5" />
           </button>
+
+          <button
+            type="button"
+            class="md:hidden h-11 w-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high m3-transition cursor-pointer shrink-0"
+            :aria-expanded="isMobileNavOpen"
+            aria-label="منوی صفحه اصلی"
+            @click="isMobileNavOpen = !isMobileNavOpen"
+          >
+            <X v-if="isMobileNavOpen" class="w-5 h-5" />
+            <Menu v-else class="w-5 h-5" />
+          </button>
         </div>
       </div>
+
+      <!-- Mobile Navigation Drawer Strip -->
+      <Transition
+        enter-active-class="transition duration-150 ease-out"
+        enter-from-class="opacity-0 -translate-y-1"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-100 ease-in"
+        leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-1"
+      >
+        <nav
+          v-if="isMobileNavOpen"
+          class="md:hidden border-t border-outline-variant bg-surface-container-low dark:bg-surface-container px-4 py-3 grid grid-cols-2 gap-2"
+          aria-label="ناوبری موبایل"
+        >
+          <button
+            type="button"
+            class="h-11 px-3 rounded-xl text-xs font-medium text-on-surface bg-surface-container-lowest dark:bg-surface-container-high border border-outline-variant/70 text-start cursor-pointer"
+            @click="isMobileNavOpen = false; scrollToSection('about')"
+          >
+            معرفی سامانه
+          </button>
+          <button
+            type="button"
+            class="h-11 px-3 rounded-xl text-xs font-medium text-on-surface bg-surface-container-lowest dark:bg-surface-container-high border border-outline-variant/70 text-start cursor-pointer"
+            @click="isMobileNavOpen = false; scrollToSection('stats')"
+          >
+            آمار جامعه صنفی
+          </button>
+          <button
+            type="button"
+            class="h-11 px-3 rounded-xl text-xs font-medium text-on-surface bg-surface-container-lowest dark:bg-surface-container-high border border-outline-variant/70 text-start cursor-pointer"
+            @click="isMobileNavOpen = false; scrollToSection('services')"
+          >
+            امکانات
+          </button>
+          <button
+            type="button"
+            class="h-11 px-3 rounded-xl text-xs font-medium text-primary bg-primary-container/50 border border-primary/25 text-start cursor-pointer"
+            @click="isMobileNavOpen = false; goToInquiry()"
+          >
+            استعلام اعضا
+          </button>
+        </nav>
+      </Transition>
     </header>
 
     <main class="flex-1">
@@ -388,7 +447,7 @@ const features = [
               </div>
 
               <h1
-                class="hero-fade-up text-xl sm:text-2xl lg:text-3xl font-bold text-on-surface leading-snug sm:whitespace-nowrap"
+                class="hero-fade-up text-xl sm:text-2xl lg:text-3xl font-bold text-on-surface leading-snug lg:whitespace-nowrap"
                 style="--delay: 90ms"
               >
                 پلتفرم یکپارچه و هوشمند
@@ -462,29 +521,29 @@ const features = [
                 </div>
 
                 <!-- Quick Live Summary Strip inside Brand Card -->
-                <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
-                  <div class="rounded-xl bg-surface-container-low dark:bg-surface-container p-3.5 border border-outline-variant/60 hover:border-primary/40 m3-transition">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-primary tabular-nums leading-none">
+                <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
+                  <div class="rounded-xl bg-surface-container-low dark:bg-surface-container p-2.5 sm:p-3.5 border border-outline-variant/60 hover:border-primary/40 m3-transition min-w-0">
+                    <div class="text-xl sm:text-3xl font-extrabold text-primary tabular-nums leading-none">
                       <span v-if="isLoadingStats || !stats">—</span>
                       <span v-else>{{ formatNumber(heroAnimated.totalMembers) }}</span>
                     </div>
-                    <div class="text-[11px] font-medium text-on-surface-variant mt-1.5">عضو صنفی</div>
+                    <div class="text-[10px] sm:text-[11px] font-medium text-on-surface-variant mt-1.5 truncate">عضو صنفی</div>
                   </div>
 
-                  <div class="rounded-xl bg-surface-container-low dark:bg-surface-container p-3.5 border border-outline-variant/60 hover:border-primary/40 m3-transition">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-primary tabular-nums leading-none">
+                  <div class="rounded-xl bg-surface-container-low dark:bg-surface-container p-2.5 sm:p-3.5 border border-outline-variant/60 hover:border-primary/40 m3-transition min-w-0">
+                    <div class="text-xl sm:text-3xl font-extrabold text-primary tabular-nums leading-none">
                       <span v-if="isLoadingStats || !stats">—</span>
                       <span v-else>{{ formatNumber(heroAnimated.families) }}</span>
                     </div>
-                    <div class="text-[11px] font-medium text-on-surface-variant mt-1.5">عضو خانواده</div>
+                    <div class="text-[10px] sm:text-[11px] font-medium text-on-surface-variant mt-1.5 truncate">عضو خانواده</div>
                   </div>
 
-                  <div class="rounded-xl bg-surface-container-low dark:bg-surface-container p-3.5 border border-outline-variant/60 hover:border-primary/40 m3-transition">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-primary tabular-nums leading-none">
+                  <div class="rounded-xl bg-surface-container-low dark:bg-surface-container p-2.5 sm:p-3.5 border border-outline-variant/60 hover:border-primary/40 m3-transition min-w-0">
+                    <div class="text-xl sm:text-3xl font-extrabold text-primary tabular-nums leading-none">
                       <span v-if="isLoadingStats || !stats">—</span>
                       <span v-else>{{ formatNumber(heroAnimated.employees) }}</span>
                     </div>
-                    <div class="text-[11px] font-medium text-on-surface-variant mt-1.5">کارکنان</div>
+                    <div class="text-[10px] sm:text-[11px] font-medium text-on-surface-variant mt-1.5 truncate">کارکنان</div>
                   </div>
                 </div>
               </div>

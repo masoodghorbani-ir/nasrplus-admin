@@ -26,7 +26,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
   <div
-    class="relative p-5 m3-card flex flex-col justify-between m3-transition hover:border-outline"
+    class="relative p-4 sm:p-5 m3-card flex flex-col justify-between m3-transition hover:border-outline min-w-0"
     dir="rtl"
   >
     <div class="flex items-start justify-between gap-3">
@@ -54,7 +54,7 @@ withDefaults(defineProps<Props>(), {
     <!-- Trend / Subtitle footer -->
     <div
       v-if="trend || subtitle"
-      class="mt-4 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-xs"
+      class="mt-4 pt-3 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2 text-xs"
     >
       <div v-if="trend" class="flex items-center gap-1 font-medium tabular-nums">
         <span

@@ -105,7 +105,7 @@ onMounted(async () => {
   <!-- Unauthenticated -->
   <div
     v-if="!memberAuthStore.isAuthenticated"
-    class="portal-page relative flex min-h-screen flex-col justify-between overflow-x-hidden font-sans transition-colors selection:bg-brand-600 selection:text-white"
+    class="portal-page relative flex min-h-dvh flex-col justify-between overflow-x-clip font-sans transition-colors selection:bg-brand-600 selection:text-white"
     dir="rtl"
   >
     <header class="sticky top-0 z-30 w-full border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container">
@@ -156,14 +156,14 @@ onMounted(async () => {
   <!-- Authenticated -->
   <div
     v-else
-    class="portal-page flex min-h-screen flex-col justify-between font-sans transition-colors selection:bg-brand-600 selection:text-white"
+    class="portal-page flex min-h-dvh flex-col justify-between font-sans transition-colors selection:bg-brand-600 selection:text-white"
     dir="rtl"
   >
     <MemberProfileNavbar />
 
     <!-- Integrated underline navigation -->
     <nav
-      class="sticky top-14 z-20 border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container sm:top-16"
+      class="sticky top-16 z-20 border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container"
       aria-label="بخش‌های پرونده"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6">

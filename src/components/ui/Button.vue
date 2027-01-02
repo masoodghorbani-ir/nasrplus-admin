@@ -40,19 +40,19 @@ const variantClasses = computed(() => {
 const sizeClasses = computed(() => {
   switch (props.size) {
     case 'xs':
-      return 'h-8 px-2.5 text-xs gap-1.5 rounded-lg';
+      return 'min-h-9 sm:min-h-0 h-8 px-2.5 text-xs gap-1.5 rounded-lg';
     case 'sm':
-      return 'h-9 px-3.5 text-xs gap-1.5 rounded-xl';
+      return 'min-h-10 sm:min-h-0 h-9 px-3.5 text-xs gap-1.5 rounded-xl';
     case 'md':
-      return 'h-10 px-4 text-sm gap-2 rounded-xl';
+      return 'h-11 sm:h-10 px-4 text-sm gap-2 rounded-xl';
     case 'lg':
       return 'h-11 px-5 text-sm gap-2 rounded-xl';
     case 'icon':
-      return 'h-10 w-10 p-0 rounded-full justify-center shrink-0';
+      return 'h-11 w-11 sm:h-10 sm:w-10 p-0 rounded-full justify-center shrink-0';
     case 'icon-sm':
-      return 'h-8 w-8 p-0 rounded-full justify-center shrink-0';
+      return 'h-10 w-10 sm:h-8 sm:w-8 p-0 rounded-full justify-center shrink-0';
     case 'icon-xs':
-      return 'h-7 w-7 p-0 rounded-lg justify-center shrink-0';
+      return 'h-9 w-9 sm:h-7 sm:w-7 p-0 rounded-lg justify-center shrink-0';
     default:
       return '';
   }

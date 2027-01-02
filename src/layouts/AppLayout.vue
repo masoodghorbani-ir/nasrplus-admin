@@ -1,21 +1,47 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { onMounted, onUnmounted, watch } from 'vue';
 import { useThemeStore, useLookupsStore } from '@/stores';
 import Sidebar from './Sidebar.vue';
 import Header from './Header.vue';
 import { ToastContainer } from '@/components/ui';
+import { lockBodyScroll, unlockBodyScroll } from '@/utils/scrollLock';
 
 const themeStore = useThemeStore();
 const lookupsStore = useLookupsStore();
 
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && themeStore.mobileSidebarOpen) {
+    themeStore.toggleMobileSidebar(false);
+  }
+}
+
+watch(
+  () => themeStore.mobileSidebarOpen,
+  (open, prev) => {
+    if (open && !prev) {
+      lockBodyScroll();
+    } else if (!open && prev) {
+      unlockBodyScroll();
+    }
+  }
+);
+
 onMounted(() => {
+  window.addEventListener('keydown', handleKeydown);
   // Pre-load lookup tables in the background for snappy UX
   lookupsStore.fetchAllLookups().catch(() => {});
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown);
+  if (themeStore.mobileSidebarOpen) {
+    unlockBodyScroll();
+  }
 });
 </script>
 
 <template>
-  <div class="min-h-screen flex bg-surface text-on-surface font-sans" dir="rtl">
+  <div class="min-h-dvh flex bg-surface text-on-surface font-sans overflow-x-clip" dir="rtl">
     <!-- Desktop Sidebar (persistent) -->
     <div class="hidden lg:block shrink-0">
       <Sidebar />
@@ -52,7 +78,7 @@ onMounted(() => {
           leave-from-class="translate-x-0"
           leave-to-class="translate-x-full"
         >
-          <div class="fixed inset-y-0 right-0 w-72 max-w-full m3-elevation-3 flex">
+          <div class="fixed inset-y-0 start-0 w-72 max-w-[85vw] m3-elevation-3 flex overscroll-contain">
             <Sidebar class="w-full" />
           </div>
         </Transition>
@@ -60,7 +86,7 @@ onMounted(() => {
     </Teleport>
 
     <!-- Main Content Area -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+    <div class="flex-1 flex flex-col min-w-0 min-h-dvh">
       <Header />
 
       <main class="flex-1 w-full max-w-[1920px] mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10 py-4 sm:py-5 lg:py-6">
@@ -81,8 +107,8 @@ onMounted(() => {
       </main>
 
       <!-- Panel Footer (Opaque M3 Surface) -->
-      <footer class="mt-auto border-t border-outline-variant bg-surface-container-low py-3.5 px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10">
-        <div class="max-w-[1920px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-on-surface-variant">
+      <footer class="mt-auto border-t border-outline-variant bg-surface-container-low pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10">
+        <div class="max-w-[1920px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-on-surface-variant text-center sm:text-start">
           <div class="flex items-center gap-2">
             <span class="font-semibold text-on-surface">سامانه نصر پلاس</span>
             <span class="text-outline-variant">&bull;</span>

@@ -597,7 +597,7 @@ function getDaysRemaining(dateStr?: string): number | null {
     </div>
 
     <!-- Row 2: Operational Workbenches & Expiry Quick Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
       <!-- Skills Verification Desk Summary -->
       <button
         type="button"
@@ -704,8 +704,8 @@ function getDaysRemaining(dateStr?: string): number | null {
     <!-- Row 3: Primary Analytics Charts (Specialization + Membership Type) -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <!-- Specialization Distribution Chart (2 cols) -->
-      <div class="lg:col-span-2 m3-card p-5 sm:p-6 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-3 mb-4">
+      <div class="lg:col-span-2 min-w-0 m3-card p-4 sm:p-6 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4">
           <div>
             <h3 class="m3-section-title">
               توزیع اعضا بر اساس رسته‌های تخصصی
@@ -736,8 +736,8 @@ function getDaysRemaining(dateStr?: string): number | null {
       </div>
 
       <!-- Membership Types Breakdown (1 col) -->
-      <div class="m3-card p-5 sm:p-6 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-3 mb-4">
+      <div class="min-w-0 m3-card p-4 sm:p-6 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4">
           <div>
             <h3 class="m3-section-title">
               دسته‌بندی نوع عضویت
@@ -771,8 +771,8 @@ function getDaysRemaining(dateStr?: string): number | null {
     <!-- Row 4: Monthly Trend + Status & Rank Breakdown -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <!-- Monthly Registrations Trend (2 cols) -->
-      <div class="lg:col-span-2 m3-card p-5 sm:p-6 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-3 mb-4">
+      <div class="lg:col-span-2 min-w-0 m3-card p-4 sm:p-6 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4">
           <div>
             <h3 class="m3-section-title">
               روند ثبت‌نام ماهانه اعضا
@@ -801,7 +801,7 @@ function getDaysRemaining(dateStr?: string): number | null {
       </div>
 
       <!-- Status Distribution & NasrPlus Rank Summary (1 col) -->
-      <div class="m3-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+      <div class="min-w-0 m3-card p-4 sm:p-6 flex flex-col justify-between gap-5">
         <div>
           <h3 class="m3-section-title">
             وضعیت پرونده‌ها و رتبه‌ها
@@ -864,7 +864,7 @@ function getDaysRemaining(dateStr?: string): number | null {
       v-if="!isLoading && expiringMembers.length > 0"
       class="m3-card p-5 border-amber-300/80 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/20"
     >
-      <div class="flex items-center justify-between gap-3 mb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-3">
         <div class="flex items-center gap-2">
           <AlertTriangle class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
           <h3 class="text-sm font-bold text-on-surface">
@@ -877,7 +877,7 @@ function getDaysRemaining(dateStr?: string): number | null {
         </Button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5">
         <button
           v-for="item in expiringMembers"
           :key="item._id"
@@ -900,7 +900,7 @@ function getDaysRemaining(dateStr?: string): number | null {
 
     <!-- Row 6: Recent Members Table -->
     <div class="m3-table-card">
-      <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-outline-variant">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-outline-variant">
         <div>
           <h3 class="m3-section-title">
             آخرین اعضای ثبت‌شده در سامانه
@@ -920,7 +920,7 @@ function getDaysRemaining(dateStr?: string): number | null {
         </Button>
       </div>
 
-      <div class="overflow-x-auto">
+      <div class="m3-table-scroll">
         <table class="m3-table">
           <thead>
             <tr>

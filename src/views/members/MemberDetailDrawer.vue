@@ -1487,7 +1487,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
         required
       />
 
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Select
           v-model="provinceInput"
           label="استان"
@@ -1510,7 +1510,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
         required
       />
 
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Input
           v-model="postalCodeInput"
           label="کد پستی (۱۰ رقم)"
@@ -1578,8 +1578,8 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
         required
       />
 
-      <div class="grid grid-cols-3 gap-3">
-        <div class="col-span-2">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
           <Input
             v-model="phoneNumberInput"
             label="شماره تماس"
@@ -1596,7 +1596,7 @@ function copyToClipboard(text: string, msg = 'کپی شد') {
         />
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Input
           v-model="extensionInput"
           label="شماره داخلی"

@@ -252,9 +252,31 @@ td {
   font-family: var(--font-sans);
 }
 
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background-color: var(--md-surface);
   color: var(--md-on-surface);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* Prevent iOS Safari auto-zoom on form controls < 16px on small viewports */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Safe wrapping for long unbreakable tokens (emails, URLs, codes) */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Enforce tabular lining numerals on tables, metrics, counters, and numeric fields */
@@ -389,7 +411,7 @@ textarea:focus:not(:focus-visible) {
   }
 
   .m3-table {
-    @apply w-full text-right border-collapse;
+    @apply w-full text-start border-collapse;
   }
 
   .m3-table thead tr {
@@ -401,7 +423,7 @@ textarea:focus:not(:focus-visible) {
   }
 
   .m3-table th {
-    @apply px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap;
+    @apply px-3 sm:px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap;
   }
 
   .m3-table tbody tr {
@@ -421,7 +443,22 @@ textarea:focus:not(:focus-visible) {
   }
 
   .m3-table td {
-    @apply px-4 py-3 text-xs sm:text-sm text-on-surface align-middle;
+    @apply px-3 sm:px-4 py-3 text-xs sm:text-sm text-on-surface align-middle;
+  }
+
+  /* Responsive horizontal scroll wrapper for dense tables */
+  .m3-table-scroll {
+    @apply w-full overflow-x-auto overscroll-x-contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hide scrollbars while keeping touch/wheel scrolling (horizontal tab strips) */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 
   /* M3 Motion Utilities */
@@ -441,7 +478,8 @@ textarea:focus:not(:focus-visible) {
      Member Portal Design Language (Aligned with M3 Surface Tokens)
      ======================================================================== */
   .portal-page {
-    @apply flex min-h-screen flex-col bg-surface font-sans text-on-surface;
+    @apply flex min-h-dvh flex-col bg-surface font-sans text-on-surface;
+    overflow-x: clip;
   }
 
   .portal-shell {

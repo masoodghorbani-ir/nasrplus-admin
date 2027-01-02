@@ -455,7 +455,7 @@ onMounted(async () => {
         </p>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
         <Button
           variant="outline"
           size="sm"
@@ -588,7 +588,7 @@ onMounted(async () => {
       </div>
 
       <!-- Action Row: Execute search & Clear filters -->
-      <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs">
         <span class="text-slate-500 dark:text-slate-400">
           تعداد کل نتایج:
           <strong class="font-bold text-slate-800 dark:text-slate-200">
@@ -619,8 +619,124 @@ onMounted(async () => {
 
     <!-- Members Data Table Card -->
     <div class="m3-table-card">
-      <div class="overflow-x-auto">
-        <table class="w-full text-right text-xs">
+      <!-- Mobile Stacked Card View (<768px) -->
+      <div class="md:hidden divide-y divide-outline-variant/60">
+        <template v-if="isLoading">
+          <div v-for="i in 4" :key="i" class="p-4 space-y-2.5">
+            <Skeleton height="h-5" />
+            <Skeleton height="h-4" />
+          </div>
+        </template>
+
+        <template v-else-if="displayedMembers.length === 0">
+          <EmptyState
+            title="هیچ عضوی یافت نشد"
+            description="پرونده‌ای با فیلترهای انتخابی پیدا نشد. می‌توانید فیلترها را تغییر دهید یا عضو جدیدی ثبت کنید."
+            :icon="Users"
+          >
+            <template #action>
+              <Button variant="primary" size="sm" @click="openCreateModal">
+                ثبت عضو جدید
+              </Button>
+            </template>
+          </EmptyState>
+        </template>
+
+        <div
+          v-for="member in displayedMembers"
+          v-else
+          :key="`m_${member._id}`"
+          class="p-4 space-y-3"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div
+                class="relative group cursor-pointer shrink-0"
+                title="مدیریت تصویر پرسنلی"
+                @click="openPhotoModalForMember(member)"
+              >
+                <MemberAvatar
+                  :profile-image="member.profileImage"
+                  :full-name="`${member.firstName || ''} ${member.lastName || ''}`.trim()"
+                  :status="member.status"
+                  size="sm"
+                  shape="circle"
+                  show-status
+                  :timestamp="photoTimestamp"
+                />
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-on-surface truncate">
+                  {{ `${member.firstName || ''} ${member.lastName || ''}`.trim() || '—' }}
+                </p>
+                <p class="text-xs font-bold text-primary tabular-nums mt-0.5">
+                  کد: {{ toPersianDigits(member.memberCode) }}
+                </p>
+              </div>
+            </div>
+
+            <span
+              :class="[
+                'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0',
+                statusConfig[member.status]?.bgClass,
+                statusConfig[member.status]?.textClass,
+                statusConfig[member.status]?.borderClass,
+              ]"
+            >
+              <span :class="['w-1.5 h-1.5 rounded-full', statusConfig[member.status]?.dotClass]" />
+              {{ statusConfig[member.status]?.label || member.status }}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs bg-surface-container-low dark:bg-surface-container-high/50 rounded-xl p-2.5">
+            <div class="min-w-0">
+              <span class="text-on-surface-variant block text-[11px]">کد ملی</span>
+              <span class="font-medium text-on-surface tabular-nums">{{ toPersianDigits(member.nationalCode) || '—' }}</span>
+            </div>
+            <div class="min-w-0">
+              <span class="text-on-surface-variant block text-[11px]">پایان اعتبار</span>
+              <span :class="['tabular-nums', getExpiryColorClass(member.expiryDate)]">
+                {{ member.expiryDate ? formatPersianDate(member.expiryDate, false) : '—' }}
+              </span>
+            </div>
+            <div class="min-w-0">
+              <span class="text-on-surface-variant block text-[11px]">نوع عضویت</span>
+              <span class="font-medium text-on-surface truncate block">{{ lookupsStore.getMembershipTypeTitle(member.membershipTypeId) }}</span>
+            </div>
+            <div class="min-w-0">
+              <span class="text-on-surface-variant block text-[11px]">رسته تخصصی</span>
+              <span class="font-medium text-on-surface truncate block">{{ lookupsStore.getSpecializationTitle(member.specializationId) }}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <Badge variant="blue">{{ lookupsStore.getNatureTitle(member.natureOfMembership) }}</Badge>
+              <Badge v-if="getMemberLatestDegree(member)" variant="purple">{{ getMemberLatestDegree(member) }}</Badge>
+            </div>
+            <TableActions
+              primary-label="مشاهده"
+              :primary-icon="Eye"
+              primary-title="مشاهده پرونده"
+              @primary="openDetailDrawer(member._id)"
+              :items="[
+                { label: 'ویرایش مشخصات', icon: Edit, onClick: () => openEditModal(member) },
+                { label: 'تصویر پرسنلی', icon: Camera, onClick: () => openPhotoModalForMember(member) },
+                { label: 'مهارت‌ها و تخصص‌ها', icon: Award, onClick: () => openSkillsModal(member) },
+                { label: 'مدارک دانشگاهی', icon: GraduationCap, onClick: () => openQualificationsModal(member) },
+                { label: 'نشانی‌ها و آدرس‌ها', icon: MapPin, onClick: () => openContactsModal(member, 'addresses') },
+                { label: 'شماره‌های تماس', icon: Phone, onClick: () => openContactsModal(member, 'telephones') },
+                { label: 'تغییر رمز عبور', icon: KeyRound, onClick: () => openPasswordModal(member) },
+                { label: 'حذف پرونده', icon: Trash2, danger: true, divider: true, onClick: () => { memberToDelete = member; } },
+              ]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop & Tablet Table View (>=768px) -->
+      <div class="hidden md:block m3-table-scroll">
+        <table class="w-full text-start text-xs">
           <thead>
             <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-bold">
               <th class="py-3.5 px-4">کد عضویت</th>
@@ -680,7 +796,7 @@ onMounted(async () => {
 
               <!-- Full Name & Avatar -->
               <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-slate-100">
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
                   <div
                     class="relative group cursor-pointer shrink-0"
                     title="مدیریت تصویر پرسنلی"

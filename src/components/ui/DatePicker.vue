@@ -435,12 +435,12 @@ onUnmounted(() => {
 const sizeClasses = computed(() => {
   switch (props.size) {
     case 'sm':
-      return 'h-9 px-3 text-xs';
+      return 'h-10 sm:h-9 px-3 text-xs';
     case 'lg':
       return 'h-12 px-4 text-base';
     case 'md':
     default:
-      return 'h-10 px-3.5 text-sm';
+      return 'h-11 sm:h-10 px-3.5 text-sm';
   }
 });
 </script>

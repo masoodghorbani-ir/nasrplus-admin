@@ -115,7 +115,8 @@ function close() {
         </div>
         <button
           type="button"
-          class="h-9 w-9 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high m3-transition cursor-pointer"
+          class="h-11 w-11 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high m3-transition cursor-pointer"
+          aria-label="بستن"
           @click="close"
         >
           <X class="w-5 h-5" />
@@ -123,7 +124,7 @@ function close() {
       </div>
 
       <!-- Modal Body -->
-      <div class="p-4 sm:p-6 space-y-5 sm:space-y-6 max-h-[80vh] overflow-y-auto">
+      <div class="p-4 sm:p-6 space-y-5 sm:space-y-6 max-h-[82dvh] overflow-y-auto overscroll-contain">
         <!-- Search Input -->
         <form @submit.prevent="handleSearch" class="relative">
           <div class="flex gap-2">
@@ -190,7 +191,7 @@ function close() {
               </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-3 text-3xs sm:text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-3 text-xs">
               <div>
                 <span class="text-slate-500 dark:text-slate-400 block">نام متقاضی / شرکت:</span>
                 <span class="font-bold text-slate-800 dark:text-slate-100 mt-0.5 block truncate">

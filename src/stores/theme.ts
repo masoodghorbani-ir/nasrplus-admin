@@ -64,6 +64,9 @@ export const useThemeStore = defineStore('theme', () => {
 
     if (savedSidebar !== null) {
       sidebarCollapsed.value = savedSidebar === 'true';
+    } else if (typeof window !== 'undefined' && window.innerWidth >= 1024 && window.innerWidth < 1280) {
+      // On tablet landscape (1024px–1279px), default to icon-rail so main content retains generous reading width
+      sidebarCollapsed.value = true;
     }
 
     setTheme(savedTheme);

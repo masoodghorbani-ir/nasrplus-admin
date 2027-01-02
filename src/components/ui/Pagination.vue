@@ -76,11 +76,11 @@ const displayedPages = computed(() => {
 
 <template>
   <div
-    class="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-3 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant text-xs text-on-surface-variant"
+    class="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 px-3 sm:px-4 py-3 bg-surface-container-low dark:bg-surface-container border-t border-outline-variant text-xs text-on-surface-variant"
     dir="rtl"
   >
     <!-- Record count info & limit selector -->
-    <div class="flex flex-wrap items-center gap-3 tabular-nums">
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 tabular-nums">
       <span>
         نمایش
         <strong class="font-semibold text-on-surface">
@@ -114,11 +114,11 @@ const displayedPages = computed(() => {
     </div>
 
     <!-- Page navigation buttons -->
-    <div class="flex items-center gap-1 tabular-nums">
+    <div class="flex flex-wrap items-center justify-center gap-1 tabular-nums">
       <button
         type="button"
         :disabled="page <= 1"
-        class="h-8 w-8 flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest disabled:opacity-40 disabled:cursor-not-allowed m3-transition cursor-pointer"
+        class="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest disabled:opacity-40 disabled:cursor-not-allowed m3-transition cursor-pointer"
         title="صفحه قبل"
         aria-label="صفحه قبل"
         @click="goToPage(page - 1)"
@@ -129,7 +129,7 @@ const displayedPages = computed(() => {
       <template v-for="(p, idx) in displayedPages" :key="idx">
         <span
           v-if="p === '...'"
-          class="px-2 py-1 text-on-surface-variant select-none"
+          class="px-1.5 sm:px-2 py-1 text-on-surface-variant select-none"
         >
           ...
         </span>
@@ -137,7 +137,7 @@ const displayedPages = computed(() => {
           v-else
           type="button"
           :class="[
-            'h-8 min-w-8 px-2 flex items-center justify-center rounded-full text-xs font-medium m3-transition cursor-pointer',
+            'h-9 min-w-9 sm:h-8 sm:min-w-8 px-2 flex items-center justify-center rounded-full text-xs font-medium m3-transition cursor-pointer',
             page === p
               ? 'bg-primary text-on-primary font-semibold'
               : 'border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high hover:bg-surface-container-high dark:hover:bg-surface-container-highest text-on-surface',
@@ -151,7 +151,7 @@ const displayedPages = computed(() => {
       <button
         type="button"
         :disabled="page >= calculatedTotalPages"
-        class="h-8 w-8 flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest disabled:opacity-40 disabled:cursor-not-allowed m3-transition cursor-pointer"
+        class="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-high text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-highest disabled:opacity-40 disabled:cursor-not-allowed m3-transition cursor-pointer"
         title="صفحه بعد"
         aria-label="صفحه بعد"
         @click="goToPage(page + 1)"

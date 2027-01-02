@@ -21,7 +21,7 @@ function goToProfile() {
 
 <template>
   <header
-    class="sticky top-0 z-30 w-full border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container"
+    class="sticky top-0 z-30 w-full border-b border-outline-variant bg-surface-container-lowest dark:bg-surface-container pt-[env(safe-area-inset-top)]"
   >
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
       <button
@@ -36,7 +36,7 @@ function goToProfile() {
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
         <button
           type="button"
-          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant m3-transition hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface"
+          class="inline-flex h-11 w-11 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant m3-transition hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface"
           :title="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
           :aria-label="themeStore.isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'"
           @click="themeStore.toggleTheme"
@@ -68,7 +68,7 @@ function goToProfile() {
 
         <button
           type="button"
-          class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium text-on-surface-variant m3-transition hover:bg-error-container hover:text-on-error-container"
+          class="inline-flex h-11 sm:h-9 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium text-on-surface-variant m3-transition hover:bg-error-container hover:text-on-error-container"
           title="خروج از حساب عضویت"
           @click="handleLogout"
         >

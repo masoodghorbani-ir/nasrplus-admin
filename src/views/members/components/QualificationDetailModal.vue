@@ -296,7 +296,7 @@ function handleOpenMember() {
               </span>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               <div>
                 <span class="text-slate-400 text-2xs block mb-0.5">مقطع تحصیلی:</span>
                 <Badge variant="purple" size="sm">
@@ -347,7 +347,7 @@ function handleOpenMember() {
             <span>دوره تحصیلی و معدل</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <span class="text-slate-400 text-2xs block mb-0.5">دوره و سنوات تحصیل:</span>
               <div class="font-bold text-slate-800 dark:text-slate-200 tabular-nums">
